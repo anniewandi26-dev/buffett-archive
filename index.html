@@ -199,20 +199,29 @@
       color: #cbd5e1 !important;
     }
     #sec-moat > .flex {
-      flex-direction: row;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scrollbar-width: none;
+      flex-direction: column !important;
+      overflow: visible !important;
       gap: 0.75rem;
-      padding: 0 1rem 0.25rem;
+      padding: 0;
     }
-    #sec-moat > .flex::-webkit-scrollbar { display: none; }
     #sec-moat .flip-card {
       height: 268px;
-      width: 78%;
-      flex: 0 0 78%;
-      scroll-snap-align: start;
+      width: 100% !important;
+      flex: none !important;
       touch-action: manipulation;
+    }
+    #sec-owners .overflow-x-auto,
+    #sec-owners > .flex {
+      display: flex;
+      flex-direction: column !important;
+      gap: 0.65rem;
+      overflow: visible !important;
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+    #sec-owners article {
+      width: 100% !important;
+      flex-shrink: 0 !important;
     }
     #sec-letters > .quote-card {
       min-height: 11rem;
@@ -607,6 +616,30 @@
 
         <article class="snap-start shrink-0 w-[275px] bg-[#131620] border border-white/[0.08] rounded-2xl overflow-hidden">
           <div class="relative h-36">
+            <img src="images/newspapers.jpg" alt="Stacks of newspapers" class="w-full h-full object-cover" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#131620] via-transparent to-transparent"></div>
+            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-md bg-amber-500 text-[#090A0F] font-mono font-bold text-xs" data-i18n="c1973.y">1973 · Age 42</span>
+          </div>
+          <div class="p-3.5">
+            <h3 class="text-sm font-bold text-white mb-1" data-i18n="c1973.t">Washington Post</h3>
+            <p class="text-xs text-slate-300 leading-relaxed" data-i18n="c1973.b">Began buying the Washington Post when the market had marked it down. He joined Katharine Graham's board and stayed for decades.</p>
+          </div>
+        </article>
+
+        <article class="snap-start shrink-0 w-[275px] bg-[#131620] border border-white/[0.08] rounded-2xl overflow-hidden">
+          <div class="relative h-36">
+            <img src="images/slides/08.jpg" alt="Warren Buffett at an Omaha restaurant" class="w-full h-full object-cover" style="object-position:68% 18%" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#131620] via-transparent to-transparent"></div>
+            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-md bg-amber-500 text-[#090A0F] font-mono font-bold text-xs" data-i18n="c1983.y">1983 · Age 53</span>
+          </div>
+          <div class="p-3.5">
+            <h3 class="text-sm font-bold text-white mb-1" data-i18n="c1983.t">Mrs. B's store</h3>
+            <p class="text-xs text-slate-300 leading-relaxed" data-i18n="c1983.b">Bought most of Nebraska Furniture Mart from Rose Blumkin on a handshake, about $55 million. The customers were already there.</p>
+          </div>
+        </article>
+
+        <article class="snap-start shrink-0 w-[275px] bg-[#131620] border border-white/[0.08] rounded-2xl overflow-hidden">
+          <div class="relative h-36">
             <img src="images/coke-bottle.jpg" alt="A Coca-Cola can" class="w-full h-full object-cover" loading="lazy" />
             <div class="absolute inset-0 bg-gradient-to-t from-[#131620] via-transparent to-black/20"></div>
             <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-md bg-amber-500 text-[#090A0F] font-mono font-bold text-xs" data-i18n="c1988.y">1988 · Age 58</span>
@@ -614,6 +647,30 @@
           <div class="p-3.5">
             <h3 class="text-sm font-bold text-white mb-1" data-i18n="c1988.t">Coca-Cola</h3>
             <p class="text-xs text-slate-300 leading-relaxed" data-i18n="c1988.b">After the 1987 crash he began buying Coca-Cola. Berkshire's cost was about $1.3 billion. The shares were never sold.</p>
+          </div>
+        </article>
+
+        <article class="snap-start shrink-0 w-[275px] bg-[#131620] border border-white/[0.08] rounded-2xl overflow-hidden">
+          <div class="relative h-36">
+            <img src="images/slides/23.jpg" alt="Warren Buffett in a White House interview" class="w-full h-full object-cover" style="object-position:70% 30%" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#131620] via-transparent to-transparent"></div>
+            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-md bg-amber-500 text-[#090A0F] font-mono font-bold text-xs" data-i18n="c1991.y">1991 · Age 61</span>
+          </div>
+          <div class="p-3.5">
+            <h3 class="text-sm font-bold text-white mb-1" data-i18n="c1991.t">Salomon rescued</h3>
+            <p class="text-xs text-slate-300 leading-relaxed" data-i18n="c1991.b">Stepped in as interim chairman after the Treasury bidding scandal. Reputation, he told the staff, outranked the money.</p>
+          </div>
+        </article>
+
+        <article class="snap-start shrink-0 w-[275px] bg-[#131620] border border-white/[0.08] rounded-2xl overflow-hidden">
+          <div class="relative h-36">
+            <img src="images/reading.jpg" alt="A long wall of books" class="w-full h-full object-cover" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#131620] via-transparent to-transparent"></div>
+            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-md bg-amber-500 text-[#090A0F] font-mono font-bold text-xs" data-i18n="c1996.y">1996 · Age 66</span>
+          </div>
+          <div class="p-3.5">
+            <h3 class="text-sm font-bold text-white mb-1" data-i18n="c1996.t">Class B shares</h3>
+            <p class="text-xs text-slate-300 leading-relaxed" data-i18n="c1996.b">Created the B share so families could give stock away. The A share was never split. The owner's manual went in front of the report.</p>
           </div>
         </article>
 
@@ -638,6 +695,18 @@
           <div class="p-3.5">
             <h3 class="text-sm font-bold text-white mb-1" data-i18n="c2006.t">Giving the Fortune Away</h3>
             <p class="text-xs text-slate-300 leading-relaxed" data-i18n="c2006.b">Pledged the bulk of his Berkshire shares to charity, most of them over time to the Gates Foundation. In 2010 he and the Gateses founded the Giving Pledge. His own promise was more than 99% of his wealth.</p>
+          </div>
+        </article>
+
+        <article class="snap-start shrink-0 w-[275px] bg-[#131620] border border-white/[0.08] rounded-2xl overflow-hidden">
+          <div class="relative h-36">
+            <img src="images/skyline.jpg" alt="Office towers, standing in for the railroad deal" class="w-full h-full object-cover" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#131620] via-transparent to-transparent"></div>
+            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-md bg-amber-500 text-[#090A0F] font-mono font-bold text-xs" data-i18n="c2010.y">2010 · Age 80</span>
+          </div>
+          <div class="p-3.5">
+            <h3 class="text-sm font-bold text-white mb-1" data-i18n="c2010.t">BNSF Railway</h3>
+            <p class="text-xs text-slate-300 leading-relaxed" data-i18n="c2010.b">Closed the railroad purchase, about $44 billion including debt. An all-in wager that American freight would keep moving.</p>
           </div>
         </article>
 
@@ -791,6 +860,34 @@
       </div>
     </section>
 
+    <section id="sec-bridge" class="px-4 pt-3 pb-2">
+      <h2 class="text-base font-bold text-white" data-i18n="bridge.title">Bridge, and Bill Gates</h2>
+      <p class="text-[11px] text-slate-400 mt-0.5 mb-2" data-i18n="bridge.sub">A friendship built at the table, not on a deal</p>
+      <article class="story-card relative rounded-2xl overflow-hidden border border-white/10">
+        <img src="images/slides/15.jpg" alt="Warren Buffett with Bill Gates among shareholders" class="absolute inset-0 w-full h-full object-cover" style="object-position:center 28%" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#090A0F] via-[#090A0F]/80 to-[#090A0F]/15"></div>
+        <div class="absolute bottom-0 inset-x-0 p-4">
+          <p class="text-[10px] font-mono text-amber-300" data-i18n="bridge.k">Cards, letters, the Pledge</p>
+          <h3 class="text-sm font-bold text-white mt-1" data-i18n="bridge.t">Evenings that outlasted the market</h3>
+          <p class="text-[12px] text-slate-100 leading-relaxed mt-1.5" data-i18n="bridge.b">They met in 1991. Bridge became the regular game. Gates has said Buffett taught him to think in decades; Buffett borrowed Business Adventures and later joined the Gateses on the Giving Pledge. The friendship was not a Berkshire acquisition. It was how two readers spent their evenings, and then how more than half a fortune was aimed outward.</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="sec-pledge" class="px-4 pt-3 pb-2">
+      <h2 class="text-base font-bold text-white" data-i18n="pledge.title">Giving more than 99%</h2>
+      <p class="text-[11px] text-slate-400 mt-0.5 mb-2" data-i18n="pledge.sub">2006 pledge · 2010 Giving Pledge</p>
+      <article class="story-card relative rounded-2xl overflow-hidden border border-white/10">
+        <img src="images/slides/09.jpg" alt="Warren Buffett at the Presidential Medal of Freedom ceremony" class="absolute inset-0 w-full h-full object-cover object-[center_20%]" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#090A0F] via-[#090A0F]/82 to-[#090A0F]/20"></div>
+        <div class="absolute bottom-0 inset-x-0 p-4">
+          <p class="text-[10px] font-mono text-amber-300" data-i18n="pledge.k">The fortune, assigned</p>
+          <h3 class="text-sm font-bold text-white mt-1" data-i18n="pledge.t">Most of it to the Gates Foundation</h3>
+          <p class="text-[12px] text-slate-100 leading-relaxed mt-1.5" data-i18n="pledge.b">In 2006 he pledged the bulk of his Berkshire shares to charity, most of them over time to the Bill &amp; Melinda Gates Foundation, and the rest to his children's foundations. In 2010 he and the Gateses asked other billionaires to give at least half. His own promise was higher than 99%. The stock would keep compounding while the gifts went out year by year.</p>
+        </div>
+      </article>
+    </section>
+
     <section id="sec-gave" class="px-4 py-4 border-t border-white/[0.06]">
       <h2 class="text-base font-bold text-white" data-i18n="gave.title">What He Left</h2>
       <p class="text-[11px] text-amber-200/80 mt-0.5 mb-3" data-i18n="gave.sub">A column on the contribution of one life</p>
@@ -845,7 +942,7 @@
             </div>
             <div class="flip-back"><div class="h-full rounded-2xl overflow-auto border border-amber-400/30 bg-[#191D2B] p-4 flex flex-col">
               <p class="text-[10px] font-mono tracking-wider text-amber-400" data-i18n="ko.kicker">Investment thesis · consumer moat</p>
-              <p class="text-xs text-slate-200 leading-relaxed mt-2" data-i18n="ko.body">About $1.3 billion went in after the 1987 crash. People already trusted the brand, the company could raise prices, and the product did not need reinventing. Berkshire never sold a share.</p>
+              <p class="text-xs text-slate-200 leading-relaxed mt-2" data-i18n="ko.body">About $1.3 billion went in after the 1987 crash. People already trusted the brand, the company could raise prices, and the product did not need reinventing. Berkshire never sold a share. Annual dividends later passed $700 million — more than half the original cost, every year, while the shares stayed on the books.</p>
               <p class="mt-auto pt-3 text-[10px] tracking-wider text-slate-500" data-i18n="moat.back">TAP TO RETURN</p>
             </div>
             </div>
@@ -869,7 +966,7 @@
             </div>
             <div class="flip-back"><div class="h-full rounded-2xl overflow-auto border border-amber-400/30 bg-[#191D2B] p-4 flex flex-col">
               <p class="text-[10px] font-mono tracking-wider text-amber-400" data-i18n="aapl.kicker">Investment thesis · ecosystem lock-in</p>
-              <p class="text-xs text-slate-200 leading-relaxed mt-2" data-i18n="aapl.body">He did not treat Apple as a fragile technology stock. He treated it as a product people will not give up. Berkshire's gain on the holding passed $100 billion.</p>
+              <p class="text-xs text-slate-200 leading-relaxed mt-2" data-i18n="aapl.body">He did not treat Apple as a fragile technology stock. He treated it as a consumer habit: people who will not put the iPhone down. Buying began in 2016. It became Berkshire's largest equity holding. Gains passed $100 billion. He later sold some shares, but the thesis stayed the same — the ecosystem, not the gadget cycle.</p>
               <p class="mt-auto pt-3 text-[10px] tracking-wider text-slate-500" data-i18n="moat.back">TAP TO RETURN</p>
             </div>
             </div>
@@ -893,7 +990,7 @@
             </div>
             <div class="flip-back"><div class="h-full rounded-2xl overflow-auto border border-amber-400/30 bg-[#191D2B] p-4 flex flex-col">
               <p class="text-[10px] font-mono tracking-wider text-amber-400" data-i18n="byd.kicker">Investment thesis · Munger's pick</p>
-              <p class="text-xs text-slate-200 leading-relaxed mt-2" data-i18n="byd.body">$232 million in 2008, on Charlie Munger's conviction in founder Wang Chuanfu: an engineer who built the battery business from the ground up. Berkshire later sold the stake down.</p>
+              <p class="text-xs text-slate-200 leading-relaxed mt-2" data-i18n="byd.body">$232 million in 2008, on Charlie Munger's conviction in founder Wang Chuanfu: an engineer who built the battery business from the ground up. The stake later returned roughly thirty times. Berkshire sold down over the years. It was one of the few times Buffett followed Munger into a Chinese industrial story he would not have found alone.</p>
               <p class="mt-auto pt-3 text-[10px] tracking-wider text-slate-500" data-i18n="moat.back">TAP TO RETURN</p>
             </div>
             </div>
@@ -907,28 +1004,42 @@
         <h2 class="text-base font-bold text-white" data-i18n="own.title">Berkshire, Not Just Stocks</h2>
         <p class="text-[11px] text-slate-400 mt-0.5" data-i18n="own.sub">Whole businesses he bought and kept</p>
       </div>
-      <div class="flex gap-3 overflow-x-auto px-4 pb-1 snap-x snap-mandatory no-scrollbar">
-        <article class="snap-start shrink-0 w-[240px] bg-[#131620] border border-white/[0.08] rounded-2xl p-3.5">
+      <div class="flex flex-col gap-2.5 px-4">
+        <article class="w-full bg-[#131620] border border-white/[0.08] rounded-2xl p-3.5">
           <p class="text-[10px] font-mono text-amber-400" data-i18n="own.g.y">Wholly owned · 1996</p>
           <h3 class="text-sm font-bold text-white mt-1 notranslate">GEICO</h3>
-          <p class="text-xs text-slate-300 leading-relaxed mt-1.5" data-i18n="own.g.b">He bought his first shares in 1951, after taking the train to the company. A large purchase came in 1976, when the insurer was in trouble. Berkshire owned all of it by 1996.</p>
+          <p class="text-xs text-slate-300 leading-relaxed mt-1.5" data-i18n="own.g.b">He bought his first shares in 1951, after taking the train to Washington and asking questions all Saturday. A large purchase came in 1976, when the insurer was in trouble and cheap. Berkshire owned all of it by 1996. Direct-to-consumer insurance, run hard on cost, became one of the engines under the float.</p>
         </article>
-        <article class="snap-start shrink-0 w-[240px] bg-[#131620] border border-white/[0.08] rounded-2xl p-3.5">
+        <article class="w-full bg-[#131620] border border-white/[0.08] rounded-2xl p-3.5">
           <p class="text-[10px] font-mono text-amber-400" data-i18n="own.x.y">Partnership bet · 1964</p>
           <h3 class="text-sm font-bold text-white mt-1 notranslate">American Express</h3>
-          <p class="text-xs text-slate-300 leading-relaxed mt-1.5" data-i18n="own.x.b">During the salad-oil scandal, the Buffett Partnership put a large share of its capital into American Express. The brand held. It stayed a core holding for the rest of his life.</p>
+          <p class="text-xs text-slate-300 leading-relaxed mt-1.5" data-i18n="own.x.b">During the salad-oil scandal, the Buffett Partnership put a large share of its capital into American Express while the market punished the stock. He decided the card and the travelers cheques still had the customers' trust. The brand held. It stayed a core holding for the rest of his life.</p>
         </article>
-        <article class="snap-start shrink-0 w-[240px] bg-[#131620] border border-white/[0.08] rounded-2xl p-3.5">
+        <article class="w-full bg-[#131620] border border-white/[0.08] rounded-2xl p-3.5">
           <p class="text-[10px] font-mono text-amber-400" data-i18n="own.b.y">Largest deal · 2010</p>
           <h3 class="text-sm font-bold text-white mt-1 notranslate">BNSF Railway</h3>
-          <p class="text-xs text-slate-300 leading-relaxed mt-1.5" data-i18n="own.b.b">Closed in 2010, Berkshire's largest acquisition, about $44 billion including debt. A bet that the American economy would keep moving freight by rail.</p>
+          <p class="text-xs text-slate-300 leading-relaxed mt-1.5" data-i18n="own.b.b">Closed in 2010, Berkshire's largest acquisition, about $44 billion including debt. He called it an all-in wager on the United States: freight would keep moving by rail, and a well-run railroad would earn a fair return for decades without needing a new invention every year.</p>
         </article>
-        <article class="snap-start shrink-0 w-[240px] bg-[#131620] border border-white/[0.08] rounded-2xl p-3.5">
+        <article class="w-full bg-[#131620] border border-white/[0.08] rounded-2xl p-3.5">
           <p class="text-[10px] font-mono text-amber-400" data-i18n="own.d.y">Bought · 1998</p>
           <h3 class="text-sm font-bold text-white mt-1 notranslate">Dairy Queen</h3>
-          <p class="text-xs text-slate-300 leading-relaxed mt-1.5" data-i18n="own.d.b">Berkshire bought International Dairy Queen in 1998. He liked the brand, and he ate there. Years later, customers in line with their phones helped him see Apple.</p>
+          <p class="text-xs text-slate-300 leading-relaxed mt-1.5" data-i18n="own.d.b">Berkshire bought International Dairy Queen in 1998. He liked the brand, and he ate there. Years later, watching people in line stare at their phones helped him see Apple as a habit, not a gadget. Soft-serve was never the point. Durable demand was.</p>
         </article>
       </div>
+    </section>
+
+    <section id="sec-sees" class="px-4 pt-3 pb-2">
+      <h2 class="text-base font-bold text-white" data-i18n="sees.title">See's Candies taught him price</h2>
+      <p class="text-[11px] text-slate-400 mt-0.5 mb-2" data-i18n="sees.sub">1972 · the boxed chocolate lesson</p>
+      <article class="story-card relative rounded-2xl overflow-hidden border border-white/10">
+        <img src="images/chocolate.jpg" alt="A box of chocolates, standing in for See's Candies" class="absolute inset-0 w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#090A0F] via-[#090A0F]/82 to-[#090A0F]/20"></div>
+        <div class="absolute bottom-0 inset-x-0 p-4">
+          <p class="text-[10px] font-mono text-amber-300" data-i18n="sees.k">$25 million</p>
+          <h3 class="text-sm font-bold text-white mt-1" data-i18n="sees.t">A brand that could raise the ticket</h3>
+          <p class="text-[12px] text-slate-100 leading-relaxed mt-1.5" data-i18n="sees.b">Berkshire paid about $25 million for See's. The company needed little new capital and could lift prices because customers wanted that box, not a generic chocolate. The cash it threw off helped buy other businesses. Buffett later said See's taught him what a brand is worth — more than another cheap cigar-butt factory.</p>
+        </div>
+      </article>
     </section>
 
     <section id="sec-miss" class="px-4 py-4 border-t border-white/[0.06]">
@@ -1296,13 +1407,13 @@
         'moat.back': '再点返回',
         'ko.stat': '每年股息 7 亿美元以上',
         'ko.kicker': '投资逻辑 · 消费护城河',
-        'ko.body': '1987 年股灾后投入约 13 亿美元。品牌已经被信任，公司有提价能力，产品也不需要被重新发明。伯克希尔一股没卖。',
+        'ko.body': '1987 年股灾后投入约 13 亿美元。品牌已经被信任，公司有提价能力，产品也不需要被重新发明。伯克希尔一股没卖。后来每年股息超过 7 亿美元——比当初成本一半还多，股票却一直留在账上。',
         'aapl.stat': '收益超过 1,000 亿美元',
         'aapl.kicker': '投资逻辑 · 生态锁定',
-        'aapl.body': '他没有把苹果当成一只脆弱的科技股，而当成一件人们不愿放弃的日用品。伯克希尔在这笔持仓上的收益超过 1,000 亿美元。',
+        'aapl.body': '他没有把苹果当成一只脆弱的科技股，而当成一种消费习惯：人们不愿放下手机。2016 年开始买入，后来成了伯克希尔最大的股票仓位，收益超过 1,000 亿美元。后来卖过一部分，但逻辑没变——看的是生态，不是一季一季的新机。',
         'byd.stat': '这笔投资大约 30 倍',
         'byd.kicker': '投资逻辑 · 芒格选的',
-        'byd.body': '2008 年投入 2.32 亿美元。查理·芒格看中创始人王传福：工程师出身，把电池业务从底层做起来。伯克希尔后来逐步卖出了这笔持股。',
+        'byd.body': '2008 年投入 2.32 亿美元。查理·芒格看中创始人王传福：工程师出身，把电池业务从底层做起来。这笔仓位后来大约赚了三十倍。伯克希尔多年里逐步减持。这是少数几次巴菲特跟着芒格走进他自己未必会找到的中国实业故事。',
         'method.title': '方法',
         'method.sub': '他讲了六十年的四件事',
         'method.m1.k': '01 · 格雷厄姆',
@@ -1343,13 +1454,13 @@
         'own.title': '不只是股票',
         'own.sub': '他买下来、并且留住的整家公司',
         'own.g.y': '全资持有 · 1996',
-        'own.g.b': '1951 年他坐火车去了公司，买下第一批股份。1976 年保险公司陷入困境时，他又大笔买入。到 1996 年，伯克希尔拥有全部股权。',
+        'own.g.b': '1951 年他坐火车去华盛顿，问了一整天，买下第一批股份。1976 年保险公司陷入困境、股价便宜时，他又大笔买入。到 1996 年，伯克希尔拥有全部股权。直接面向客户、死抠成本的保险，成了浮存金下面的发动机之一。',
         'own.x.y': '合伙基金重仓 · 1964',
-        'own.x.b': '色拉油丑闻期间，巴菲特合伙基金把很大一部分资本投进美国运通。品牌撑住了。这笔持仓陪他到了最后。',
+        'own.x.b': '色拉油丑闻期间，市场砸美国运通，巴菲特合伙基金却把很大一部分资本投进去。他判断信用卡和旅行支票仍有顾客的信任。品牌撑住了。这笔持仓陪他到了最后。',
         'own.b.y': '最大的收购 · 2010',
-        'own.b.b': '2010 年完成，是伯克希尔最大的一笔收购，连同债务大约 440 亿美元。押的是美国经济还会继续用铁路运货。',
+        'own.b.b': '2010 年完成，是伯克希尔最大的一笔收购，连同债务大约 440 亿美元。他说这是对美国的全押：货运还会继续走铁路，一家管得好的铁路公司，不需要每年发明新东西，也能赚几十年公道回报。',
         'own.d.y': '买入 · 1998',
-        'own.d.b': '伯克希尔在 1998 年买下国际奶品皇后。他喜欢这个牌子，自己也去吃。多年以后，店里排队玩手机的顾客，帮他看懂了苹果。',
+        'own.d.b': '伯克希尔在 1998 年买下国际奶品皇后。他喜欢这个牌子，自己也去吃。多年以后，看着店里排队的人盯着手机，帮他看懂苹果是一种习惯，不是一只电子产品。软冰淇淋从来不是重点，扛得住的需求才是。',
         'miss.title': '他写进信里的错误',
         'miss.sub': '股东信也被他用来记下哪里看错了',
         'miss.d.y': '1993 · 德克斯特鞋业',
@@ -1415,6 +1526,36 @@
         'meet.k': '五月的一个星期六',
         'meet.t': '提问，要问上几个小时',
         'meet.b': '几十年来，股东是坐飞机来开这个会的。子公司在场馆里摆摊，人们拿着喜诗巧克力和可乐穿过大厅。他在台上回答问题，一答就是几小时，查理·芒格坐在旁边，直到 2023 年。他不收学费。他说股东已经付过了，方式就是一直持有。',
+        'bridge.title': '桥牌，还有比尔·盖茨',
+        'bridge.sub': '牌桌上的友谊，不是一笔交易',
+        'bridge.k': '牌局、书信、捐赠誓言',
+        'bridge.t': '比行情更长的那些晚上',
+        'bridge.b': '他们 1991 年相识。桥牌成了固定节目。盖茨说过，巴菲特教他用几十年去想问题；巴菲特借过《商业冒险》，后来又和盖茨夫妇一起发起捐赠誓言。这段友谊不是伯克希尔的收购。那是两个爱读书的人怎么过晚上，然后把大半财富指到外面。',
+        'pledge.title': '捐出超过 99%',
+        'pledge.sub': '2006 年承诺 · 2010 年捐赠誓言',
+        'pledge.k': '财富，已经指定去向',
+        'pledge.t': '大部分交给盖茨基金会',
+        'pledge.b': '2006 年，他承诺把绝大部分伯克希尔股份捐给慈善，大部分按年交给比尔及梅琳达·盖茨基金会，其余交给孩子们的基金会。2010 年，他和盖茨夫妇请其他亿万富翁至少捐出一半。他自己的承诺高于 99%。股票继续复利，礼物按年送出。',
+        'sees.title': '喜诗教他什么叫价格',
+        'sees.sub': '1972 · 那盒巧克力的课',
+        'sees.k': '2,500 万美元',
+        'sees.t': '一个能提价的品牌',
+        'sees.b': '伯克希尔花大约 2,500 万美元买下喜诗。公司几乎不需要新资本，又能涨价，因为顾客要的是那一盒，不是随便一块巧克力。它吐出的现金，后来买进别的生意。巴菲特后来说，喜诗教他品牌值多少——比又一家便宜的烟蒂工厂值钱。',
+        'c1973.y': '1973 · 42 岁',
+        'c1973.t': '华盛顿邮报',
+        'c1973.b': '市价被压低时开始买入《华盛顿邮报》。他进了凯瑟琳·格雷厄姆的董事会，一坐就是几十年。',
+        'c1983.y': '1983 · 53 岁',
+        'c1983.t': 'B 夫人的店',
+        'c1983.b': '握手买下内布拉斯加家具城的大部分，大约 5,500 万美元。顾客早就在那里。',
+        'c1991.y': '1991 · 61 岁',
+        'c1991.t': '所罗门得救',
+        'c1991.b': '国债丑闻后出任临时董事长。他对员工说，名声排在钱前面。',
+        'c1996.y': '1996 · 66 岁',
+        'c1996.t': 'B 股',
+        'c1996.b': '设立 B 股，好让家庭可以送出股票。A 股从未拆分。股东手册印在年报最前面。',
+        'c2010.y': '2010 · 80 岁',
+        'c2010.t': 'BNSF 铁路',
+        'c2010.b': '完成铁路收购，含债务约 440 亿美元。押注美国货运会继续跑下去。',
         'c1930.y': '1930 · 出生',
         'c1930.t': '奥马哈',
         'c1930.b': '8 月 30 日出生，父母是霍华德和莱拉·巴菲特。父亲进入国会后，全家曾随他去华盛顿。沃伦那时已经知道自己要哪一座城市。',
@@ -1569,13 +1710,13 @@
         'moat.back': '再點返回',
         'ko.stat': '每年股息 7 億美元以上',
         'ko.kicker': '投資邏輯 · 消費護城河',
-        'ko.body': '1987 年股災後投入約 13 億美元。品牌已經被信任，公司有提價能力，產品也不需要被重新發明。波克夏一股沒賣。',
+        'ko.body': '1987 年股災後投入約 13 億美元。品牌已經被信任，公司有提價能力，產品也不需要被重新發明。波克夏一股沒賣。後來每年股息超過 7 億美元——比當初成本一半還多，股票卻一直留在帳上。',
         'aapl.stat': '收益超過 1,000 億美元',
         'aapl.kicker': '投資邏輯 · 生態鎖定',
-        'aapl.body': '他沒有把蘋果當成一檔脆弱的科技股，而當成一件人們不願放棄的日用品。波克夏在這筆持股上的收益超過 1,000 億美元。',
+        'aapl.body': '他沒有把蘋果當成一檔脆弱的科技股，而當成一種消費習慣：人們不願放下手機。2016 年開始買入，後來成了波克夏最大的股票倉位，收益超過 1,000 億美元。後來賣過一部分，但邏輯沒變——看的是生態，不是一季一季的新機。',
         'byd.stat': '這筆投資大約 30 倍',
         'byd.kicker': '投資邏輯 · 蒙格選的',
-        'byd.body': '2008 年投入 2.32 億美元。查理·蒙格看中創辦人王傳福：工程師出身，把電池業務從底層做起來。波克夏後來逐步賣出了這筆持股。',
+        'byd.body': '2008 年投入 2.32 億美元。查理·蒙格看中創辦人王傳福：工程師出身，把電池業務從底層做起來。這筆倉位後來大約賺了三十倍。波克夏多年裡逐步減持。這是少數幾次巴菲特跟著蒙格走進他自己未必會找到的中國實業故事。',
         'method.title': '方法',
         'method.sub': '他講了六十年的四件事',
         'method.m1.k': '01 · 葛拉漢',
@@ -1616,13 +1757,13 @@
         'own.title': '不只是股票',
         'own.sub': '他買下來、並且留住的整家公司',
         'own.g.y': '全資持有 · 1996',
-        'own.g.b': '1951 年他坐火車去了公司，買下第一批股份。1976 年保險公司陷入困境時，他又大筆買進。到 1996 年，波克夏擁有全部股權。',
+        'own.g.b': '1951 年他坐火車去華盛頓，問了一整天，買下第一批股份。1976 年保險公司陷入困境、股價便宜時，他又大筆買進。到 1996 年，波克夏擁有全部股權。直接面對客戶、死抠成本的保險，成了浮存金下面的發動機之一。',
         'own.x.y': '合夥基金重倉 · 1964',
-        'own.x.b': '沙拉油醜聞期間，巴菲特合夥基金把很大一部分資本投進美國運通。品牌撐住了。這筆持股陪他到了最後。',
+        'own.x.b': '沙拉油醜聞期間，市場砸美國運通，巴菲特合夥基金卻把很大一部分資本投進去。他判斷信用卡和旅行支票仍有顧客的信任。品牌撐住了。這筆持股陪他到了最後。',
         'own.b.y': '最大的收購 · 2010',
-        'own.b.b': '2010 年完成，是波克夏最大的一筆收購，連同債務大約 440 億美元。押的是美國經濟還會繼續用鐵路運貨。',
+        'own.b.b': '2010 年完成，是波克夏最大的一筆收購，連同債務大約 440 億美元。他說這是對美國的全押：貨運還會繼續走鐵路，一家管得好的鐵路公司，不需要每年發明新東西，也能賺幾十年公道回報。',
         'own.d.y': '買入 · 1998',
-        'own.d.b': '波克夏在 1998 年買下國際乳品皇后。他喜歡這個牌子，自己也去吃。多年以後，店裡排隊玩手機的顧客，幫他看懂了蘋果。',
+        'own.d.b': '波克夏在 1998 年買下國際乳品皇后。他喜歡這個牌子，自己也去吃。多年以後，看著店裡排隊的人盯著手機，幫他看懂蘋果是一種習慣，不是一隻電子產品。軟冰淇淋從來不是重點，扛得住的需求才是。',
         'miss.title': '他寫進信裡的錯誤',
         'miss.sub': '股東信也被他用來記下哪裡看錯了',
         'miss.d.y': '1993 · 德克斯特鞋業',
@@ -1688,6 +1829,36 @@
         'meet.k': '五月的一個星期六',
         'meet.t': '提問，要問上幾個小時',
         'meet.b': '幾十年來，股東是坐飛機來開這個會的。子公司在場館裡擺攤，人們拿著時思巧克力和可樂穿過大廳。他在台上回答問題，一答就是幾小時，查理·蒙格坐在旁邊，直到 2023 年。他不收學費。他說股東已經付過了，方式就是一直持有。',
+        'bridge.title': '橋牌，還有比爾·蓋茲',
+        'bridge.sub': '牌桌上的友誼，不是一筆交易',
+        'bridge.k': '牌局、書信、捐贈誓言',
+        'bridge.t': '比行情更長的那些晚上',
+        'bridge.b': '他們 1991 年相識。橋牌成了固定節目。蓋茲說過，巴菲特教他用幾十年去想問題；巴菲特借過《商業冒險》，後來又和蓋茲夫婦一起發起捐贈誓言。這段友誼不是波克夏的收購。那是兩個愛讀書的人怎麼過晚上，然後把大半財富指到外面。',
+        'pledge.title': '捐出超過 99%',
+        'pledge.sub': '2006 年承諾 · 2010 年捐贈誓言',
+        'pledge.k': '財富，已經指定去向',
+        'pledge.t': '大部分交給蓋茲基金會',
+        'pledge.b': '2006 年，他承諾把絕大部分波克夏股份捐給慈善，大部分按年交給比爾及梅琳達·蓋茲基金會，其餘交給孩子們的基金會。2010 年，他和蓋茲夫婦請其他億萬富翁至少捐出一半。他自己的承諾高於 99%。股票繼續複利，禮物按年送出。',
+        'sees.title': '時思教他什麼叫價格',
+        'sees.sub': '1972 · 那盒巧克力的課',
+        'sees.k': '2,500 萬美元',
+        'sees.t': '一個能提價的品牌',
+        'sees.b': '波克夏花大約 2,500 萬美元買下時思。公司幾乎不需要新資本，又能漲價，因為顧客要的是那一盒，不是隨便一塊巧克力。它吐出的現金，後來買進別的生意。巴菲特後來說，時思教他品牌值多少——比又一家便宜的煙蒂工廠值錢。',
+        'c1973.y': '1973 · 42 歲',
+        'c1973.t': '華盛頓郵報',
+        'c1973.b': '市價被壓低時開始買入《華盛頓郵報》。他進了凱薩琳·葛拉漢的董事會，一坐就是幾十年。',
+        'c1983.y': '1983 · 53 歲',
+        'c1983.t': 'B 夫人的店',
+        'c1983.b': '握手買下內布拉斯加家具城的大部分，大約 5,500 萬美元。顧客早就在那裡。',
+        'c1991.y': '1991 · 61 歲',
+        'c1991.t': '所羅門得救',
+        'c1991.b': '國債醜聞後出任臨時董事長。他對員工說，名聲排在錢前面。',
+        'c1996.y': '1996 · 66 歲',
+        'c1996.t': 'B 股',
+        'c1996.b': '設立 B 股，好讓家庭可以送出股票。A 股從未拆分。股東手冊印在年報最前面。',
+        'c2010.y': '2010 · 80 歲',
+        'c2010.t': 'BNSF 鐵路',
+        'c2010.b': '完成鐵路收購，含債務約 440 億美元。押注美國貨運會繼續跑下去。',
         'c1930.y': '1930 · 出生',
         'c1930.t': '奧馬哈',
         'c1930.b': '8 月 30 日出生，父母是霍華德和萊拉·巴菲特。父親進入國會後，全家曾隨他去華盛頓。華倫那時已經知道自己要哪一座城市。',
@@ -1811,7 +1982,7 @@
 
     const COUNTRY_TO_LANG = {
       CN: 'zh-CN', SG: 'zh-CN', TW: 'zh-TW', HK: 'zh-TW', MO: 'zh-TW',
-      MY: 'ms', ID: 'id', JP: 'ja', KR: 'ko', TH: 'th', VN: 'vi', PH: 'tl',
+      MY: 'zh-CN', ID: 'id', JP: 'ja', KR: 'ko', TH: 'th', VN: 'vi', PH: 'tl',
       ES: 'es', MX: 'es', AR: 'es', CO: 'es', FR: 'fr', DE: 'de', AT: 'de', CH: 'de',
       SA: 'ar', AE: 'ar', EG: 'ar', IN: 'hi', BR: 'pt', PT: 'pt', RU: 'ru',
       IT: 'it', TR: 'tr', NL: 'nl', PL: 'pl', SE: 'sv', NO: 'no', DK: 'da', FI: 'fi',
@@ -2043,9 +2214,8 @@
     function selectLanguage(langCode, isManual) {
       localStorage.setItem('wb_selected_lang', langCode);
       if (isManual) {
-        // Session only: next visit still follows IP.
-        sessionStorage.setItem('wb_lang_manual', langCode);
-        localStorage.removeItem('wb_lang_manual');
+        localStorage.setItem('wb_lang_manual', 'true');
+        sessionStorage.removeItem('wb_lang_manual');
         closeLangModal();
       }
       applyLanguage(langCode);
@@ -2176,32 +2346,33 @@
     }
 
     async function initAutoIPLanguage() {
-      // Drop old sticky prefs that used to ignore IP after one bad detect.
-      const sessionManual = sessionStorage.getItem('wb_lang_manual');
-      if (sessionManual) {
-        applyLanguage(sessionManual);
+      const manual = localStorage.getItem('wb_lang_manual') === 'true';
+      const saved = localStorage.getItem('wb_selected_lang');
+      if (manual && saved) {
+        applyLanguage(saved);
         setStatus('lang.manual');
         return;
       }
-      localStorage.removeItem('wb_lang_manual');
-      localStorage.removeItem('wb_selected_lang');
+
+      // Paint browser language first so the page is not stuck in a leftover Google language.
+      const quick = matchNavigator();
+      if (quick) applyLanguage(quick.code);
 
       const country = await detectCountryCode();
       if (country) {
         let detected = COUNTRY_TO_LANG[country] || 'en';
-        // In MY/SG, Chinese browser language beats the national default.
-        if (country === 'MY' || country === 'SG') {
-          const nav = (navigator.language || '').toLowerCase();
-          if (nav.startsWith('zh')) {
-            detected = (nav.includes('tw') || nav.includes('hk') || nav.includes('mo')) ? 'zh-TW' : 'zh-CN';
-          }
+        const nav = (navigator.language || '').toLowerCase();
+        if ((country === 'MY' || country === 'SG') && nav.startsWith('zh')) {
+          detected = (nav.includes('tw') || nav.includes('hk') || nav.includes('mo')) ? 'zh-TW' : 'zh-CN';
+        }
+        if (nav.startsWith('zh') && (detected === 'ms' || detected === 'en')) {
+          detected = (nav.includes('tw') || nav.includes('hk') || nav.includes('mo')) ? 'zh-TW' : 'zh-CN';
         }
         localStorage.setItem('wb_selected_lang', detected);
         applyLanguage(detected);
         setStatus('lang.saved');
         return;
       }
-      const quick = matchNavigator();
       const code = quick ? quick.code : 'en';
       localStorage.setItem('wb_selected_lang', code);
       applyLanguage(code);
@@ -2224,9 +2395,9 @@
     function mountPanels() {
       const host = document.getElementById('panel-host');
       const groups = [
-        ['profile', ['sec-hero', 'sec-born', 'sec-boy', 'sec-susan', 'sec-day', 'sec-meet', 'sec-farewell', 'sec-life', 'sec-method', 'sec-people', 'sec-gave']],
+        ['profile', ['sec-hero', 'sec-born', 'sec-boy', 'sec-susan', 'sec-day', 'sec-meet', 'sec-bridge', 'sec-pledge', 'sec-farewell', 'sec-life', 'sec-method', 'sec-people', 'sec-gave']],
         ['timeline', ['sec-timeline']],
-        ['moat', ['sec-moat', 'sec-owners', 'sec-mrsb', 'sec-post', 'sec-float', 'sec-pcp', 'sec-miss']],
+        ['moat', ['sec-moat', 'sec-owners', 'sec-sees', 'sec-mrsb', 'sec-post', 'sec-float', 'sec-pcp', 'sec-miss']],
         ['snow', ['sec-letters', 'sec-manual', 'sec-split', 'sec-salomon', 'sec-brooks', 'sec-books', 'sec-snowball']]
       ];
       groups.forEach(([name, ids], index) => {
