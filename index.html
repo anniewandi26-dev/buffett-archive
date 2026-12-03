@@ -149,84 +149,91 @@
     }
     .tab-panel {
       height: 100%;
-      display: flex;
-      overflow-x: auto;
-      overflow-y: hidden;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
+      display: block;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
       -ms-overflow-style: none;
+      padding-bottom: 0.75rem;
     }
     .tab-panel::-webkit-scrollbar { display: none; }
     .tab-panel.is-off { display: none; }
     .tab-panel > section,
     .tab-panel > footer {
-      flex: 0 0 100%;
       width: 100%;
-      height: 100%;
-      max-height: 100%;
-      overflow: hidden;
-      scroll-snap-align: start;
-      scroll-snap-stop: always;
+      height: auto;
+      max-height: none;
+      overflow: visible;
+      display: block;
+    }
+    #sec-hero > .relative {
+      height: 20rem;
       display: flex;
       flex-direction: column;
     }
-    .tab-panel > section > .flex.flex-col,
-    .tab-panel > section > .grid,
-    .tab-panel > section > .overflow-x-auto {
-      flex: 1 1 auto;
-      min-height: 0;
-    }
-    #sec-hero > .relative { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-    #sec-hero > .grid,
-    #sec-hero > p { flex: none; }
     #hero-slides { height: 100% !important; flex: 1; }
-    .tab-panel > section { padding-bottom: 1.15rem !important; box-sizing: border-box; }
-    #sec-farewell > .flex { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
-    #sec-farewell article { min-height: 0; overflow: hidden; }
-    #sec-life > article { flex: 1; min-height: 0; }
-    #sec-life > article img { height: 100%; }
-    #sec-life > .grid { flex: none; }
-    #sec-people > .flex > article,
-    #sec-gave > .flex > article,
-    #sec-miss > .flex > article,
-    #sec-books > .flex > article { flex: 1 1 0; min-height: 0; overflow: hidden; }
-    #sec-method > .grid { align-content: stretch; }
-    #sec-method article { min-height: 0; overflow: hidden; }
-    #sec-timeline .overflow-x-auto { align-items: stretch; }
-    #sec-timeline article { height: 100%; display: flex; flex-direction: column; overflow: hidden; }
-    #sec-timeline article .h-36 { height: auto; flex: 1 1 auto; min-height: 6rem; }
-    #sec-timeline article > div { flex: none; }
-    #sec-moat > .flex { flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .story-card {
+      display: flex;
+      flex-direction: column;
+      background: #131620;
+    }
+    .story-card > img {
+      position: relative !important;
+      inset: auto !important;
+      width: 100%;
+      height: 11.5rem !important;
+      object-fit: cover;
+      flex: none;
+    }
+    .story-card > div.absolute.inset-0 {
+      display: none;
+    }
+    .story-card > .absolute.bottom-0 {
+      position: relative !important;
+      inset: auto !important;
+      padding: 0.85rem 1rem 1rem !important;
+      background: #131620;
+    }
+    .story-card > .absolute.bottom-0 .text-slate-100 {
+      color: #cbd5e1 !important;
+    }
+    #sec-moat > .flex {
+      flex-direction: row;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      gap: 0.75rem;
+      padding: 0 1rem 0.25rem;
+    }
     #sec-moat > .flex::-webkit-scrollbar { display: none; }
-    #sec-moat .flip-card { height: 100%; width: 86%; flex: 0 0 86%; scroll-snap-align: start; touch-action: manipulation; }
-    #sec-moat .flip-front .h-28 { flex: 1 1 auto; height: auto !important; min-height: 0; }
-    #sec-moat .flip-back .text-xs { font-size: 1.125rem; line-height: 1.75; }
-    #sec-owners .overflow-x-auto { align-items: flex-start; }
-    #sec-owners article { height: auto; }
+    #sec-moat .flip-card {
+      height: 268px;
+      width: 78%;
+      flex: 0 0 78%;
+      scroll-snap-align: start;
+      touch-action: manipulation;
+    }
     #sec-letters > .quote-card {
-      flex: 1;
-      min-height: 0;
-      overflow: hidden;
+      min-height: 11rem;
       cursor: pointer;
       touch-action: manipulation;
-      justify-content: center;
     }
-    #quote-text { font-size: 1.35rem; line-height: 1.7; font-weight: 650; }
-    #sec-snowball > .rounded-2xl { flex: 1; min-height: 0; overflow: auto; scrollbar-width: none; }
-    #sec-snowball > .rounded-2xl::-webkit-scrollbar { display: none; }
-    #panel-dots {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0.35rem;
+    #quote-text { font-size: 1.05rem; line-height: 1.65; font-weight: 600; }
+    #panel-dots { display: none !important; }
+    #sec-timeline .overflow-x-auto {
       display: flex;
-      justify-content: center;
-      gap: 0.35rem;
-      pointer-events: none;
+      flex-direction: column;
+      gap: 0.75rem;
+      overflow: visible;
+      padding-bottom: 0.5rem;
     }
-    .panel-dot { width: 0.35rem; height: 0.35rem; border-radius: 999px; background: rgba(148, 163, 184, 0.45); }
-    .panel-dot.is-on { width: 0.9rem; background: #F59E0B; }
+    #sec-timeline article {
+      width: 100% !important;
+      max-width: none;
+      flex-shrink: 0;
+    }
+    #sec-timeline article .h-36 { height: 9.5rem; }
 
     .hero-slide {
       position: absolute;
@@ -353,7 +360,7 @@
     <section id="sec-born" class="px-4 pt-3 pb-2">
       <h2 class="text-base font-bold text-white" data-i18n="born.title">Omaha, from the first day</h2>
       <p class="text-[11px] text-slate-400 mt-0.5 mb-2" data-i18n="born.sub">He left the city only when someone else made him</p>
-      <article class="relative flex-1 min-h-0 rounded-2xl overflow-hidden border border-white/10">
+      <article class="story-card relative rounded-2xl overflow-hidden border border-white/10">
         <img src="images/house.jpg" alt="The Omaha house Warren Buffett bought in 1958 and lived in for the rest of his life" class="absolute inset-0 w-full h-full object-cover" style="object-position:18% 42%" />
         <div class="absolute inset-0 bg-gradient-to-t from-[#090A0F] via-[#090A0F]/78 to-[#090A0F]/15"></div>
         <div class="absolute bottom-0 inset-x-0 p-4">
@@ -367,7 +374,7 @@
     <section id="sec-boy" class="px-4 pt-3 pb-2">
       <h2 class="text-base font-bold text-white" data-i18n="boy.title">The boy who counted</h2>
       <p class="text-[11px] text-slate-400 mt-0.5 mb-2" data-i18n="boy.sub">Gum, papers, pinball, then a farm</p>
-      <article class="relative flex-1 min-h-0 rounded-2xl overflow-hidden border border-white/10">
+      <article class="story-card relative rounded-2xl overflow-hidden border border-white/10">
         <img src="images/slides/02.jpg" alt="Warren Buffett senior yearbook portrait, Woodrow Wilson High School, 1947" class="absolute inset-0 w-full h-full object-cover" style="object-position:center 12%" />
         <div class="absolute inset-0 bg-gradient-to-t from-[#090A0F] via-[#090A0F]/80 to-[#090A0F]/20"></div>
         <div class="absolute bottom-0 inset-x-0 p-4">
@@ -381,7 +388,7 @@
     <section id="sec-susan" class="px-4 pt-3 pb-2">
       <h2 class="text-base font-bold text-white" data-i18n="susan.title">Susan, the children, Astrid</h2>
       <p class="text-[11px] text-slate-400 mt-0.5 mb-2" data-i18n="susan.sub">The life inside the house</p>
-      <article class="relative flex-1 min-h-0 rounded-2xl overflow-hidden border border-white/10">
+      <article class="story-card relative rounded-2xl overflow-hidden border border-white/10">
         <img src="images/slides/05.jpg" alt="Warren Buffett in 2010, the years after he married Astrid Menks" class="absolute inset-0 w-full h-full object-cover" style="object-position:center 18%" />
         <div class="absolute inset-0 bg-gradient-to-t from-[#090A0F] via-[#090A0F]/80 to-[#090A0F]/20"></div>
         <div class="absolute bottom-0 inset-x-0 p-4">
@@ -395,7 +402,7 @@
     <section id="sec-day" class="px-4 pt-3 pb-2">
       <h2 class="text-base font-bold text-white" data-i18n="day.title">A day at Kiewit Plaza</h2>
       <p class="text-[11px] text-slate-400 mt-0.5 mb-2" data-i18n="day.sub">No tower. A desk, a stack of paper, a drive home</p>
-      <article class="relative flex-1 min-h-0 rounded-2xl overflow-hidden border border-white/10">
+      <article class="story-card relative rounded-2xl overflow-hidden border border-white/10">
         <img src="images/speaking.jpg" alt="Warren Buffett speaking with students in 2005" class="absolute inset-0 w-full h-full object-cover" style="object-position:center 22%" />
         <div class="absolute inset-0 bg-gradient-to-t from-[#090A0F] via-[#090A0F]/82 to-[#090A0F]/25"></div>
         <div class="absolute bottom-0 inset-x-0 p-4">
@@ -409,7 +416,7 @@
     <section id="sec-meet" class="px-4 pt-3 pb-2">
       <h2 class="text-base font-bold text-white" data-i18n="meet.title">The meeting was the classroom</h2>
       <p class="text-[11px] text-slate-400 mt-0.5 mb-2" data-i18n="meet.sub">Once a year, Omaha filled up</p>
-      <article class="relative flex-1 min-h-0 rounded-2xl overflow-hidden border border-white/10">
+      <article class="story-card relative rounded-2xl overflow-hidden border border-white/10">
         <img src="images/slides/15.jpg" alt="Warren Buffett with Bill Gates among shareholders" class="absolute inset-0 w-full h-full object-cover" style="object-position:center 28%" />
         <div class="absolute inset-0 bg-gradient-to-t from-[#090A0F] via-[#090A0F]/80 to-[#090A0F]/15"></div>
         <div class="absolute bottom-0 inset-x-0 p-4">
@@ -459,9 +466,9 @@
             <svg class="w-4 h-4 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
             <span data-i18n="tl.title">Life &amp; Snowball</span>
           </h2>
-          <p class="text-[11px] text-slate-400 mt-0.5" data-i18n="tl.sub">Swipe sideways through the milestones</p>
+          <p class="text-[11px] text-slate-400 mt-0.5" data-i18n="tl.sub">Scroll down through the milestones</p>
         </div>
-        <span class="shrink-0 text-[10px] font-mono text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded" data-i18n="tl.swipe">SWIPE →</span>
+        <span class="shrink-0 text-[10px] font-mono text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded" data-i18n="tl.swipe">SCROLL ↓</span>
       </div>
 
       <div class="flex gap-3.5 overflow-x-auto px-4 pb-2 snap-x snap-mandatory no-scrollbar">
@@ -949,7 +956,7 @@
     <section id="sec-mrsb" class="px-4 pt-3 pb-2">
       <h2 class="text-base font-bold text-white" data-i18n="mrsb.title">Mrs. B and the furniture store</h2>
       <p class="text-[11px] text-slate-400 mt-0.5 mb-2" data-i18n="mrsb.sub">A handshake in Omaha, 1983</p>
-      <article class="relative flex-1 min-h-0 rounded-2xl overflow-hidden border border-white/10">
+      <article class="story-card relative rounded-2xl overflow-hidden border border-white/10">
         <img src="images/slides/08.jpg" alt="Warren Buffett signing for someone at an Omaha restaurant" class="absolute inset-0 w-full h-full object-cover" style="object-position:68% 18%" />
         <div class="absolute inset-0 bg-gradient-to-t from-[#090A0F] via-[#090A0F]/82 to-[#090A0F]/25"></div>
         <div class="absolute bottom-0 inset-x-0 p-4">
@@ -963,7 +970,7 @@
     <section id="sec-post" class="px-4 pt-3 pb-2">
       <h2 class="text-base font-bold text-white" data-i18n="post.title">The paper he read</h2>
       <p class="text-[11px] text-slate-400 mt-0.5 mb-2" data-i18n="post.sub">Washington Post, from 1973</p>
-      <article class="relative flex-1 min-h-0 rounded-2xl overflow-hidden border border-white/10">
+      <article class="story-card relative rounded-2xl overflow-hidden border border-white/10">
         <img src="images/newspapers.jpg" alt="Stacks of newspapers" class="absolute inset-0 w-full h-full object-cover" />
         <div class="absolute inset-0 bg-gradient-to-t from-[#090A0F] via-[#090A0F]/82 to-[#090A0F]/20"></div>
         <div class="absolute bottom-0 inset-x-0 p-4">
@@ -977,7 +984,7 @@
     <section id="sec-float" class="px-4 pt-3 pb-2">
       <h2 class="text-base font-bold text-white" data-i18n="float.title">Other people's money, held still</h2>
       <p class="text-[11px] text-slate-400 mt-0.5 mb-2" data-i18n="float.sub">What the insurers were actually for</p>
-      <article class="relative flex-1 min-h-0 rounded-2xl overflow-hidden border border-white/10">
+      <article class="story-card relative rounded-2xl overflow-hidden border border-white/10">
         <img src="images/skyline.jpg" alt="Office towers, standing in for the insurance companies" class="absolute inset-0 w-full h-full object-cover" />
         <div class="absolute inset-0 bg-gradient-to-t from-[#090A0F] via-[#090A0F]/82 to-[#090A0F]/20"></div>
         <div class="absolute bottom-0 inset-x-0 p-4">
@@ -991,7 +998,7 @@
     <section id="sec-pcp" class="px-4 pt-3 pb-2">
       <h2 class="text-base font-bold text-white" data-i18n="pcp.title">The price, written down</h2>
       <p class="text-[11px] text-slate-400 mt-0.5 mb-2" data-i18n="pcp.sub">Precision Castparts, 2016</p>
-      <article class="relative flex-1 min-h-0 rounded-2xl overflow-hidden border border-white/10">
+      <article class="story-card relative rounded-2xl overflow-hidden border border-white/10">
         <img src="images/mill.jpg" alt="An industrial workshop, standing in for a factory business" class="absolute inset-0 w-full h-full object-cover" />
         <div class="absolute inset-0 bg-gradient-to-t from-[#090A0F] via-[#090A0F]/82 to-[#090A0F]/25"></div>
         <div class="absolute bottom-0 inset-x-0 p-4">
@@ -1018,7 +1025,7 @@
     <section id="sec-manual" class="px-4 pt-3 pb-2">
       <h2 class="text-base font-bold text-white" data-i18n="manual.title">The manual he put in front</h2>
       <p class="text-[11px] text-slate-400 mt-0.5 mb-2" data-i18n="manual.sub">Read this before the numbers</p>
-      <article class="relative flex-1 min-h-0 rounded-2xl overflow-hidden border border-white/10">
+      <article class="story-card relative rounded-2xl overflow-hidden border border-white/10">
         <img src="images/reading.jpg" alt="A long wall of books" class="absolute inset-0 w-full h-full object-cover" />
         <div class="absolute inset-0 bg-gradient-to-t from-[#090A0F] via-[#090A0F]/84 to-[#090A0F]/25"></div>
         <div class="absolute bottom-0 inset-x-0 p-4">
@@ -1032,7 +1039,7 @@
     <section id="sec-split" class="px-4 pt-3 pb-2">
       <h2 class="text-base font-bold text-white" data-i18n="split.title">The share he would not split</h2>
       <p class="text-[11px] text-slate-400 mt-0.5 mb-2" data-i18n="split.sub">Class A stayed whole. Class B was the door</p>
-      <article class="relative flex-1 min-h-0 rounded-2xl overflow-hidden border border-white/10">
+      <article class="story-card relative rounded-2xl overflow-hidden border border-white/10">
         <img src="images/newspapers.jpg" alt="Newspapers, standing in for the record of the share classes" class="absolute inset-0 w-full h-full object-cover" />
         <div class="absolute inset-0 bg-gradient-to-t from-[#090A0F] via-[#090A0F]/84 to-[#090A0F]/20"></div>
         <div class="absolute bottom-0 inset-x-0 p-4">
@@ -1046,7 +1053,7 @@
     <section id="sec-salomon" class="px-4 pt-3 pb-2">
       <h2 class="text-base font-bold text-white" data-i18n="sal.title">Reputation, above the money</h2>
       <p class="text-[11px] text-slate-400 mt-0.5 mb-2" data-i18n="sal.sub">Salomon Brothers, 1991</p>
-      <article class="relative flex-1 min-h-0 rounded-2xl overflow-hidden border border-white/10">
+      <article class="story-card relative rounded-2xl overflow-hidden border border-white/10">
         <img src="images/slides/23.jpg" alt="Warren Buffett in a 2010 White House interview" class="absolute inset-0 w-full h-full object-cover" style="object-position:70% 30%" />
         <div class="absolute inset-0 bg-gradient-to-t from-[#090A0F] via-[#090A0F]/82 to-[#090A0F]/20"></div>
         <div class="absolute bottom-0 inset-x-0 p-4">
@@ -1060,7 +1067,7 @@
     <section id="sec-brooks" class="px-4 pt-3 pb-2">
       <h2 class="text-base font-bold text-white" data-i18n="brooks.title">The book he pressed on Gates</h2>
       <p class="text-[11px] text-slate-400 mt-0.5 mb-2" data-i18n="brooks.sub">A short shelf, on purpose</p>
-      <article class="relative flex-1 min-h-0 rounded-2xl overflow-hidden border border-white/10">
+      <article class="story-card relative rounded-2xl overflow-hidden border border-white/10">
         <img src="images/library.jpg" alt="Library shelves" class="absolute inset-0 w-full h-full object-cover" />
         <div class="absolute inset-0 bg-gradient-to-t from-[#090A0F] via-[#090A0F]/84 to-[#090A0F]/20"></div>
         <div class="absolute bottom-0 inset-x-0 p-4">
@@ -1251,8 +1258,8 @@
         'c2016.y': '2016 · 85 岁',
         'c2026.y': '2026 · 96 岁',
         'tl.title': '人生与雪球',
-        'tl.sub': '左右滑动，看关键节点',
-        'tl.swipe': '滑动 →',
+        'tl.sub': '往下看完整年表',
+        'tl.swipe': '下滑 ↓',
         'c1942.t': '第一笔股票',
         'c1942.b': '用卖口香糖和送报攒下的钱，以每股 38 美元买入 3 股 Cities Service 优先股。他在大约 40 美元卖掉，股价后来继续上涨。他一直记得：卖得太早，代价很长。',
         'c1951.t': '师从格雷厄姆',
@@ -1524,8 +1531,8 @@
         'c2016.y': '2016 · 85 歲',
         'c2026.y': '2026 · 96 歲',
         'tl.title': '人生與雪球',
-        'tl.sub': '左右滑動，看關鍵節點',
-        'tl.swipe': '滑動 →',
+        'tl.sub': '往下看完整年表',
+        'tl.swipe': '下滑 ↓',
         'c1942.t': '第一筆股票',
         'c1942.b': '用賣口香糖和送報攢下的錢，以每股 38 美元買進 3 股 Cities Service 優先股。他在大約 40 美元賣掉，股價後來繼續上漲。他一直記得：賣得太早，代價很長。',
         'c1951.t': '師從葛拉漢',
@@ -2181,7 +2188,14 @@
 
       const country = await detectCountryCode();
       if (country) {
-        const detected = COUNTRY_TO_LANG[country] || 'en';
+        let detected = COUNTRY_TO_LANG[country] || 'en';
+        // In MY/SG, Chinese browser language beats the national default.
+        if (country === 'MY' || country === 'SG') {
+          const nav = (navigator.language || '').toLowerCase();
+          if (nav.startsWith('zh')) {
+            detected = (nav.includes('tw') || nav.includes('hk') || nav.includes('mo')) ? 'zh-TW' : 'zh-CN';
+          }
+        }
         localStorage.setItem('wb_selected_lang', detected);
         applyLanguage(detected);
         setStatus('lang.saved');
@@ -2194,30 +2208,11 @@
       setStatus('lang.offline');
     }
 
-    function paintDots(panel) {
-      const dots = document.getElementById('panel-dots');
-      const pages = panel.querySelectorAll(':scope > section');
-      dots.innerHTML = '';
-      if (pages.length < 2) {
-        dots.classList.add('hidden');
-        return;
-      }
-      dots.classList.remove('hidden');
-      pages.forEach((_, index) => {
-        const dot = document.createElement('span');
-        dot.className = 'panel-dot' + (index === 0 ? ' is-on' : '');
-        dots.appendChild(dot);
-      });
-    }
-
     function showPanel(name) {
       document.querySelectorAll('.tab-panel').forEach((panel) => {
         const on = panel.dataset.panel === name;
         panel.classList.toggle('is-off', !on);
-        if (on) {
-          panel.scrollLeft = 0;
-          paintDots(panel);
-        }
+        if (on) panel.scrollTop = 0;
       });
       document.querySelectorAll('[data-tab]').forEach((btn) => {
         const on = btn.dataset.tab === name;
@@ -2242,19 +2237,11 @@
           const el = document.getElementById(id);
           if (el) panel.appendChild(el);
         });
-        panel.addEventListener('scroll', () => {
-          if (panel.classList.contains('is-off')) return;
-          const indexNow = Math.round(panel.scrollLeft / Math.max(panel.clientWidth, 1));
-          document.querySelectorAll('#panel-dots .panel-dot').forEach((dot, dotIndex) => {
-            dot.classList.toggle('is-on', dotIndex === indexNow);
-          });
-        }, { passive: true });
         host.appendChild(panel);
       });
       const foot = document.querySelector('#app-shell > footer');
       const snow = host.querySelector('[data-panel="snow"] #sec-snowball');
       if (foot && snow) snow.appendChild(foot);
-      paintDots(host.querySelector('[data-panel="profile"]'));
     }
 
     function initNav() {
