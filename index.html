@@ -129,6 +129,90 @@
       z-index: 40;
     }
 
+    html, body { height: 100%; overflow: hidden; }
+    body { height: 100dvh; }
+    #app-shell {
+      height: 100dvh;
+      max-height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 0 !important;
+    }
+    #app-shell > section,
+    #app-shell > footer { display: none; }
+    #panel-host {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      margin-bottom: 4.25rem;
+    }
+    .tab-panel {
+      height: 100%;
+      display: flex;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+    }
+    .tab-panel.is-off { display: none; }
+    .tab-panel > section,
+    .tab-panel > footer {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      max-height: 100%;
+      overflow: hidden;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      display: flex;
+      flex-direction: column;
+    }
+    .tab-panel > section > .flex.flex-col,
+    .tab-panel > section > .grid,
+    .tab-panel > section > .overflow-x-auto {
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    #sec-hero > .relative { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+    #sec-hero > .grid,
+    #sec-hero > p { flex: none; }
+    #hero-slides { height: 100% !important; flex: 1; }
+    .tab-panel > section { padding-bottom: 1.15rem !important; box-sizing: border-box; }
+    #sec-farewell > .flex { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+    #sec-farewell article { min-height: 0; overflow: hidden; }
+    #sec-life > article { flex: 1; min-height: 0; }
+    #sec-life > article img { height: 100%; }
+    #sec-life > .grid { flex: none; }
+    #sec-people > .flex > article,
+    #sec-gave > .flex > article,
+    #sec-miss > .flex > article,
+    #sec-books > .flex > article { flex: 1 1 0; min-height: 0; overflow: hidden; }
+    #sec-method > .grid { align-content: stretch; }
+    #sec-method article { min-height: 0; overflow: hidden; }
+    #sec-timeline .overflow-x-auto { align-items: stretch; }
+    #sec-timeline article { height: 100%; display: flex; flex-direction: column; }
+    #sec-timeline article .h-36 { height: auto; flex: 1; min-height: 0; }
+    #sec-moat > .flex { flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; }
+    #sec-moat .flip-card { height: 100%; width: 86%; flex: 0 0 86%; scroll-snap-align: start; }
+    #sec-moat .flip-front .h-28 { flex: 1 1 auto; height: auto !important; min-height: 0; }
+    #sec-owners .overflow-x-auto { align-items: stretch; }
+    #sec-owners article { height: 100%; }
+    #sec-letters > .rounded-2xl,
+    #sec-snowball > .rounded-2xl { flex: 1; min-height: 0; overflow: hidden; }
+    #panel-dots {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0.35rem;
+      display: flex;
+      justify-content: center;
+      gap: 0.35rem;
+      pointer-events: none;
+    }
+    .panel-dot { width: 0.35rem; height: 0.35rem; border-radius: 999px; background: rgba(148, 163, 184, 0.45); }
+    .panel-dot.is-on { width: 0.9rem; background: #F59E0B; }
+
     .hero-slide {
       position: absolute;
       inset: 0;
@@ -175,7 +259,11 @@
       </button>
     </header>
 
-    <section id="sec-hero" class="px-4 pt-4 pb-6">
+    <div id="panel-host">
+      <div id="panel-dots" class="hidden"></div>
+    </div>
+
+    <section id="sec-hero" class="px-4 pt-3 pb-2">
       <div class="relative rounded-2xl overflow-hidden border border-white/10 bg-[#131620] shadow-2xl">
         <div id="hero-slides" class="relative w-full h-[400px] bg-[#131620]">
           <img class="hero-slide is-on" src="images/slides/02.jpg" alt="Warren Buffett senior yearbook portrait, 1947" style="object-position:center 18%" />
@@ -788,19 +876,19 @@
   </div>
 
   <nav class="dock flex items-stretch justify-around px-2 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] bg-[#090A0F]/90 backdrop-blur-xl border-t border-white/[0.07]" aria-label="Sections">
-    <button type="button" data-scroll="sec-hero" class="nav-btn flex flex-col items-center gap-0.5 px-3 py-1 text-[10px] font-medium text-amber-400">
+    <button type="button" data-tab="profile" class="nav-btn flex flex-col items-center gap-0.5 px-3 py-1 text-[10px] font-medium text-amber-400">
       <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
       <span data-i18n="nav.profile">Profile</span>
     </button>
-    <button type="button" data-scroll="sec-timeline" class="nav-btn flex flex-col items-center gap-0.5 px-3 py-1 text-[10px] font-medium text-slate-500">
+    <button type="button" data-tab="timeline" class="nav-btn flex flex-col items-center gap-0.5 px-3 py-1 text-[10px] font-medium text-slate-500">
       <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
       <span data-i18n="nav.timeline">Timeline</span>
     </button>
-    <button type="button" data-scroll="sec-moat" class="nav-btn flex flex-col items-center gap-0.5 px-3 py-1 text-[10px] font-medium text-slate-500">
+    <button type="button" data-tab="moat" class="nav-btn flex flex-col items-center gap-0.5 px-3 py-1 text-[10px] font-medium text-slate-500">
       <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
       <span data-i18n="nav.moat">Moat</span>
     </button>
-    <button type="button" data-scroll="sec-snowball" class="nav-btn flex flex-col items-center gap-0.5 px-3 py-1 text-[10px] font-medium text-slate-500">
+    <button type="button" data-tab="snow" class="nav-btn flex flex-col items-center gap-0.5 px-3 py-1 text-[10px] font-medium text-slate-500">
       <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
       <span data-i18n="nav.snow">Snowball</span>
     </button>
@@ -1549,28 +1637,72 @@
       }
     }
 
-    function initNav() {
-      const buttons = Array.from(document.querySelectorAll('[data-scroll]'));
-      buttons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const target = document.getElementById(btn.dataset.scroll);
-          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
+    function paintDots(panel) {
+      const dots = document.getElementById('panel-dots');
+      const pages = panel.querySelectorAll(':scope > section');
+      dots.innerHTML = '';
+      if (pages.length < 2) {
+        dots.classList.add('hidden');
+        return;
+      }
+      dots.classList.remove('hidden');
+      pages.forEach((_, index) => {
+        const dot = document.createElement('span');
+        dot.className = 'panel-dot' + (index === 0 ? ' is-on' : '');
+        dots.appendChild(dot);
       });
-      const mark = (id) => {
-        buttons.forEach((btn) => {
-          const on = btn.dataset.scroll === id;
-          btn.classList.toggle('text-amber-400', on);
-          btn.classList.toggle('text-slate-500', !on);
+    }
+
+    function showPanel(name) {
+      document.querySelectorAll('.tab-panel').forEach((panel) => {
+        const on = panel.dataset.panel === name;
+        panel.classList.toggle('is-off', !on);
+        if (on) {
+          panel.scrollLeft = 0;
+          paintDots(panel);
+        }
+      });
+      document.querySelectorAll('[data-tab]').forEach((btn) => {
+        const on = btn.dataset.tab === name;
+        btn.classList.toggle('text-amber-400', on);
+        btn.classList.toggle('text-slate-500', !on);
+      });
+    }
+
+    function mountPanels() {
+      const host = document.getElementById('panel-host');
+      const groups = [
+        ['profile', ['sec-hero', 'sec-farewell', 'sec-life', 'sec-method', 'sec-people', 'sec-gave']],
+        ['timeline', ['sec-timeline']],
+        ['moat', ['sec-moat', 'sec-owners', 'sec-miss']],
+        ['snow', ['sec-letters', 'sec-books', 'sec-snowball']]
+      ];
+      groups.forEach(([name, ids], index) => {
+        const panel = document.createElement('div');
+        panel.className = 'tab-panel' + (index ? ' is-off' : '');
+        panel.dataset.panel = name;
+        ids.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) panel.appendChild(el);
         });
-      };
-      const observer = new IntersectionObserver((entries) => {
-        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible) mark(visible.target.id);
-      }, { rootMargin: '-30% 0px -55% 0px', threshold: [0.1, 0.4] });
-      ['sec-hero', 'sec-timeline', 'sec-moat', 'sec-snowball'].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) observer.observe(el);
+        panel.addEventListener('scroll', () => {
+          if (panel.classList.contains('is-off')) return;
+          const indexNow = Math.round(panel.scrollLeft / Math.max(panel.clientWidth, 1));
+          document.querySelectorAll('#panel-dots .panel-dot').forEach((dot, dotIndex) => {
+            dot.classList.toggle('is-on', dotIndex === indexNow);
+          });
+        }, { passive: true });
+        host.appendChild(panel);
+      });
+      const foot = document.querySelector('#app-shell > footer');
+      const snow = host.querySelector('[data-panel="snow"] #sec-snowball');
+      if (foot && snow) snow.appendChild(foot);
+      paintDots(host.querySelector('[data-panel="profile"]'));
+    }
+
+    function initNav() {
+      document.querySelectorAll('[data-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => showPanel(btn.dataset.tab));
       });
     }
 
@@ -1645,6 +1777,7 @@
 
     updateCalculator();
     renderQuote();
+    mountPanels();
     initNav();
     initHero();
     initAutoIPLanguage();
