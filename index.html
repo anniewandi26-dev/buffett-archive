@@ -1982,7 +1982,7 @@
 
     const COUNTRY_TO_LANG = {
       CN: 'zh-CN', SG: 'zh-CN', TW: 'zh-TW', HK: 'zh-TW', MO: 'zh-TW',
-      MY: 'zh-CN', ID: 'id', JP: 'ja', KR: 'ko', TH: 'th', VN: 'vi', PH: 'tl',
+      MY: 'ms', ID: 'id', JP: 'ja', KR: 'ko', TH: 'th', VN: 'vi', PH: 'tl',
       ES: 'es', MX: 'es', AR: 'es', CO: 'es', FR: 'fr', DE: 'de', AT: 'de', CH: 'de',
       SA: 'ar', AE: 'ar', EG: 'ar', IN: 'hi', BR: 'pt', PT: 'pt', RU: 'ru',
       IT: 'it', TR: 'tr', NL: 'nl', PL: 'pl', SE: 'sv', NO: 'no', DK: 'da', FI: 'fi',
@@ -2189,8 +2189,8 @@
           }
           clearInterval(interval);
         }
-        if (attempts > 40) clearInterval(interval);
-      }, 200);
+        if (attempts > 80) clearInterval(interval);
+      }, 250);
     }
 
     function applyLanguage(langCode) {
@@ -2214,8 +2214,9 @@
     function selectLanguage(langCode, isManual) {
       localStorage.setItem('wb_selected_lang', langCode);
       if (isManual) {
-        localStorage.setItem('wb_lang_manual', 'true');
-        sessionStorage.removeItem('wb_lang_manual');
+        // Only this tab: next visit follows IP again.
+        sessionStorage.setItem('wb_lang_session', langCode);
+        localStorage.removeItem('wb_lang_manual');
         closeLangModal();
       }
       applyLanguage(langCode);
@@ -2346,33 +2347,26 @@
     }
 
     async function initAutoIPLanguage() {
-      const manual = localStorage.getItem('wb_lang_manual') === 'true';
-      const saved = localStorage.getItem('wb_selected_lang');
-      if (manual && saved) {
-        applyLanguage(saved);
+      // Drop old sticky prefs that used to ignore IP.
+      localStorage.removeItem('wb_lang_manual');
+
+      const sessionManual = sessionStorage.getItem('wb_lang_session');
+      if (sessionManual) {
+        applyLanguage(sessionManual);
         setStatus('lang.manual');
         return;
       }
 
-      // Paint browser language first so the page is not stuck in a leftover Google language.
-      const quick = matchNavigator();
-      if (quick) applyLanguage(quick.code);
-
+      // IP only. Do not paint browser language first — that caused the wrong language.
       const country = await detectCountryCode();
       if (country) {
-        let detected = COUNTRY_TO_LANG[country] || 'en';
-        const nav = (navigator.language || '').toLowerCase();
-        if ((country === 'MY' || country === 'SG') && nav.startsWith('zh')) {
-          detected = (nav.includes('tw') || nav.includes('hk') || nav.includes('mo')) ? 'zh-TW' : 'zh-CN';
-        }
-        if (nav.startsWith('zh') && (detected === 'ms' || detected === 'en')) {
-          detected = (nav.includes('tw') || nav.includes('hk') || nav.includes('mo')) ? 'zh-TW' : 'zh-CN';
-        }
+        const detected = COUNTRY_TO_LANG[country] || 'en';
         localStorage.setItem('wb_selected_lang', detected);
         applyLanguage(detected);
         setStatus('lang.saved');
         return;
       }
+      const quick = matchNavigator();
       const code = quick ? quick.code : 'en';
       localStorage.setItem('wb_selected_lang', code);
       applyLanguage(code);
