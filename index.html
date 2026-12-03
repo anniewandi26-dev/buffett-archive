@@ -157,8 +157,7 @@
       </div>
       <button type="button" onclick="openLangModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-400/15 hover:bg-amber-400/25 border border-amber-300/80 text-xs font-semibold text-amber-200 shadow-[0_0_16px_rgba(251,191,36,0.25)] transition active:scale-95">
         <svg class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-        <span id="current-lang-label" class="notranslate">EN</span>
-        <svg class="w-3 h-3 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        <svg class="w-3 h-3 text-amber-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
       </button>
     </header>
 
@@ -192,6 +191,38 @@
         </div>
       </div>
       <p class="mt-3 text-[11px] leading-relaxed text-slate-400" data-i18n="hero.memorial">Died peacefully in Omaha on December 1, 2026, aged 96. Chairman emeritus of Berkshire Hathaway. The +19.8% figure is Berkshire's long-run compounded annual gain.</p>
+    </section>
+
+    <section id="sec-farewell" class="px-4 py-4 border-t border-white/[0.06]">
+      <div class="flex items-end justify-between gap-3 mb-3">
+        <div>
+          <h2 class="text-base font-bold text-white" data-i18n="news.title">After December 1</h2>
+          <p class="text-[11px] text-slate-400 mt-0.5" data-i18n="news.sub">What was reported. No funeral has been announced.</p>
+        </div>
+        <span class="shrink-0 text-[10px] font-mono text-amber-300 bg-amber-400/15 px-2 py-0.5 rounded">NEWS</span>
+      </div>
+      <div class="flex flex-col gap-2.5">
+        <article class="rounded-2xl border border-white/[0.08] bg-[#131620] p-3.5">
+          <p class="text-[10px] font-mono text-amber-300" data-i18n="news.n1.d">Dec 1 · Berkshire</p>
+          <h3 class="text-sm font-bold text-white mt-1" data-i18n="news.n1.t">No service was listed</h3>
+          <p class="text-xs text-slate-300 leading-relaxed mt-1.5" data-i18n="news.n1.b">The company said he died peacefully at 96. It gave no cause and no place. Reuters reported that funeral arrangements were not available. The public farewell the family did name is the next shareholders' meeting.</p>
+        </article>
+        <article class="rounded-2xl border border-white/[0.08] bg-[#131620] p-3.5">
+          <p class="text-[10px] font-mono text-amber-300" data-i18n="news.n2.d">Dec 1 night · The house</p>
+          <h3 class="text-sm font-bold text-white mt-1" data-i18n="news.n2.t">Flowers at the gate</h3>
+          <p class="text-xs text-slate-300 leading-relaxed mt-1.5" data-i18n="news.n2.b">Neighbors left flowers outside the Dundee house he bought in 1958. Local television reported that, by the next morning, the family had put up a sign: remember him with a gift to a local charity or hospital, not with more flowers.</p>
+        </article>
+        <article class="rounded-2xl border border-white/[0.08] bg-[#131620] p-3.5">
+          <p class="text-[10px] font-mono text-amber-300" data-i18n="news.n3.d">Dec 2 · Gorat's</p>
+          <h3 class="text-sm font-bold text-white mt-1" data-i18n="news.n3.t">His usual table</h3>
+          <p class="text-xs text-slate-300 leading-relaxed mt-1.5" data-i18n="news.n3.b">At Gorat's, a steakhouse he used for decades, diners ordered the meal he ordered: steak, hash browns, and a Cherry Coke. The restaurant said it would keep the private room he used.</p>
+        </article>
+        <article class="rounded-2xl border border-amber-300/35 bg-[#131620] p-3.5">
+          <p class="text-[10px] font-mono text-amber-300" data-i18n="news.n4.d">May 1, 2027 · Omaha</p>
+          <h3 class="text-sm font-bold text-white mt-1" data-i18n="news.n4.t">The meeting will be the memorial</h3>
+          <p class="text-xs text-slate-300 leading-relaxed mt-1.5" data-i18n="news.n4.b">Berkshire and the family said they will honor him at the next annual meeting, set for Saturday, May 1, 2027, at the CHI Health Center. Written or video memories can be sent to rememberingwarren@brka.com. As of December 3, no separate public funeral had been announced.</p>
+        </article>
+      </div>
     </section>
 
     <section id="sec-timeline" class="py-4 border-t border-white/[0.06]">
@@ -748,6 +779,20 @@
         'stat.pledge': '慈善承诺',
         'stat.per': '/年',
         'hero.memorial': '2026 年 12 月 1 日在奥马哈安然逝世，享年 96 岁。伯克希尔·哈撒韦荣誉董事长。+19.8% 是伯克希尔长期的年化复合回报。',
+        'news.title': '12 月 1 日之后',
+        'news.sub': '已见诸报道的场面。葬礼尚未公布。',
+        'news.n1.d': '12 月 1 日 · 伯克希尔',
+        'news.n1.t': '没有公布葬礼',
+        'news.n1.b': '公司说他安然去世，享年 96 岁，没有说明原因，也没有说明地点。路透社报道，葬礼安排当时并未公布。家属点名的公开告别，是下一次股东大会。',
+        'news.n2.d': '12 月 1 日夜 · 住宅',
+        'news.n2.t': '门口的花',
+        'news.n2.b': '邻居把花放在他 1958 年买下的邓迪区住宅外。当地电视台报道，第二天早晨，家人立了一块牌子：请把纪念换成给本地慈善机构或医院的捐赠，不要再送花。',
+        'news.n3.d': '12 月 2 日 · Gorat’s',
+        'news.n3.t': '他常点的那一桌',
+        'news.n3.b': '在他去了几十年的牛排馆 Gorat’s，食客点的是他的老菜单：牛排、薯饼，和一杯樱桃可乐。餐馆说，他常用的那间包房会留下来。',
+        'news.n4.d': '2027 年 5 月 1 日 · 奥马哈',
+        'news.n4.t': '追悼会放在股东大会',
+        'news.n4.b': '伯克希尔和家属说，追思安排在下一次股东大会，时间是 2027 年 5 月 1 日周六，地点在 CHI 健康中心。文字或视频回忆可寄到 rememberingwarren@brka.com。截至 12 月 3 日，没有另开一场公开葬礼。',
         'c1942.y': '1942 · 11 岁',
         'c1951.y': '1951 · 21 岁',
         'c1956.y': '1956 · 25 岁',
@@ -915,6 +960,20 @@
         'stat.pledge': '慈善承諾',
         'stat.per': '/年',
         'hero.memorial': '2026 年 12 月 1 日在奧馬哈安然逝世，享年 96 歲。波克夏·海瑟威榮譽董事長。+19.8% 是波克夏長期的年化複合報酬。',
+        'news.title': '12 月 1 日之後',
+        'news.sub': '已見諸報導的場面。葬禮尚未公布。',
+        'news.n1.d': '12 月 1 日 · 波克夏',
+        'news.n1.t': '沒有公布葬禮',
+        'news.n1.b': '公司說他安然去世，享年 96 歲，沒有說明原因，也沒有說明地點。路透社報導，葬禮安排當時並未公布。家屬點名的公開告別，是下一次股東大會。',
+        'news.n2.d': '12 月 1 日夜 · 住宅',
+        'news.n2.t': '門口的花',
+        'news.n2.b': '鄰居把花放在他 1958 年買下的鄧迪區住宅外。當地電視台報導，第二天早晨，家人立了一塊牌子：請把紀念換成給本地慈善機構或醫院的捐贈，不要再送花。',
+        'news.n3.d': '12 月 2 日 · Gorat\'s',
+        'news.n3.t': '他常點的那一桌',
+        'news.n3.b': '在他去了幾十年的牛排館 Gorat\'s，食客點的是他的老菜單：牛排、薯餅，和一杯櫻桃可樂。餐館說，他常用的那間包房會留下來。',
+        'news.n4.d': '2027 年 5 月 1 日 · 奧馬哈',
+        'news.n4.t': '追思會放在股東大會',
+        'news.n4.b': '波克夏和家屬說，追思安排在下一次股東大會，時間是 2027 年 5 月 1 日週六，地點在 CHI 健康中心。文字或影片回憶可寄到 rememberingwarren@brka.com。截至 12 月 3 日，沒有另開一場公開葬禮。',
         'c1942.y': '1942 · 11 歲',
         'c1951.y': '1951 · 21 歲',
         'c1956.y': '1956 · 25 歲',
@@ -1267,8 +1326,6 @@
     }
 
     function setLabel(langCode) {
-      const langObj = LANGUAGES_36.find((l) => l.code === langCode) || LANGUAGES_36[0];
-      document.getElementById('current-lang-label').textContent = langObj.short;
       document.documentElement.lang = langCode;
       document.documentElement.dir = RTL.has(langCode) ? 'rtl' : 'ltr';
     }
@@ -1335,10 +1392,7 @@
         const name = document.createElement('span');
         name.className = 'truncate';
         name.textContent = lang.name;
-        const short = document.createElement('span');
-        short.className = 'text-[10px] font-mono font-bold shrink-0 ' + (selected ? 'text-[#1a1203]/70' : 'text-amber-300');
-        short.textContent = lang.short;
-        btn.append(name, short);
+        btn.append(name);
         btn.onclick = () => selectLanguage(lang.code, true);
         listEl.appendChild(btn);
       });
@@ -1432,7 +1486,7 @@
         const detected = COUNTRY_TO_LANG[data.country_code] || (quick ? quick.code : 'en');
         localStorage.setItem('wb_selected_lang', detected);
         if (!quick || detected !== quick.code) applyLanguage(detected);
-        setStatus('lang.detected', data.country_name || data.country_code || '');
+        setStatus('lang.saved');
       } catch (err) {
         const code = quick ? quick.code : 'en';
         localStorage.setItem('wb_selected_lang', code);
