@@ -241,8 +241,47 @@
       width: 100% !important;
       max-width: none;
       flex-shrink: 0;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: border-color 0.2s ease, transform 0.15s ease;
     }
+    #sec-timeline article:active { transform: scale(0.985); }
+    #sec-timeline article:hover { border-color: rgba(245, 158, 11, 0.45); }
     #sec-timeline article .h-36 { height: 9.5rem; }
+    #tl-reader {
+      position: absolute;
+      inset: 0;
+      z-index: 55;
+      display: none;
+      flex-direction: column;
+      background: #090A0F;
+      margin-bottom: 0;
+    }
+    #tl-reader.is-open { display: flex; }
+    #tl-reader-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 0 1rem 1.5rem;
+    }
+    #tl-reader-scroll::-webkit-scrollbar { display: none; }
+    #tl-reader-hero {
+      width: 100%;
+      height: 12.5rem;
+      object-fit: cover;
+      border-radius: 1rem;
+      margin-top: 0.5rem;
+    }
+    #tl-reader-body {
+      margin-top: 0.85rem;
+      font-size: 0.9rem;
+      line-height: 1.75;
+      color: #cbd5e1;
+      white-space: pre-line;
+    }
+    body.tl-reading .dock { display: none; }
 
     .hero-slide {
       position: absolute;
@@ -475,9 +514,9 @@
             <svg class="w-4 h-4 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
             <span data-i18n="tl.title">Life &amp; Snowball</span>
           </h2>
-          <p class="text-[11px] text-slate-400 mt-0.5" data-i18n="tl.sub">Scroll down through the milestones</p>
+          <p class="text-[11px] text-slate-400 mt-0.5" data-i18n="tl.sub">Tap a card to read the full story</p>
         </div>
-        <span class="shrink-0 text-[10px] font-mono text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded" data-i18n="tl.swipe">SCROLL ↓</span>
+        <span class="shrink-0 text-[10px] font-mono text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded" data-i18n="tl.swipe">TAP →</span>
       </div>
 
       <div class="flex gap-3.5 overflow-x-auto px-4 pb-2 snap-x snap-mandatory no-scrollbar">
@@ -1297,6 +1336,21 @@
       <p data-i18n="foot.line">An educational archive of a life and a method. Not investment advice.</p>
       <p class="mt-1" data-i18n="foot.photo">Buffett portraits and the Omaha house: Wikimedia Commons (SelectUSA portrait, U.S. government, public domain; 2005 speaking portrait, Mark Hirschey, CC BY-SA). Other pictures illustrate the idea and are not from that year.</p>
     </footer>
+
+    <div id="tl-reader" aria-hidden="true">
+      <div class="flex items-center gap-2 px-4 pt-3 pb-2 border-b border-white/[0.07]">
+        <button type="button" id="tl-reader-back" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-amber-400/15 border border-amber-300/50 text-amber-200 text-[11px] font-bold">
+          <span aria-hidden="true">←</span>
+          <span data-i18n="tl.back">Back</span>
+        </button>
+        <p id="tl-reader-year" class="text-[11px] font-mono text-amber-400 truncate"></p>
+      </div>
+      <div id="tl-reader-scroll">
+        <img id="tl-reader-hero" src="" alt="" />
+        <h2 id="tl-reader-title" class="text-lg font-bold text-white mt-3"></h2>
+        <p id="tl-reader-body"></p>
+      </div>
+    </div>
   </div>
 
   <nav class="dock flex items-stretch justify-around px-2 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] bg-[#090A0F]/90 backdrop-blur-xl border-t border-white/[0.07]" aria-label="Sections">
@@ -1369,8 +1423,10 @@
         'c2016.y': '2016 · 85 岁',
         'c2026.y': '2026 · 96 岁',
         'tl.title': '人生与雪球',
-        'tl.sub': '往下看完整年表',
-        'tl.swipe': '下滑 ↓',
+        'tl.sub': '点卡片，进去读完整故事',
+        'tl.swipe': '点进 →',
+        'tl.read': '阅读全文 →',
+        'tl.back': '返回年表',
         'c1942.t': '第一笔股票',
         'c1942.b': '用卖口香糖和送报攒下的钱，以每股 38 美元买入 3 股 Cities Service 优先股。他在大约 40 美元卖掉，股价后来继续上涨。他一直记得：卖得太早，代价很长。',
         'c1951.t': '师从格雷厄姆',
@@ -1672,8 +1728,10 @@
         'c2016.y': '2016 · 85 歲',
         'c2026.y': '2026 · 96 歲',
         'tl.title': '人生與雪球',
-        'tl.sub': '往下看完整年表',
-        'tl.swipe': '下滑 ↓',
+        'tl.sub': '點卡片，進去讀完整故事',
+        'tl.swipe': '點進 →',
+        'tl.read': '閱讀全文 →',
+        'tl.back': '返回年表',
         'c1942.t': '第一筆股票',
         'c1942.b': '用賣口香糖和送報攢下的錢，以每股 38 美元買進 3 股 Cities Service 優先股。他在大約 40 美元賣掉，股價後來繼續上漲。他一直記得：賣得太早，代價很長。',
         'c1951.t': '師從葛拉漢',
@@ -2012,6 +2070,135 @@
       const el = document.querySelector('[data-i18n="' + key + '"]');
       return (el && el.dataset.en) || '';
     }
+
+    const TL_ORDER = [
+      'c1930', 'c1942', 'c1947', 'c1951', 'c1952', 'c1956', 'c1959', 'c1965', 'c1967', 'c1969',
+      'c1972', 'c1973', 'c1983', 'c1988', 'c1991', 'c1996', 'c2004', 'c2006', 'c2010', 'c2011',
+      'c2016', 'c2023', 'c2025', 'c2026'
+    ];
+
+    const TIMELINE_READ = {
+      c1930: {
+        en: 'Warren Edward Buffett was born in Omaha on August 30, 1930, the only son of Howard Buffett and Leila Stahl Buffett. His sisters were Doris and Bertie.\n\nHoward later served four terms in Congress for Nebraska. When he went to Washington, the family went with him. Warren spent those years wanting the train home. The city he meant was always Omaha.\n\nThe house you see on the card is not the birth house of 1930. It is the Dundee house he bought in 1958 for $31,500 and never sold. He called it one of the best decisions of his life — not because of the price, but because he stayed.',
+        'zh-CN': '沃伦·爱德华·巴菲特于 1930 年 8 月 30 日出生在奥马哈，是霍华德·巴菲特与莱拉·斯塔尔·巴菲特的独子。姐姐是多丽丝和伯蒂。\n\n父亲后来当选内布拉斯加联邦众议员，一连四届。他去华盛顿开会，全家跟着去。那些年沃伦一直想坐火车回家。他心里要的城市，始终是奥马哈。\n\n卡片上的房子不是 1930 年的出生屋，而是他 1958 年以 31,500 美元买下、此后再没卖掉的邓迪那一栋。他后来说，这是他做得最好的决定之一——不是因为房价，而是因为留下。',
+        'zh-TW': '華倫·愛德華·巴菲特於 1930 年 8 月 30 日出生在奧馬哈，是霍華德·巴菲特與萊拉·斯塔爾·巴菲特的獨子。姊姊是多麗絲和伯蒂。\n\n父親後來當選內布拉斯加聯邦眾議員，一連四屆。他去華盛頓開會，全家跟著去。那些年華倫一直想坐火車回家。他心裡要的城市，始終是奧馬哈。\n\n卡片上的房子不是 1930 年的出生屋，而是他 1958 年以 31,500 美元買下、此後再沒賣掉的鄧迪那一棟。他後來說，這是他做得最好的決定之一——不是因為房價，而是因為留下。'
+      },
+      c1942: {
+        en: 'At eleven he used money from selling gum and running paper routes to buy three shares of Cities Service Preferred at $38. He sold near $40. The shares kept climbing afterward.\n\nThe lesson was not a tip about oil stocks. It was about patience. Selling early felt clever in the moment. The cost showed up later, and he did not forget it.\n\nBy then the pattern of his childhood was already visible: small cash coming in, a ledger, and a wish to own something that would keep working without him standing over it every day.',
+        'zh-CN': '十一岁那年，他用卖口香糖和送报攒下的钱，以每股 38 美元买入 3 股 Cities Service 优先股，又在大约 40 美元卖掉。之后股价继续上涨。\n\n这一课不是教他石油股怎么炒，而是耐心。卖得早，当时像做对了；代价后来才显出来，他再也没忘。\n\n那时少年巴菲特的样子已经清楚：小钱进账、一本账、再买一件不用他天天盯着也会继续干活的东西。',
+        'zh-TW': '十一歲那年，他用賣口香糖和送報攢下的錢，以每股 38 美元買入 3 股 Cities Service 優先股，又在大約 40 美元賣掉。之後股價繼續上漲。\n\n這一課不是教他石油股怎麼炒，而是耐心。賣得早，當時像做對了；代價後來才顯出來，他再也沒忘。\n\n那時少年巴菲特的樣子已經清楚：小錢進帳、一本帳、再買一件不用他天天盯著也會繼續幹活的東西。'
+      },
+      c1947: {
+        en: 'This is his senior portrait from Woodrow Wilson High School in Washington, around 1947. The yearbook shows a teenager. The accounts already showed something else.\n\nHe had filed tax returns. He had run paper routes in Omaha and in Washington. With Don Danly he put pinball machines in barber shops. He had bought a Nebraska farm of about forty acres for roughly $1,200.\n\nThe face is young. The habit was already adult: collect small sums, and turn them into an asset that still works next year.',
+        'zh-CN': '这是大约 1947 年，他在华盛顿伍德罗·威尔逊高中的毕业肖像。年鉴里是个少年，账本上已经是另一回事。\n\n他报过税，在奥马哈和华盛顿送过报，和唐·丹利一起把弹球机放进理发店，还用大约 1,200 美元在内布拉斯加买下约四十英亩田。\n\n脸是年轻的。习惯已经是大人的：把小钱收拢，换成明年还在干活的资产。',
+        'zh-TW': '這是大約 1947 年，他在華盛頓伍德羅·威爾遜高中的畢業肖像。年鑑裡是個少年，帳本上已經是另一回事。\n\n他報過稅，在奧馬哈和華盛頓送過報，和唐·丹利一起把彈珠機放進理髮店，還用大約 1,200 美元在內布拉斯加買下約四十英畝田。\n\n臉是年輕的。習慣已經是大人的：把小錢收攏，換成明年還在幹活的資產。'
+      },
+      c1951: {
+        en: 'At Columbia he studied under Benjamin Graham and kept two ideas for the rest of his life: intrinsic value, and a margin of safety. He later called The Intelligent Investor the best book on investing ever written.\n\nThe same year he took a train to GEICO on a Saturday, asked questions all day, and started a relationship with the company that would last into Berkshire\'s ownership decades later.\n\nGraham gave him a way to think about price. The GEICO visit showed him how to sit with a business until he could explain it.',
+        'zh-CN': '在哥伦比亚大学，他跟随本杰明·格雷厄姆读书，留下两个终生未丢的概念：内在价值，和安全边际。他后来说，《聪明的投资者》是写投资写得最好的书。\n\n同一年，他在一个星期六坐火车去了 GEICO，问了一整天，和这家公司结下几十年的缘分，直到后来伯克希尔全资拥有它。\n\n格雷厄姆给他看价格的方法。GEICO 那一天，教他怎样坐在一门生意旁边，直到自己能讲清楚。',
+        'zh-TW': '在哥倫比亞大學，他跟隨本傑明·葛拉漢讀書，留下兩個終生未丟的概念：內在價值，和安全邊際。他後來說，《聰明的投資者》是寫投資寫得最好的書。\n\n同一年，他在一個星期六坐火車去了 GEICO，問了一整天，和這家公司結下幾十年的緣分，直到後來波克夏全資擁有它。\n\n葛拉漢給他看價格的方法。GEICO 那一天，教他怎樣坐在一門生意旁邊，直到自己能講清楚。'
+      },
+      c1952: {
+        en: 'On April 19, 1952 he married Susan Thompson. Susie, Howard, and Peter were born over the next six years. The partnership that mattered first was not the one with outside investors.\n\nIn later years Susan lived mostly in San Francisco. They never divorced. She died on July 29, 2004. On his 76th birthday in 2006 he married Astrid Menks, who had already shared the Omaha household for years.\n\nHe often said the person you marry outranks any investment. The timeline of Berkshire is public. This part of the story is why the house mattered as much as the office.',
+        'zh-CN': '1952 年 4 月 19 日，他与苏珊·汤普森结婚。随后六年里，苏茜、霍华德和彼得出生。最先成立的合伙，不是和外面投资人的那一个。\n\n后来苏珊大部分时间住在旧金山，两人没有离婚。她于 2004 年 7 月 29 日去世。2006 年他七十六岁生日那天，娶了已经在奥马哈与他们一起生活多年的阿斯特丽德·孟克斯。\n\n他常说，跟谁结婚，比任何一笔投资都重要。伯克希尔的年表是公开的。这一段，解释了为什么房子和工作一样要紧。',
+        'zh-TW': '1952 年 4 月 19 日，他與蘇珊·湯普森結婚。隨後六年裡，蘇茜、霍華德和彼得出生。最先成立的合夥，不是和外面投資人的那一個。\n\n後來蘇珊大部分時間住在舊金山，兩人沒有離婚。她於 2004 年 7 月 29 日去世。2006 年他七十六歲生日那天，娶了已經在奧馬哈與他們一起生活多年的阿斯特麗德·孟克斯。\n\n他常說，跟誰結婚，比任何一筆投資都重要。波克夏的年表是公開的。這一段，解釋了為什麼房子和工作一樣要緊。'
+      },
+      c1956: {
+        en: 'On May 1, 1956 he opened Buffett Partnership Ltd. with $105,100 from seven partners — family and friends. He took no salary from the first slice of gains and kept a share of what came after a hurdle.\n\nFor years the partnerships beat the Dow. In 1969 he wound them up, returned capital, and kept Berkshire stock for himself. The market had become hard to buy cheaply. He preferred to leave the game rather than stretch the rules he had written for partners.\n\nThe partnership was the school. Berkshire was the building that remained.',
+        'zh-CN': '1956 年 5 月 1 日，他成立巴菲特合伙公司，七位合伙人——家人与朋友——共出资 105,100 美元。前一段收益他不拿薪水，超过门槛之后才分成。\n\n合伙公司连续多年跑赢道琼斯。1969 年他收掉合伙，退还资本，自己留下伯克希尔的股票。市面上已经很难买到便宜货。他宁愿离场，也不愿把写给合伙人的规矩撑变形。\n\n合伙公司是课堂。留下的那栋楼，叫伯克希尔。',
+        'zh-TW': '1956 年 5 月 1 日，他成立巴菲特合夥公司，七位合夥人——家人與朋友——共出資 105,100 美元。前一段收益他不拿薪水，超過門檻之後才分成。\n\n合夥公司連續多年跑贏道瓊。1969 年他收掉合夥，退還資本，自己留下波克夏的股票。市面上已經很難買到便宜貨。他寧願離場，也不願把寫給合夥人的規矩撐變形。\n\n合夥公司是課堂。留下的那棟樓，叫波克夏。'
+      },
+      c1959: {
+        en: 'In 1959 he met Charles T. Munger at a dinner in Omaha. The formal title of vice chairman waited until 1978. The argument between them started that night and ran for sixty-four years.\n\nMunger pushed him away from pure cigar-butt bargains toward wonderful businesses at fair prices. At the annual meetings Munger sat on the left and often said he had nothing to add — after he had already added the line that mattered.\n\nWhen Munger died on November 28, 2023, at 99, the meetings lost the man who finished Buffett\'s sentences.',
+        'zh-CN': '1959 年，他在奥马哈的一次晚餐上遇见查尔斯·T·芒格。副董事长的头衔要到 1978 年才有。他们之间的争论，从那天晚上开始，持续了六十四年。\n\n芒格把他从纯粹捡烟蒂，推向用公道价格买优秀企业。股东大会上芒格坐在左边，常说“我没有什么要补充的”——往往是在他已经补上最要紧的那句之后。\n\n2023 年 11 月 28 日芒格去世，享年 99 岁。会场上少了那个替巴菲特把话说完的人。',
+        'zh-TW': '1959 年，他在奧馬哈的一次晚餐上遇見查爾斯·T·蒙格。副董事長的頭銜要到 1978 年才有。他們之間的爭論，從那天晚上開始，持續了六十四年。\n\n蒙格把他從純粹撿煙蒂，推向用公道價格買優秀企業。股東大會上蒙格坐在左邊，常說「我沒有什麼要補充的」——往往是在他已經補上最要緊的那句之後。\n\n2023 年 11 月 28 日蒙格去世，享年 99 歲。會場上少了那個替巴菲特把話說完的人。'
+      },
+      c1965: {
+        en: 'On May 10, 1965, at age 34, he took control of Berkshire Hathaway, then a failing New England textile company. A buyback offer had come in a fraction under the price he had been promised. He took the company instead of the cash.\n\nHe later called the textile purchase a mistake. The mills closed in 1985. The name stayed, and became the holding company for insurance, stocks, and whole businesses.\n\nBerkshire began as a wrong ticket that he refused to throw away. He rebuilt the company around capital that could compound, not around cloth.',
+        'zh-CN': '1965 年 5 月 10 日，三十四岁的他取得伯克希尔·哈撒韦的控制权。那时它还是新英格兰一家快垮的纺织厂。回购价比原先谈妥的低了一点点。他不要现金，要了公司。\n\n他后来说，买纺织厂是错的。纱厂在 1985 年关掉。名字留下了，变成保险、股票和整家公司的控股壳。\n\n伯克希尔起于一张他不肯丢掉的错票。他后来围着能复利的资本重建它，而不是围着布。',
+        'zh-TW': '1965 年 5 月 10 日，三十四歲的他取得波克夏·海瑟威的控制權。那時它還是新英格蘭一家快垮的紡織廠。回購價比原先談妥的低了一點點。他不要現金，要了公司。\n\n他後來說，買紡織廠是錯的。紗廠在 1985 年關掉。名字留下了，變成保險、股票和整家公司的控股殼。\n\n波克夏起於一張他不肯丟掉的錯票。他後來圍著能複利的資本重建它，而不是圍著布。'
+      },
+      c1967: {
+        en: 'In 1967 Berkshire bought National Indemnity. An insurer collects premiums before it pays claims. That gap is float — capital that can be invested if underwriting does not lose money.\n\nBuffett treated float as the quiet engine under Berkshire. Expensive borrowed money was not a gift. Cheap float from disciplined insurance was.\n\nFrom National Indemnity the pool spread through GEICO and the other insurers. By his last years the float was more than $100 billion, sitting under the stocks and the wholly owned companies.',
+        'zh-CN': '1967 年，伯克希尔买下 National Indemnity。保险公司先收保费，后付赔偿。中间这段是浮存金——只要承保不亏钱，就能拿去投资。\n\n巴菲特把浮存金当成伯克希尔下面安静的发动机。借来的贵钱不是礼物；规矩的保险浮存金才是。\n\n从 National Indemnity 开始，这笔钱扩展到 GEICO 和其他保险公司。到他最后几年，浮存金超过 1,000 亿美元，垫在股票和整家公司下面。',
+        'zh-TW': '1967 年，波克夏買下 National Indemnity。保險公司先收保費，後付賠償。中間這段是浮存金——只要承保不虧錢，就能拿去投資。\n\n巴菲特把浮存金當成波克夏下面安靜的發動機。借來的貴錢不是禮物；規矩的保險浮存金才是。\n\n從 National Indemnity 開始，這筆錢擴展到 GEICO 和其他保險公司。到他最後幾年，浮存金超過 1,000 億美元，墊在股票和整家公司下面。'
+      },
+      c1969: {
+        en: 'In 1969 he closed the partnerships and handed capital back to the partners. What he kept for himself was the Berkshire stock.\n\nThe market of the late 1960s made cheap bargains scarce. He would not stretch for performance. Ending the partnership was a way of keeping the promise he had made in the letters: he would not take risks he could not explain.\n\nThe vehicle changed. The work — reading, waiting, owning — did not.',
+        'zh-CN': '1969 年，他结束合伙，把资本还给合伙人。自己留下的是伯克希尔的股票。\n\n六十年代末，便宜货难找。他不愿为了业绩硬撑。结束合伙，是为了守住信里写过的承诺：不去做自己讲不清楚的风险。\n\n车子换了。阅读、等待、持有——这些活没有换。',
+        'zh-TW': '1969 年，他結束合夥，把資本還給合夥人。自己留下的是波克夏的股票。\n\n六十年代末，便宜貨難找。他不願為了業績硬撐。結束合夥，是為了守住信裡寫過的承諾：不去做自己講不清楚的風險。\n\n車子換了。閱讀、等待、持有——這些活沒有換。'
+      },
+      c1972: {
+        en: 'Berkshire paid about $25 million for See\'s Candies in 1972. The company needed little new capital and could raise prices because customers wanted that box, not a generic chocolate.\n\nCash thrown off by See\'s helped fund other purchases. Buffett later said the brand taught him more about business value than another cheap factory would have.\n\nSee\'s was the bridge from cigar butts to pricing power — a lesson that prepared him for Coca-Cola and, decades later, for Apple.',
+        'zh-CN': '1972 年，伯克希尔以大约 2,500 万美元买下喜诗糖果。公司几乎不需要新资本，又能涨价，因为顾客要的是那一盒，不是随便一块巧克力。\n\n喜诗吐出的现金，帮着买进别的生意。巴菲特后来说，这个品牌教他的，比又一家便宜工厂更多。\n\n喜诗是从捡烟蒂走向定价权的桥——为后来的可口可乐，以及几十年后的苹果，铺了路。',
+        'zh-TW': '1972 年，波克夏以大約 2,500 萬美元買下時思糖果。公司幾乎不需要新資本，又能漲價，因為顧客要的是那一盒，不是隨便一塊巧克力。\n\n時思吐出的現金，幫著買進別的生意。巴菲特後來說，這個品牌教他的，比又一家便宜工廠更多。\n\n時思是從撿煙蒂走向定價權的橋——為後來的可口可樂，以及幾十年後的蘋果，鋪了路。'
+      },
+      c1973: {
+        en: 'In 1973 he began buying the Washington Post when the market had marked the price down. He already read the paper. He came to trust the publisher, Katharine Graham, and joined the board for decades.\n\nIt was not a trade timed for a rebound. It was a seat beside a franchise he could explain, bought when other people wanted out.\n\nThe Post holding became one of the classic examples he used when teaching students about Mr. Market: the business had not changed as fast as the quote.',
+        'zh-CN': '1973 年，市价被压低时，他开始买入《华盛顿邮报》。这份报纸他本来就读。他渐渐信任出版人凯瑟琳·格雷厄姆，进了董事会，一坐几十年。\n\n这不是赌反弹的短线。这是在一门他能讲清楚的生意旁边坐下，而且是在别人想跑的时候买。\n\n邮报后来成了他给学生讲“市场先生”时的经典例子：生意没有报价变得那么快。',
+        'zh-TW': '1973 年，市價被壓低時，他開始買入《華盛頓郵報》。這份報紙他本來就讀。他漸漸信任出版人凱薩琳·葛拉漢，進了董事會，一坐幾十年。\n\n這不是賭反彈的短線。這是在一門他能講清楚的生意旁邊坐下，而且是在別人想跑的時候買。\n\n郵報後來成了他給學生講「市場先生」時的經典例子：生意沒有報價變得那麼快。'
+      },
+      c1983: {
+        en: 'In 1983 Rose Blumkin — Mrs. B — sold most of Nebraska Furniture Mart to Berkshire on a handshake for about $55 million. She was nearly ninety. She had built the store by underpricing everyone and keeping her word.\n\nThey later quarreled. She opened a rival across the street. Then they made peace, and that store came in too.\n\nBuffett did not need a new idea from Mrs. B. He needed her customers, her culture of thrift, and a business that already worked before he arrived.',
+        'zh-CN': '1983 年，罗斯·布鲁姆金——人称 B 夫人——握手把内布拉斯加家具城的大部分卖给伯克希尔，大约 5,500 万美元。她快九十岁。店是靠卖得比谁都便宜、并且说话算数做成的。\n\n后来他们闹翻。她在街对面又开了一家。再后来和解，那一家也进了这个家。\n\n巴菲特要的不是 B 夫人的新主意，是她的顾客、她省钱的文化，以及一家他到来之前就已经在运转的生意。',
+        'zh-TW': '1983 年，羅斯·布魯姆金——人稱 B 夫人——握手把內布拉斯加家具城的大部分賣給波克夏，大約 5,500 萬美元。她快九十歲。店是靠賣得比誰都便宜、並且說話算數做成的。\n\n後來他們鬧翻。她在街對面又開了一家。再後來和解，那一家也進了這個家。\n\n巴菲特要的不是 B 夫人的新主意，是她的顧客、她省錢的文化，以及一家他到來之前就已經在運轉的生意。'
+      },
+      c1988: {
+        en: 'After the 1987 crash he began buying Coca-Cola. Berkshire\'s cost was about $1.3 billion. The shares were never sold.\n\nHe already drank the product. He believed the brand was trusted, that prices could rise, and that the formula did not need reinventing every year. Annual dividends later passed $700 million — more than half the original cost — while the shares stayed on the books.\n\nCoca-Cola became the public face of his consumer-moat idea: a habit people keep, bought when fear had marked the price down.',
+        'zh-CN': '1987 年股灾之后，他开始买入可口可乐。伯克希尔的成本大约 13 亿美元。这些股票从未卖掉。\n\n产品他自己就喝。他相信品牌已被信任，价格可以上调，配方也不需要年年重做。后来每年股息超过 7 亿美元——比当初成本一半还多——股票却一直留在账上。\n\n可口可乐成了他讲消费护城河时最公开的例子：人们留着的习惯，在恐惧把价格打下去时买入。',
+        'zh-TW': '1987 年股災之後，他開始買入可口可樂。波克夏的成本大約 13 億美元。這些股票從未賣掉。\n\n產品他自己就喝。他相信品牌已被信任，價格可以上調，配方也不需要年年重做。後來每年股息超過 7 億美元——比當初成本一半還多——股票卻一直留在帳上。\n\n可口可樂成了他講消費護城河時最公開的例子：人們留著的習慣，在恐懼把價格打下去時買入。'
+      },
+      c1991: {
+        en: 'In 1991 Salomon Brothers was caught in a Treasury-bond bidding scandal. Buffett stepped in as interim chairman, testified in Washington, and stayed until the firm could be saved.\n\nWhat he told the employees is the line this archive keeps: lose money for the firm and he would be understanding; lose a shred of reputation and he would be ruthless.\n\nThen he went back to Omaha. It was not an investment story. It was the rule he put above the investments.',
+        'zh-CN': '1991 年，所罗门兄弟陷入国债投标丑闻。巴菲特以临时董事长身份进去，在华盛顿作证，一直留到公司能被救下来。\n\n他对员工说的话，这本档案必须留下：为公司亏钱，他可以理解；让公司丢了一点名声，他绝不留情。\n\n然后他回了奥马哈。这不是投资故事。这是他放在所有投资之上的规矩。',
+        'zh-TW': '1991 年，所羅門兄弟陷入國債投標醜聞。巴菲特以臨時董事長身分進去，在華盛頓作證，一直留到公司能被救下來。\n\n他對員工說的話，這本檔案必須留下：為公司虧錢，他可以理解；讓公司丟了一點名聲，他絕不留情。\n\n然後他回了奧馬哈。這不是投資故事。這是他放在所有投資之上的規矩。'
+      },
+      c1996: {
+        en: 'In 1996 he created the Class B share so families could give Berkshire stock away without handing it to a product someone else would sell. The A share was never split. A high ticket price stayed a filter against traders.\n\nThe same year he put an owner\'s manual at the front of the annual report. The sentence he wanted first: though the form is corporate, the attitude is partnership.\n\nIn 2010 the B share was split 50 for 1 so smaller holders could take part in the railroad deal. The A share still was not split.',
+        'zh-CN': '1996 年，他设立 B 股，好让家庭可以送出伯克希尔股票，而不必交给别人去卖的产品。A 股从未拆分。高价格继续当筛子，挡住只想交易的人。\n\n同一年，他把股东手册放在年报最前面。他要人先看见的那句是：形式是公司，态度是合伙。\n\n2010 年 B 股 1 拆 50，好让较小的股东也能参加铁路那笔交易。A 股依然没有拆。',
+        'zh-TW': '1996 年，他設立 B 股，好讓家庭可以送出波克夏股票，而不必交給別人去賣的產品。A 股從未拆分。高價格繼續當篩子，擋住只想交易的人。\n\n同一年，他把股東手冊放在年報最前面。他要人先看見的那句是：形式是公司，態度是合夥。\n\n2010 年 B 股 1 拆 50，好讓較小的股東也能參加鐵路那筆交易。A 股依然沒有拆。'
+      },
+      c2004: {
+        en: 'Susan Buffett died on July 29, 2004. She had lived much of the later years in San Francisco. They had never divorced.\n\nThe house in Omaha stayed. The work stayed. Astrid Menks, who had already been part of the household, married him on his 76th birthday in 2006.\n\nThe public story of Berkshire rarely pauses for this. The private story is why the Dundee address mattered until the end.',
+        'zh-CN': '苏珊·巴菲特于 2004 年 7 月 29 日去世。她晚年大部分时间住在旧金山。两人没有离婚。\n\n奥马哈的房子留下了。工作留下了。已经一起生活多年的阿斯特丽德·孟克斯，在 2006 年他七十六岁生日那天与他结婚。\n\n伯克希尔的公开故事很少停在这里。私人故事解释了为什么邓迪的地址，一直重要到最后。',
+        'zh-TW': '蘇珊·巴菲特於 2004 年 7 月 29 日去世。她晚年大部分時間住在舊金山。兩人沒有離婚。\n\n奧馬哈的房子留下了。工作留下了。已經一起生活多年的阿斯特麗德·孟克斯，在 2006 年他七十六歲生日那天與他結婚。\n\n波克夏的公開故事很少停在這裡。私人故事解釋了為什麼鄧迪的地址，一直重要到最後。'
+      },
+      c2006: {
+        en: 'In 2006 he pledged the bulk of his Berkshire shares to charity, most of them over time to the Bill & Melinda Gates Foundation, and the rest to his children\'s foundations.\n\nIn 2010 he and the Gateses founded the Giving Pledge, asking the wealthy to give at least half. His own promise was more than 99%.\n\nThe stock would keep compounding while the gifts went out year by year. He designed the fortune to leave the family ledger and enter work he believed would outlast him.',
+        'zh-CN': '2006 年，他承诺把绝大部分伯克希尔股份捐给慈善，大部分按年交给比尔及梅琳达·盖茨基金会，其余交给孩子们的基金会。\n\n2010 年，他和盖茨夫妇发起捐赠誓言，请富人至少捐出一半。他自己的承诺高于 99%。\n\n股票继续复利，礼物按年送出。他设计的财富离开家族账本，进入他认为能比自己活得更久的工作。',
+        'zh-TW': '2006 年，他承諾把絕大部分波克夏股份捐給慈善，大部分按年交給比爾及梅琳達·蓋茲基金會，其餘交給孩子們的基金會。\n\n2010 年，他和蓋茲夫婦發起捐贈誓言，請富人至少捐出一半。他自己的承諾高於 99%。\n\n股票繼續複利，禮物按年送出。他設計的財富離開家族帳本，進入他認為能比自己活得更久的工作。'
+      },
+      c2010: {
+        en: 'In 2010 Berkshire closed the purchase of BNSF Railway — about $44 billion including debt, the largest deal he made.\n\nHe called it an all-in wager on the United States: freight would keep moving by rail, and a well-run railroad would earn a fair return for decades without inventing a new product every year.\n\nThe B share split that year also let smaller shareholders take part. The railroad was the bet. The share structure was how he let owners stay beside him.',
+        'zh-CN': '2010 年，伯克希尔完成对 BNSF 铁路的收购——含债务约 440 亿美元，是他做过最大的一笔。\n\n他说这是对美国的全押：货运还会继续走铁路，一家管得好的铁路公司，不需要每年发明新东西，也能赚几十年公道回报。\n\n同年 B 股拆分，也让较小的股东能参加。铁路是那个赌注。股权结构是他让股东留在旁边的方式。',
+        'zh-TW': '2010 年，波克夏完成對 BNSF 鐵路的收購——含債務約 440 億美元，是他做過最大的一筆。\n\n他說這是對美國的全押：貨運還會繼續走鐵路，一家管得好的鐵路公司，不需要每年發明新東西，也能賺幾十年公道回報。\n\n同年 B 股拆分，也讓較小的股東能參加。鐵路是那個賭注。股權結構是他讓股東留在旁邊的方式。'
+      },
+      c2011: {
+        en: 'In 2011 President Obama awarded him the Presidential Medal of Freedom. The ceremony was public. The cameras were there.\n\nThen he went home to the same house, the same office at Kiewit Plaza, the same stack of reports. The medal did not change the day.\n\nHe treated honors the way he treated quarterly quotes: interesting, not instructive. The work remained reading and waiting.',
+        'zh-CN': '2011 年，奥巴马总统向他颁发总统自由勋章。仪式是公开的，镜头都在。\n\n然后他回家，回到同一栋房子、基威特广场同一间办公室、同一叠报告。勋章没有改掉这一天。\n\n他对待荣誉，像对待季报报价：可以看看，不必听从。活还是阅读和等待。',
+        'zh-TW': '2011 年，歐巴馬總統向他頒發總統自由勳章。儀式是公開的，鏡頭都在。\n\n然後他回家，回到同一棟房子、基威特廣場同一間辦公室、同一疊報告。勳章沒有改掉這一天。\n\n他對待榮譽，像對待季報報價：可以看看，不必聽從。活還是閱讀和等待。'
+      },
+      c2016: {
+        en: 'Berkshire began buying Apple in 2016. He did not treat it as a fragile technology stock. He treated it as a consumer habit: people who will not put the iPhone down.\n\nIt became Berkshire\'s largest equity holding. Gains passed $100 billion. He later sold some shares, but the thesis stayed — the ecosystem, not the gadget cycle.\n\nDairy Queen lines and phone screens had already shown him the habit. Apple was the scale version of a lesson he had learned in soft-serve.',
+        'zh-CN': '伯克希尔 2016 年开始买入苹果。他没有把它当成脆弱的科技股，而当成一种消费习惯：人们不愿放下手机。\n\n它成了伯克希尔最大的股票仓位，收益超过 1,000 亿美元。后来卖过一部分，但逻辑没变——看的是生态，不是一季一季的新机。\n\n奶品皇后的队伍和手机屏幕，早就让他看见这种习惯。苹果是那堂课放大之后的版本。',
+        'zh-TW': '波克夏 2016 年開始買入蘋果。他沒有把它當成脆弱的科技股，而當成一種消費習慣：人們不願放下手機。\n\n它成了波克夏最大的股票倉位，收益超過 1,000 億美元。後來賣過一部分，但邏輯沒變——看的是生態，不是一季一季的新機。\n\n乳品皇后的隊伍和手機螢幕，早就讓他看見這種習慣。蘋果是那堂課放大之後的版本。'
+      },
+      c2023: {
+        en: 'Charlie Munger died on November 28, 2023, at 99. He had been vice chairman since 1978.\n\nFor decades the annual meeting was two men at a table. Munger\'s short sentences cut through Buffett\'s longer ones. "I have nothing to add" became a punchline that usually meant the opposite.\n\nAfter 2023 the meeting continued. The chair on the left stayed empty in a way the crowd could feel.',
+        'zh-CN': '查理·芒格于 2023 年 11 月 28 日去世，享年 99 岁。他从 1978 年起担任副董事长。\n\n几十年来，股东大会是两个人坐在一张桌子前。芒格的短句切开巴菲特的长句。“我没有什么要补充的”成了一句笑料，意思往往正好相反。\n\n2023 年之后会还在开。左边那张椅子空着的方式，场里的人感觉得到。',
+        'zh-TW': '查理·蒙格於 2023 年 11 月 28 日去世，享年 99 歲。他從 1978 年起擔任副董事長。\n\n幾十年來，股東大會是兩個人坐在一張桌子前。蒙格的短句切開巴菲特的長句。「我沒有什麼要補充的」成了一句笑料，意思往往正好相反。\n\n2023 年之後會還在開。左邊那張椅子空著的方式，場裡的人感覺得到。'
+      },
+      c2025: {
+        en: 'At the end of 2025 he left the chief executive\'s job. Greg Abel, who had run Berkshire\'s non-insurance businesses, took over at the start of 2026. The chair followed in September 2026.\n\nThe succession had been named years earlier. Buffett wanted owners to see the handoff while he was still in the room.\n\nHe remained associated with Berkshire as chairman emeritus. The letters, the house, and the method were already written into the culture he left.',
+        'zh-CN': '2025 年底，他离开首席执行官的职位。一直负责非保险业务的格雷格·阿贝尔从 2026 年初接任。董事长一职在 2026 年 9 月交卸。\n\n接班人选早几年就点过名。巴菲特希望股东在他还在场的时候，看见交接。\n\n他仍以荣誉董事长的身份与伯克希尔相连。股东信、那栋房子、那套方法，已经写进他留下的文化里。',
+        'zh-TW': '2025 年底，他離開執行長的職位。一直負責非保險業務的格雷格·亞伯從 2026 年初接任。董事長一職在 2026 年 9 月交卸。\n\n接班人選早幾年就點過名。巴菲特希望股東在他還在場的時候，看見交接。\n\n他仍以榮譽董事長的身分與波克夏相連。股東信、那棟房子、那套方法，已經寫進他留下的文化裡。'
+      },
+      c2026: {
+        en: 'Warren Buffett died peacefully in Omaha on December 1, 2026, aged 96. Berkshire announced it without a cause and without a place. Reuters reported that funeral arrangements were not available.\n\nNeighbors left flowers at the Dundee house. Local television said the family asked for gifts to a local charity or hospital instead of more flowers. Gorat\'s kept his usual room. The public memorial named by the family is the next annual meeting, Saturday, May 1, 2027, at the CHI Health Center in Omaha. Memories can be sent to rememberingwarren@brka.com.\n\nHe was still in the house he bought in 1958. The compound he spent a lifetime building was designed to outlast the man who started it.',
+        'zh-CN': '沃伦·巴菲特于 2026 年 12 月 1 日在奥马哈安然逝世，享年 96 岁。伯克希尔发布了讣告，没有说明原因，也没有说明地点。路透社报道，葬礼安排当时并未公布。\n\n邻居把花放在邓迪区住宅外。当地电视台说，家人请人把纪念换成给本地慈善机构或医院的捐赠。Gorat\'s 留下了他常坐的包房。家属点名的公开追思，是 2027 年 5 月 1 日周六在奥马哈 CHI 健康中心举行的下一次股东大会。回忆可寄到 rememberingwarren@brka.com。\n\n他仍住在 1958 年买下的那栋房子里。他花一生堆起来的复利，本来就是为了比开创它的人活得更久。',
+        'zh-TW': '華倫·巴菲特於 2026 年 12 月 1 日在奧馬哈安然逝世，享年 96 歲。波克夏發布了訃聞，沒有說明原因，也沒有說明地點。路透社報導，葬禮安排當時並未公布。\n\n鄰居把花放在鄧迪區住宅外。當地電視台說，家人請人把紀念換成給本地慈善機構或醫院的捐贈。Gorat\'s 留下了他常坐的包房。家屬點名的公開追思，是 2027 年 5 月 1 日週六在奧馬哈 CHI 健康中心舉行的下一次股東大會。回憶可寄到 rememberingwarren@brka.com。\n\n他仍住在 1958 年買下的那棟房子裡。他花一生堆起來的複利，本來就是為了比開創它的人活得更久。'
+      }
+    };
 
     const QUOTES = [
       {
@@ -2374,6 +2561,7 @@
     }
 
     function showPanel(name) {
+      closeTlReader();
       document.querySelectorAll('.tab-panel').forEach((panel) => {
         const on = panel.dataset.panel === name;
         panel.classList.toggle('is-off', !on);
@@ -2415,8 +2603,81 @@
       });
     }
 
+    function tlField(map) {
+      if (!map) return '';
+      if (currentLang === 'zh-CN' && map['zh-CN']) return map['zh-CN'];
+      if (currentLang === 'zh-TW' && map['zh-TW']) return map['zh-TW'];
+      return map.en || '';
+    }
+
+    function openTlReader(id, card) {
+      const data = TIMELINE_READ[id];
+      if (!data) return;
+      const reader = document.getElementById('tl-reader');
+      const img = card.querySelector('img');
+      const year = card.querySelector('[data-i18n$=".y"]');
+      const title = card.querySelector('[data-i18n$=".t"]');
+      document.getElementById('tl-reader-hero').src = img ? img.getAttribute('src') : '';
+      document.getElementById('tl-reader-hero').alt = img ? (img.getAttribute('alt') || '') : '';
+      document.getElementById('tl-reader-year').textContent = year ? year.textContent : id;
+      document.getElementById('tl-reader-title').textContent = title ? title.textContent : '';
+      document.getElementById('tl-reader-body').textContent = tlField(data);
+      reader.classList.add('is-open');
+      reader.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('tl-reading');
+      document.getElementById('tl-reader-scroll').scrollTop = 0;
+    }
+
+    function closeTlReader() {
+      const reader = document.getElementById('tl-reader');
+      reader.classList.remove('is-open');
+      reader.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('tl-reading');
+    }
+
+    function initTimelineReader() {
+      const cards = document.querySelectorAll('#sec-timeline article');
+      cards.forEach((card, index) => {
+        const id = TL_ORDER[index];
+        if (!id) return;
+        card.dataset.tl = id;
+        card.setAttribute('role', 'button');
+        card.tabIndex = 0;
+        const box = card.querySelector('.p-3.5') || card;
+        if (!box.querySelector('.tl-read-hint')) {
+          const hint = document.createElement('p');
+          hint.className = 'tl-read-hint mt-2 text-[10px] font-mono text-amber-400';
+          hint.dataset.i18n = 'tl.read';
+          hint.textContent = 'Read full story →';
+          hint.dataset.en = 'Read full story →';
+          box.appendChild(hint);
+        }
+        let sx = 0;
+        let sy = 0;
+        card.addEventListener('pointerdown', (e) => {
+          sx = e.clientX;
+          sy = e.clientY;
+        });
+        card.addEventListener('pointerup', (e) => {
+          if (Math.abs(e.clientX - sx) > 12 || Math.abs(e.clientY - sy) > 12) return;
+          openTlReader(id, card);
+        });
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openTlReader(id, card);
+          }
+        });
+      });
+      const back = document.getElementById('tl-reader-back');
+      if (back) back.addEventListener('click', closeTlReader);
+    }
+
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') closeLangModal();
+      if (event.key === 'Escape') {
+        closeTlReader();
+        closeLangModal();
+      }
     });
 
     const HERO_CAPS = [
@@ -2515,6 +2776,7 @@
     updateCalculator();
     renderQuote();
     mountPanels();
+    initTimelineReader();
     initNav();
     initHero();
     initAutoIPLanguage();
