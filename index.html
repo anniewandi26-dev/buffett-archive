@@ -633,11 +633,36 @@
       align-items: center;
       justify-content: center;
       gap: 1.1rem;
-      background: rgba(8,10,16,0.88);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      overflow: hidden;
+      background: #0b0d12;
     }
     #mem-loading.is-on { display: flex; }
+    .mem-load-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+      transform: scale(1.04);
+      filter: brightness(0.78) saturate(1.05);
+    }
+    .mem-load-veil {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(8,10,16,0.35) 0%, rgba(8,10,16,0.55) 45%, rgba(8,10,16,0.78) 100%),
+        radial-gradient(70% 50% at 50% 40%, rgba(232,195,106,0.12), transparent 65%);
+    }
+    #mem-loading .mem-ring,
+    #mem-loading .mem-load-label,
+    #mem-loading .mem-load-sub {
+      position: relative;
+      z-index: 2;
+    }
     .mem-ring {
       position: relative;
       width: 88px;
@@ -883,6 +908,8 @@
         <div id="mem-dots" class="mem-dots" aria-hidden="true"></div>
       </div>
       <div id="mem-loading" aria-live="polite">
+        <img class="mem-load-bg" src="images/slides/05.jpg" alt="Warren Buffett" decoding="async" />
+        <div class="mem-load-veil" aria-hidden="true"></div>
         <div class="mem-ring">
           <svg viewBox="0 0 88 88" aria-hidden="true">
             <circle class="track" cx="44" cy="44" r="38"></circle>
