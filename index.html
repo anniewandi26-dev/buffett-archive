@@ -2861,7 +2861,7 @@
     const EN = {
       'lang.manual': 'Using the language you picked.',
       'lang.saved': 'Restored your last language.',
-      'lang.detected': 'Detected region: ',
+      'lang.detected': 'Language set from your IP region.',
       'lang.offline': 'Region lookup unavailable. Using the browser language.'
     };
     let currentLang = 'en';
@@ -3410,38 +3410,133 @@
     }
 
     function matchNavigator() {
-      const navLang = (navigator.language || 'en').toLowerCase();
-      return LANGUAGES_36.find((l) => navLang.startsWith(l.code.toLowerCase()))
-        || LANGUAGES_36.find((l) => navLang.startsWith(l.code.slice(0, 2).toLowerCase()));
+      const list = (navigator.languages && navigator.languages.length)
+        ? navigator.languages
+        : [navigator.language || 'en'];
+      for (let i = 0; i < list.length; i += 1) {
+        const navLang = String(list[i] || '').toLowerCase();
+        const hit = LANGUAGES_36.find((l) => navLang.startsWith(l.code.toLowerCase()))
+          || LANGUAGES_36.find((l) => navLang.startsWith(l.code.slice(0, 2).toLowerCase()));
+        if (hit) return hit;
+      }
+      return null;
+    }
+
+    function matchTimezoneCountry() {
+      try {
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+        const map = {
+          'Asia/Shanghai': 'CN',
+          'Asia/Chongqing': 'CN',
+          'Asia/Harbin': 'CN',
+          'Asia/Urumqi': 'CN',
+          'Asia/Hong_Kong': 'HK',
+          'Asia/Macau': 'MO',
+          'Asia/Taipei': 'TW',
+          'Asia/Singapore': 'SG',
+          'Asia/Kuala_Lumpur': 'MY',
+          'Asia/Jakarta': 'ID',
+          'Asia/Tokyo': 'JP',
+          'Asia/Seoul': 'KR',
+          'Asia/Bangkok': 'TH',
+          'Asia/Ho_Chi_Minh': 'VN',
+          'Asia/Manila': 'PH'
+        };
+        return map[tz] || null;
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function abortAfter(ms) {
+      if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') {
+        try { return AbortSignal.timeout(ms); } catch (err) { /* fall through */ }
+      }
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      if (!ctrl) return undefined;
+      setTimeout(() => {
+        try { ctrl.abort(); } catch (err) { /* ignore */ }
+      }, ms);
+      return ctrl.signal;
+    }
+
+    function normalizeCountry(code) {
+      if (!code || typeof code !== 'string') return null;
+      const c = code.trim().toUpperCase();
+      return /^[A-Z]{2}$/.test(c) ? c : null;
+    }
+
+    async function probeCountry(probe) {
+      const res = await fetch(probe.url, {
+        signal: abortAfter(probe.timeout || 5000),
+        cache: 'no-store',
+        credentials: 'omit',
+        mode: 'cors'
+      });
+      if (!res.ok) throw new Error('bad status');
+      if (probe.type === 'text') {
+        const text = await res.text();
+        return normalizeCountry(probe.pick(text));
+      }
+      const data = await res.json();
+      return normalizeCountry(probe.pick(data));
     }
 
     async function detectCountryCode() {
       const probes = [
         {
-          url: 'https://ipinfo.io/json',
+          url: 'https://www.cloudflare.com/cdn-cgi/trace',
+          type: 'text',
+          timeout: 4500,
+          pick: (text) => {
+            const m = String(text).match(/(?:^|\n)loc=([A-Za-z]{2})(?:\n|$)/);
+            return m ? m[1] : null;
+          }
+        },
+        {
+          url: 'https://api.ip.sb/geoip',
+          timeout: 4500,
+          pick: (data) => data.country_code || data.country
+        },
+        {
+          url: 'https://get.geojs.io/v1/ip/country.json',
+          timeout: 4500,
           pick: (data) => data.country
         },
         {
           url: 'https://ipwho.is/',
+          timeout: 4500,
           pick: (data) => data.success === false ? null : data.country_code
         },
         {
           url: 'https://ipapi.co/json/',
+          timeout: 4500,
           pick: (data) => data.error ? null : data.country_code
+        },
+        {
+          url: 'https://ipinfo.io/json',
+          timeout: 4500,
+          pick: (data) => data.country
         }
       ];
-      for (const probe of probes) {
-        try {
-          const res = await fetch(probe.url, { signal: AbortSignal.timeout(3500) });
-          if (!res.ok) continue;
-          const data = await res.json();
-          const code = probe.pick(data);
-          if (code && typeof code === 'string') return code.toUpperCase();
-        } catch (err) {
-          /* try next provider */
-        }
-      }
-      return null;
+
+      return await new Promise((resolve) => {
+        let left = probes.length;
+        let done = false;
+        const finish = (code) => {
+          if (done || !code) return;
+          done = true;
+          resolve(code);
+        };
+        probes.forEach((probe) => {
+          probeCountry(probe).then((code) => {
+            if (code) finish(code);
+          }).catch(() => {}).finally(() => {
+            left -= 1;
+            if (!done && left <= 0) resolve(null);
+          });
+        });
+      });
     }
 
     async function initAutoIPLanguage() {
@@ -3455,13 +3550,24 @@
         return;
       }
 
-      // IP only. Do not paint browser language first — that caused the wrong language.
-      const country = await detectCountryCode();
+      // Fresh visit: clear leftover Google cookie so IP can win cleanly.
+      if (hasGoogTrans()) clearGoogTrans();
+
+      // Instant regional hint while IP probes run (helps when mobile blocks geo APIs).
+      const tzCountry = matchTimezoneCountry();
+      if (tzCountry && COUNTRY_TO_LANG[tzCountry]) {
+        const provisional = COUNTRY_TO_LANG[tzCountry];
+        localStorage.setItem('wb_selected_lang', provisional);
+        applyLanguage(provisional);
+      }
+
+      // IP wins when available (parallel providers). Fall back to timezone, then browser.
+      const country = await detectCountryCode() || tzCountry;
       if (country) {
         const detected = COUNTRY_TO_LANG[country] || 'en';
         localStorage.setItem('wb_selected_lang', detected);
         applyLanguage(detected);
-        setStatus('lang.saved');
+        setStatus('lang.detected');
         return;
       }
       const quick = matchNavigator();
