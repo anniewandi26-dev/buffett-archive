@@ -515,8 +515,31 @@
       inset: 0;
       pointer-events: none;
       background:
-        linear-gradient(180deg, rgba(8,10,16,0.28) 0%, rgba(8,10,16,0.05) 28%, rgba(8,10,16,0.18) 55%, rgba(8,10,16,0.78) 100%),
+        linear-gradient(180deg, rgba(8,10,16,0.22) 0%, rgba(8,10,16,0.08) 26%, rgba(8,10,16,0.28) 48%, rgba(8,10,16,0.82) 100%),
         radial-gradient(90% 50% at 50% 0%, rgba(255,255,255,0.08), transparent 55%);
+    }
+    .mem-quote {
+      position: absolute;
+      left: 1.15rem;
+      right: 1.15rem;
+      top: 18%;
+      z-index: 1;
+      max-width: 19rem;
+      pointer-events: none;
+      font-family: Fraunces, Georgia, serif;
+      font-size: clamp(1.15rem, 4.6vw, 1.45rem);
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+      color: rgba(248,250,252,0.72);
+      text-shadow: 0 2px 18px rgba(0,0,0,0.45);
+    }
+    .mem-quote::before {
+      content: '“';
+      display: block;
+      margin-bottom: 0.25rem;
+      font-size: 1.8rem;
+      line-height: 1;
+      color: rgba(232,195,106,0.75);
     }
     .mem-top {
       position: absolute;
@@ -593,7 +616,7 @@
     .mem-dots {
       display: flex;
       gap: 0.32rem;
-      margin: 0.85rem 0 0.95rem;
+      margin: 0.85rem 0 0;
       flex-wrap: wrap;
     }
     .mem-dot {
@@ -608,16 +631,20 @@
       background: #e8c36a;
     }
     .mem-enter {
-      position: relative;
-      width: 100%;
+      position: absolute;
+      left: 50%;
+      top: 48%;
+      z-index: 4;
+      transform: translate(-50%, -50%);
+      width: min(78%, 17.2rem);
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
-      padding: 0.95rem 1.1rem;
-      border: 1px solid rgba(255,255,255,0.16);
+      padding: 1rem 1.15rem;
+      border: 1px solid rgba(255,255,255,0.28);
       border-radius: 999px;
-      background: rgba(255,255,255,0.1);
+      background: rgba(12,14,20,0.36);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       color: #f8fafc;
@@ -625,12 +652,12 @@
       font-size: 0.86rem;
       font-weight: 600;
       letter-spacing: 0.02em;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+      box-shadow: 0 12px 36px rgba(0,0,0,0.28);
       transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
     }
     .mem-enter:active {
-      transform: scale(0.985);
-      background: rgba(255,255,255,0.16);
+      transform: translate(-50%, -50%) scale(0.985);
+      background: rgba(12,14,20,0.5);
     }
     #mem-loading {
       position: absolute;
@@ -706,14 +733,14 @@
         <div class="mem-chip notranslate"><span class="mem-chip-dot" aria-hidden="true"></span>1930 — 2026</div>
         <div class="mem-chip-sub" data-i18n="mem.dedication" data-en="In Memoriam">In Memoriam</div>
       </div>
+      <button type="button" id="mem-enter" class="mem-enter">
+        <span data-i18n="mem.enter" data-en="Enter the Archive">Enter the Archive</span>
+      </button>
       <div class="mem-ui">
         <p class="mem-kicker" data-i18n="mem.kicker" data-en="Buffett Archive">Buffett Archive</p>
         <h1 id="mem-title" class="mem-title"></h1>
         <p id="mem-body" class="mem-body"></p>
         <div id="mem-dots" class="mem-dots" aria-hidden="true"></div>
-        <button type="button" id="mem-enter" class="mem-enter">
-          <span data-i18n="mem.enter" data-en="Enter the Archive">Enter the Archive</span>
-        </button>
       </div>
       <div id="mem-loading" aria-live="polite">
         <div class="mem-ring">
@@ -1881,34 +1908,49 @@
         'mem.loadingSub': '正在汇编一生的复利。请稍候。',
         'mem.1.t': '会算账的少年',
         'mem.1.b': '1947 年年鉴。送报、报税、买田，已经写在肖像后面。',
+        'mem.1.q': '有人今天能坐在树荫下，是因为很久以前有人种下了一棵树。',
         'mem.2.t': '永远是奥马哈',
         'mem.2.b': '世界认出这张脸。地址仍是法纳姆街。',
+        'mem.2.q': '价格是你付出的。价值是你得到的。',
         'mem.3.t': '耐心的笑',
         'mem.3.b': '他等好球。时间是他从不卖掉的优势。',
+        'mem.3.q': '股市是把钱从急性子转移到有耐心的人手中的装置。',
         'mem.4.t': '红毯上，心在奥马哈',
         'mem.4.b': '首映灯没有改写书桌、信件和那栋房子。',
+        'mem.4.q': '我们最喜欢的持有期是永远。',
         'mem.5.t': '白宫椭圆形办公室',
         'mem.5.b': '因建成伯克希尔而被致敬——也因把大部分财富送出去。',
+        'mem.5.q': '树立声誉要二十年，毁掉它只需五分钟。',
         'mem.6.t': '自由勋章',
         'mem.6.b': '2011 年。绶带献给把财富当工具、不当王座的一生。',
+        'mem.6.q': '你能做的最重要投资，是投资你自己。',
         'mem.7.t': '那件红夹克',
         'mem.7.b': '标志性的外表，拒绝标志性的奢华生活。',
+        'mem.7.q': '不要花剩下的再存，而要存剩下的再花。',
         'mem.8.t': '开球',
         'mem.8.b': '公开场合，私下方法：阅读、等待、持有能持久的东西。',
+        'mem.8.q': '别人贪婪时恐惧，别人恐惧时贪婪。',
         'mem.9.t': 'SelectUSA，2015',
         'mem.9.b': '他把美国说成长线——然后用一座城把长线活完。',
+        'mem.9.q': '风险来自你不知道自己在做什么。',
         'mem.10.t': '与比尔·盖茨',
         'mem.10.b': '桥牌、书籍、捐赠誓言。比任何一季行情更长的友谊。',
+        'mem.10.q': '最好和比你优秀的人待在一起。',
         'mem.11.t': '签给下一位学生',
         'mem.11.b': '他签名、回答、讲授——学费就是持有股份。',
+        'mem.11.q': '你能得到的最好教育，是投资自己。',
         'mem.12.t': '奥马哈拼出 O-H-I-O',
         'mem.12.b': '股东飞来。他把会场变成课堂。',
+        'mem.12.q': '只要做错的事不太多，做对很少几件事就够了。',
         'mem.13.t': '近处，清楚',
         'mem.13.b': '第一条。第二条。其余是复利与坦白。',
+        'mem.13.q': '第一条：永远不要亏钱。第二条：永远不要忘记第一条。',
         'mem.14.t': '球场之夜',
         'mem.14.b': '樱桃可乐、人群，以及他一直押注的那个国家。',
+        'mem.14.q': '时间是伟大企业的朋友。',
         'mem.15.t': '1930 — 2026',
         'mem.15.b': '2026 年在奥马哈安然辞世，享年 96 岁。告别留给股东大会。',
+        'mem.15.q': '诚实是很昂贵的礼物。别指望从廉价的人那里得到它。',
         'hero.memorial': '2026 年 12 月 1 日在奥马哈安然逝世，享年 96 岁。伯克希尔·哈撒韦荣誉董事长。+19.8% 是伯克希尔长期的年化复合回报。',
         'news.title': '12 月 1 日之后',
         'news.sub': '已见诸报道的场面。葬礼尚未公布。',
@@ -2232,34 +2274,49 @@
         'mem.loadingSub': '正在彙編一生的複利。請稍候。',
         'mem.1.t': '會算帳的少年',
         'mem.1.b': '1947 年年鑑。送報、報稅、買田，已經寫在肖像後面。',
+        'mem.1.q': '有人今天能坐在樹蔭下，是因為很久以前有人種下了一棵樹。',
         'mem.2.t': '永遠是奧馬哈',
         'mem.2.b': '世界認出這張臉。地址仍是法納姆街。',
+        'mem.2.q': '價格是你付出的。價值是你得到的。',
         'mem.3.t': '耐心的笑',
         'mem.3.b': '他等好球。時間是他從不賣掉的優勢。',
+        'mem.3.q': '股市是把錢從急性子轉移到有耐心的人手中的裝置。',
         'mem.4.t': '紅毯上，心在奧馬哈',
         'mem.4.b': '首映燈沒有改寫書桌、信件和那棟房子。',
+        'mem.4.q': '我們最喜歡的持有期是永遠。',
         'mem.5.t': '白宮橢圓形辦公室',
         'mem.5.b': '因建成波克夏而被致敬——也因把大部分財富送出去。',
+        'mem.5.q': '樹立聲譽要二十年，毀掉它只需五分鐘。',
         'mem.6.t': '自由勳章',
         'mem.6.b': '2011 年。綬帶獻給把財富當工具、不當王座的一生。',
+        'mem.6.q': '你能做的最重要投資，是投資你自己。',
         'mem.7.t': '那件紅夾克',
         'mem.7.b': '標誌性的外表，拒絕標誌性的奢華生活。',
+        'mem.7.q': '不要花剩下的再存，而要存剩下的再花。',
         'mem.8.t': '開球',
         'mem.8.b': '公開場合，私下方法：閱讀、等待、持有能持久的東西。',
+        'mem.8.q': '別人貪婪時恐懼，別人恐懼時貪婪。',
         'mem.9.t': 'SelectUSA，2015',
         'mem.9.b': '他把美國說成長線——然後用一座城把長線活完。',
+        'mem.9.q': '風險來自你不知道自己在做什麼。',
         'mem.10.t': '與比爾·蓋茲',
         'mem.10.b': '橋牌、書籍、捐贈誓言。比任何一季行情更長的友誼。',
+        'mem.10.q': '最好和比你優秀的人待在一起。',
         'mem.11.t': '簽給下一位學生',
         'mem.11.b': '他簽名、回答、講授——學費就是持有股份。',
+        'mem.11.q': '你能得到的最好教育，是投資自己。',
         'mem.12.t': '奧馬哈拼出 O-H-I-O',
         'mem.12.b': '股東飛來。他把會場變成課堂。',
+        'mem.12.q': '只要做錯的事不太多，做對很少幾件事就夠了。',
         'mem.13.t': '近處，清楚',
         'mem.13.b': '第一條。第二條。其餘是複利與坦白。',
+        'mem.13.q': '第一條：永遠不要虧錢。第二條：永遠不要忘記第一條。',
         'mem.14.t': '球場之夜',
         'mem.14.b': '櫻桃可樂、人群，以及他一直押注的那個國家。',
+        'mem.14.q': '時間是偉大企業的朋友。',
         'mem.15.t': '1930 — 2026',
         'mem.15.b': '2026 年在奧馬哈安然辭世，享年 96 歲。告別留給股東大會。',
+        'mem.15.q': '誠實是很昂貴的禮物。別指望從廉價的人那裡得到它。',
         'hero.memorial': '2026 年 12 月 1 日在奧馬哈安然逝世，享年 96 歲。波克夏·海瑟威榮譽董事長。+19.8% 是波克夏長期的年化複合報酬。',
         'news.title': '12 月 1 日之後',
         'news.sub': '已見諸報導的場面。葬禮尚未公布。',
@@ -3490,21 +3547,21 @@
     }
 
     const MEM_SLIDES = [
-      { src: 'images/slides/02.jpg', t: 'The boy who counted', b: '1947 yearbook. Routes, taxes, and a farm already sat behind the portrait.', plate: '1930 begins in Omaha' },
-      { src: 'images/slides/04.jpg', t: 'Omaha, always', b: 'The face the world learned. The address stayed Farnam Street.', plate: 'In memoriam · Sage of Omaha' },
-      { src: 'images/slides/05.jpg', t: 'A patient smile', b: 'He waited for the fat pitch. Time was the edge he never sold.', plate: 'Time was his edge' },
-      { src: 'images/slides/06.jpg', t: 'On the carpet, still Omaha', b: 'Premiere lights did not rewrite the desk, the letters, or the house.', plate: 'Still Omaha' },
-      { src: 'images/slides/07.jpg', t: 'In the Oval Office', b: 'Honored for building Berkshire — and for giving most of it away.', plate: 'Fortune as a tool' },
-      { src: 'images/slides/09.jpg', t: 'Medal of Freedom', b: '2011. A ribbon for a life that treated fortune as a tool, not a throne.', plate: 'Medal of Freedom · 2011' },
-      { src: 'images/slides/12.png', t: 'The red jacket', b: 'A signature look for a man who refused a signature lifestyle.', plate: 'Simple life, long hold' },
-      { src: 'images/slides/13.jpg', t: 'First pitch', b: 'Public moments, private method: read, wait, own what lasts.', plate: 'Read. Wait. Own.' },
-      { src: 'images/slides/14.jpg', t: 'SelectUSA, 2015', b: 'He sold America as a long bet — then lived the bet in one city.', plate: 'A long bet on America' },
-      { src: 'images/slides/15.jpg', t: 'With Bill Gates', b: 'Bridge, books, and the Giving Pledge. Friendship that outlasted seasons.', plate: 'Giving Pledge' },
-      { src: 'images/slides/08.jpg', t: 'For the next student', b: 'He signed, answered, taught — tuition was holding the shares.', plate: 'Teacher of owners' },
-      { src: 'images/slides/31.jpg', t: 'O-H-I-O in Omaha', b: 'Shareholders flew in. He made the arena feel like a classroom.', plate: 'Shareholders first' },
-      { src: 'images/slides/18.jpg', t: 'Close, and clear', b: 'Rule No. 1. Rule No. 2. The rest was compounding and candor.', plate: 'Rule No. 1' },
-      { src: 'images/slides/20.jpg', t: 'Ballpark night', b: 'Cherry Coke, a crowd, a country he kept betting on.', plate: 'Cherry Coke forever' },
-      { src: 'images/slides/19.jpg', t: '1930 — 2026', b: 'Peaceful in Omaha at 96. The meeting will be the memorial.', plate: 'Thank you, Warren' }
+      { src: 'images/slides/02.jpg', t: 'The boy who counted', b: '1947 yearbook. Routes, taxes, and a farm already sat behind the portrait.', q: 'Someone is sitting in the shade today because someone planted a tree a long time ago.' },
+      { src: 'images/slides/04.jpg', t: 'Omaha, always', b: 'The face the world learned. The address stayed Farnam Street.', q: 'Price is what you pay. Value is what you get.' },
+      { src: 'images/slides/05.jpg', t: 'A patient smile', b: 'He waited for the fat pitch. Time was the edge he never sold.', q: 'The stock market transfers money from the impatient to the patient.' },
+      { src: 'images/slides/06.jpg', t: 'On the carpet, still Omaha', b: 'Premiere lights did not rewrite the desk, the letters, or the house.', q: 'Our favorite holding period is forever.' },
+      { src: 'images/slides/07.jpg', t: 'In the Oval Office', b: 'Honored for building Berkshire — and for giving most of it away.', q: 'It takes 20 years to build a reputation and five minutes to ruin it.' },
+      { src: 'images/slides/09.jpg', t: 'Medal of Freedom', b: '2011. A ribbon for a life that treated fortune as a tool, not a throne.', q: 'The most important investment you can make is in yourself.' },
+      { src: 'images/slides/12.png', t: 'The red jacket', b: 'A signature look for a man who refused a signature lifestyle.', q: 'Do not save what is left after spending; spend what is left after saving.' },
+      { src: 'images/slides/13.jpg', t: 'First pitch', b: 'Public moments, private method: read, wait, own what lasts.', q: 'Be fearful when others are greedy, and greedy when others are fearful.' },
+      { src: 'images/slides/14.jpg', t: 'SelectUSA, 2015', b: 'He sold America as a long bet — then lived the bet in one city.', q: 'Risk comes from not knowing what you are doing.' },
+      { src: 'images/slides/15.jpg', t: 'With Bill Gates', b: 'Bridge, books, and the Giving Pledge. Friendship that outlasted seasons.', q: 'It is better to hang out with people better than you.' },
+      { src: 'images/slides/08.jpg', t: 'For the next student', b: 'He signed, answered, taught — tuition was holding the shares.', q: 'The best education you can get is investing in yourself.' },
+      { src: 'images/slides/31.jpg', t: 'O-H-I-O in Omaha', b: 'Shareholders flew in. He made the arena feel like a classroom.', q: 'You only have to do a few things right as long as you do not do too many things wrong.' },
+      { src: 'images/slides/18.jpg', t: 'Close, and clear', b: 'Rule No. 1. Rule No. 2. The rest was compounding and candor.', q: 'Rule No. 1: Never lose money. Rule No. 2: Never forget Rule No. 1.' },
+      { src: 'images/slides/20.jpg', t: 'Ballpark night', b: 'Cherry Coke, a crowd, a country he kept betting on.', q: 'Time is the friend of the wonderful business.' },
+      { src: 'images/slides/19.jpg', t: '1930 — 2026', b: 'Peaceful in Omaha at 96. The meeting will be the memorial.', q: 'Honesty is a very expensive gift. Do not expect it from cheap people.' }
     ];
 
     let memIndex = 0;
@@ -3515,6 +3572,7 @@
       const key = 'mem.' + (i + 1) + '.' + field;
       const pack = LOCAL[currentLang];
       if (pack && pack[key]) return pack[key];
+      if (field === 'q') return (MEM_SLIDES[i] && MEM_SLIDES[i].q) || '';
       return MEM_SLIDES[i][field === 't' ? 't' : 'b'];
     }
 
@@ -3524,6 +3582,9 @@
       if (!title || !body || !MEM_SLIDES[memIndex]) return;
       title.textContent = memText(memIndex, 't');
       body.textContent = memText(memIndex, 'b');
+      document.querySelectorAll('#mem-slides .mem-quote').forEach((el, i) => {
+        el.textContent = memText(i, 'q');
+      });
       document.querySelectorAll('#mem-dots .mem-dot').forEach((dot, i) => {
         dot.classList.toggle('is-on', i === memIndex);
       });
@@ -3553,6 +3614,10 @@
         if (i < 2) img.loading = 'eager';
         else img.loading = 'lazy';
         wrap.appendChild(img);
+        const quote = document.createElement('div');
+        quote.className = 'mem-quote';
+        quote.textContent = slide.q || '';
+        wrap.appendChild(quote);
         host.appendChild(wrap);
         const dot = document.createElement('button');
         dot.type = 'button';
