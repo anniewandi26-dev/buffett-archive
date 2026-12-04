@@ -471,7 +471,7 @@
       z-index: 100;
       display: none;
       justify-content: center;
-      background: #120e0a;
+      background: #0b0d12;
     }
     body.mem-locked #memorial-gate { display: flex; }
     .mem-frame {
@@ -480,73 +480,9 @@
       max-width: 430px;
       height: 100%;
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      background:
-        radial-gradient(90% 55% at 50% 18%, rgba(232,195,106,0.22), transparent 58%),
-        radial-gradient(70% 40% at 50% 100%, rgba(90,50,20,0.35), transparent 70%),
-        linear-gradient(180deg, #2a2116 0%, #15110c 48%, #0d0b09 100%);
-      border-left: 1px solid rgba(232,195,106,0.22);
-      border-right: 1px solid rgba(232,195,106,0.22);
-    }
-    .mem-altar {
-      position: relative;
-      z-index: 2;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: calc(1.1rem + env(safe-area-inset-top)) 1.15rem calc(1.15rem + env(safe-area-inset-bottom));
-      min-height: 0;
-    }
-    .mem-ribbon {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.35rem;
-      margin-bottom: 0.85rem;
-      text-align: center;
-    }
-    .mem-ribbon-label {
-      font-family: 'JetBrains Mono', ui-monospace, monospace;
-      font-size: 0.62rem;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: #e8c36a;
-    }
-    .mem-ribbon-rule {
-      width: 4.5rem;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, #e8c36a, transparent);
-    }
-    .mem-portrait {
-      position: relative;
-      width: min(86%, 19.5rem);
-      aspect-ratio: 4 / 5;
-      flex-shrink: 0;
-      padding: 0.55rem;
-      background:
-        linear-gradient(145deg, rgba(246,231,194,0.55), rgba(180,130,50,0.35) 45%, rgba(90,60,20,0.55));
-      box-shadow:
-        0 0 0 1px rgba(232,195,106,0.55),
-        0 18px 50px rgba(0,0,0,0.45),
-        0 0 60px rgba(232,195,106,0.12);
-    }
-    .mem-portrait::before {
-      content: '';
-      position: absolute;
-      inset: 0.28rem;
-      border: 1px solid rgba(255,248,230,0.35);
-      pointer-events: none;
-      z-index: 3;
-    }
-    .mem-portrait-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #1a1510;
-      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.35);
+      background: #0b0d12;
+      border-left: 1px solid rgba(255,255,255,0.06);
+      border-right: 1px solid rgba(255,255,255,0.06);
     }
     #mem-slides {
       position: absolute;
@@ -556,135 +492,146 @@
       position: absolute;
       inset: 0;
       opacity: 0;
-      transition: opacity 0.85s ease;
+      transition: opacity 0.7s ease;
     }
     .mem-slide.is-on { opacity: 1; }
     .mem-slide img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 18%;
-      transform: scale(1.03);
-      filter: brightness(1.18) contrast(1.05) saturate(0.92) sepia(0.16);
+      object-position: center 20%;
+      transform: scale(1.04);
+      filter: brightness(1.16) contrast(1.04) saturate(1.05);
     }
     .mem-slide.is-on img {
       animation: memKen 2.5s ease-out forwards;
     }
     @keyframes memKen {
-      from { transform: scale(1.07); }
+      from { transform: scale(1.08); }
       to { transform: scale(1.02); }
     }
-    .mem-slide-plate {
-      display: none;
-    }
-    .mem-portrait-glow {
+    .mem-veil {
       position: absolute;
-      left: 50%;
-      top: 42%;
-      width: 120%;
-      height: 70%;
-      transform: translate(-50%, -50%);
-      background: radial-gradient(circle, rgba(232,195,106,0.2), transparent 68%);
+      inset: 0;
       pointer-events: none;
-      z-index: 0;
-      filter: blur(8px);
+      background:
+        linear-gradient(180deg, rgba(8,10,16,0.28) 0%, rgba(8,10,16,0.05) 28%, rgba(8,10,16,0.18) 55%, rgba(8,10,16,0.78) 100%),
+        radial-gradient(90% 50% at 50% 0%, rgba(255,255,255,0.08), transparent 55%);
     }
-    .mem-years {
-      margin-top: 1rem;
-      font-family: Fraunces, Georgia, serif;
-      font-size: 1.55rem;
-      letter-spacing: 0.12em;
-      color: #f6e7c2;
-      text-shadow: 0 2px 18px rgba(0,0,0,0.35);
+    .mem-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: calc(0.95rem + env(safe-area-inset-top)) 1.1rem 0;
     }
-    .mem-fullname {
-      margin-top: 0.2rem;
-      font-family: Fraunces, Georgia, serif;
-      font-size: 1.05rem;
+    .mem-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.42rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(12,14,20,0.38);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: #f8fafc;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+    }
+    .mem-chip-dot {
+      width: 0.38rem;
+      height: 0.38rem;
+      border-radius: 999px;
+      background: #e8c36a;
+      box-shadow: 0 0 10px rgba(232,195,106,0.7);
+    }
+    .mem-chip-sub {
+      color: rgba(248,250,252,0.72);
+      font-size: 0.68rem;
       letter-spacing: 0.04em;
-      color: #fff8e6;
     }
     .mem-ui {
-      width: 100%;
-      margin-top: 0.75rem;
-      text-align: center;
-      z-index: 2;
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 3;
+      padding: 1.2rem 1.15rem calc(1.2rem + env(safe-area-inset-bottom));
+      background: linear-gradient(180deg, transparent, rgba(8,10,16,0.55) 28%, rgba(8,10,16,0.88));
     }
     .mem-kicker {
       font-family: 'JetBrains Mono', ui-monospace, monospace;
-      font-size: 0.62rem;
-      letter-spacing: 0.2em;
+      font-size: 0.66rem;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: rgba(232,195,106,0.9);
+      color: #e8c36a;
     }
     .mem-title {
       margin-top: 0.4rem;
       font-family: Fraunces, Georgia, serif;
-      font-size: 1.2rem;
-      line-height: 1.25;
-      letter-spacing: -0.01em;
-      color: #f4efe4;
-      min-height: 2.5rem;
+      font-size: 1.7rem;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: #f8fafc;
+      min-height: 3.5rem;
     }
     .mem-body {
-      margin: 0.4rem auto 0;
-      max-width: 22rem;
-      font-size: 0.78rem;
+      margin-top: 0.45rem;
+      font-size: 0.84rem;
       line-height: 1.55;
-      color: rgba(226,216,196,0.88);
-      min-height: 3.6rem;
+      color: rgba(226,232,240,0.86);
+      min-height: 3.9rem;
+      max-width: 22rem;
     }
     .mem-dots {
       display: flex;
-      justify-content: center;
-      gap: 0.35rem;
-      margin: 0.7rem 0 0;
+      gap: 0.32rem;
+      margin: 0.85rem 0 0.95rem;
       flex-wrap: wrap;
     }
     .mem-dot {
-      width: 0.38rem;
-      height: 0.38rem;
+      width: 0.36rem;
+      height: 0.36rem;
       border-radius: 999px;
-      background: rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.28);
       transition: width 0.25s ease, background 0.25s ease;
     }
     .mem-dot.is-on {
-      width: 1.05rem;
+      width: 1.1rem;
       background: #e8c36a;
     }
     .mem-enter {
       position: relative;
-      left: auto;
-      bottom: auto;
-      top: auto;
-      z-index: 3;
-      transform: none;
-      width: min(88%, 17.5rem);
-      margin-top: auto;
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 0.55rem;
+      gap: 0.5rem;
       padding: 0.95rem 1.1rem;
-      border: 1px solid rgba(232,195,106,0.7);
-      background: rgba(40, 30, 18, 0.55);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      color: #f6e7c2;
-      font-family: Fraunces, Georgia, serif;
-      font-size: 0.92rem;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: #f8fafc;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.86rem;
       font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: none;
-      clip-path: none;
-      overflow: hidden;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.28);
-      transition: border-color 0.2s ease, transform 0.15s ease, background 0.2s ease;
+      letter-spacing: 0.02em;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
     }
-    .mem-enter::before,
-    .mem-enter::after { display: none; }
-    .mem-enter .scan { display: none; }
-    .mem-enter:active { transform: scale(0.985); background: rgba(40, 30, 18, 0.72); }
+    .mem-enter:active {
+      transform: scale(0.985);
+      background: rgba(255,255,255,0.16);
+    }
     #mem-loading {
       position: absolute;
       inset: 0;
@@ -694,9 +641,9 @@
       align-items: center;
       justify-content: center;
       gap: 1.1rem;
-      background: rgba(12,10,8,0.88);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: rgba(8,10,16,0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
     #mem-loading.is-on { display: flex; }
     .mem-ring {
@@ -726,7 +673,7 @@
       font-family: 'JetBrains Mono', ui-monospace, monospace;
       font-size: 0.95rem;
       font-weight: 700;
-      color: #f6e7c2;
+      color: #f8fafc;
     }
     .mem-load-label {
       font-family: 'JetBrains Mono', ui-monospace, monospace;
@@ -753,25 +700,17 @@
 
   <div id="memorial-gate" aria-hidden="true">
     <div class="mem-frame">
-      <div class="mem-altar">
-        <div class="mem-ribbon" aria-hidden="true">
-          <div class="mem-ribbon-label" data-i18n="mem.dedication" data-en="In Loving Memory">In Loving Memory</div>
-          <div class="mem-ribbon-rule"></div>
-        </div>
-        <div class="mem-portrait-glow" aria-hidden="true"></div>
-        <div class="mem-portrait">
-          <div class="mem-portrait-inner">
-            <div id="mem-slides"></div>
-          </div>
-        </div>
-        <div class="mem-years notranslate">1930 — 2026</div>
-        <div class="mem-fullname notranslate">Warren Edward Buffett</div>
-        <div class="mem-ui">
-          <p class="mem-kicker" data-i18n="mem.kicker" data-en="Remembered in Omaha">Remembered in Omaha</p>
-          <h1 id="mem-title" class="mem-title"></h1>
-          <p id="mem-body" class="mem-body"></p>
-          <div id="mem-dots" class="mem-dots" aria-hidden="true"></div>
-        </div>
+      <div id="mem-slides"></div>
+      <div class="mem-veil" aria-hidden="true"></div>
+      <div class="mem-top">
+        <div class="mem-chip notranslate"><span class="mem-chip-dot" aria-hidden="true"></span>1930 — 2026</div>
+        <div class="mem-chip-sub" data-i18n="mem.dedication" data-en="In Memoriam">In Memoriam</div>
+      </div>
+      <div class="mem-ui">
+        <p class="mem-kicker" data-i18n="mem.kicker" data-en="Buffett Archive">Buffett Archive</p>
+        <h1 id="mem-title" class="mem-title"></h1>
+        <p id="mem-body" class="mem-body"></p>
+        <div id="mem-dots" class="mem-dots" aria-hidden="true"></div>
         <button type="button" id="mem-enter" class="mem-enter">
           <span data-i18n="mem.enter" data-en="Enter the Archive">Enter the Archive</span>
         </button>
@@ -1935,8 +1874,8 @@
         'stat.fortune': '公开报道财富',
         'stat.pledge': '慈善承诺',
         'stat.per': '/年',
-        'mem.dedication': '深切缅怀',
-        'mem.kicker': '安息于奥马哈',
+        'mem.dedication': '纪念',
+        'mem.kicker': '巴菲特档案',
         'mem.enter': '进入档案',
         'mem.loading': '正在开启保险库',
         'mem.loadingSub': '正在汇编一生的复利。请稍候。',
@@ -2286,8 +2225,8 @@
         'stat.fortune': '公開報導財富',
         'stat.pledge': '慈善承諾',
         'stat.per': '/年',
-        'mem.dedication': '深切緬懷',
-        'mem.kicker': '安息於奧馬哈',
+        'mem.dedication': '紀念',
+        'mem.kicker': '巴菲特檔案',
         'mem.enter': '進入檔案',
         'mem.loading': '正在開啟保險庫',
         'mem.loadingSub': '正在彙編一生的複利。請稍候。',
