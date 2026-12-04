@@ -2643,7 +2643,7 @@
         card.dataset.tl = id;
         card.setAttribute('role', 'button');
         card.tabIndex = 0;
-        const box = card.querySelector('.p-3.5') || card;
+        const box = card.querySelector('div.p-3\\.5') || card.lastElementChild || card;
         if (!box.querySelector('.tl-read-hint')) {
           const hint = document.createElement('p');
           hint.className = 'tl-read-hint mt-2 text-[10px] font-mono text-amber-400';
