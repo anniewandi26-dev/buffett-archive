@@ -550,7 +550,7 @@
     .mem-dots {
       display: flex;
       gap: 0.35rem;
-      margin: 0.95rem 0 1.05rem;
+      margin: 0.85rem 0 0;
       flex-wrap: wrap;
     }
     .mem-dot {
@@ -565,17 +565,21 @@
       background: #e8c36a;
     }
     .mem-enter {
-      position: relative;
-      width: 100%;
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      z-index: 3;
+      transform: translate(-50%, -50%);
+      width: min(78%, 17.5rem);
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 0.55rem;
-      padding: 0.95rem 1rem;
-      border: 1px solid rgba(232,195,106,0.55);
-      background:
-        linear-gradient(180deg, rgba(232,195,106,0.16), rgba(232,195,106,0.05)),
-        #0c0e14;
+      padding: 1rem 1.1rem;
+      border: 1px solid rgba(232,195,106,0.62);
+      background: rgba(8, 10, 16, 0.42);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       color: #f6e7c2;
       font-family: 'JetBrains Mono', ui-monospace, monospace;
       font-size: 0.78rem;
@@ -584,6 +588,7 @@
       text-transform: uppercase;
       clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
       overflow: hidden;
+      box-shadow: 0 10px 36px rgba(0,0,0,0.35);
       transition: border-color 0.2s ease, transform 0.15s ease, background 0.2s ease;
     }
     .mem-enter::before,
@@ -592,19 +597,19 @@
       position: absolute;
       width: 10px;
       height: 10px;
-      border: 1.5px solid #e8c36a;
+      border: 1.5px solid rgba(232,195,106,0.9);
     }
     .mem-enter::before { top: 6px; left: 6px; border-right: 0; border-bottom: 0; }
     .mem-enter::after { right: 6px; bottom: 6px; border-left: 0; border-top: 0; }
     .mem-enter .scan {
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent);
       transform: translateX(-120%);
       animation: memScan 2.4s ease-in-out infinite;
       pointer-events: none;
     }
-    .mem-enter:active { transform: scale(0.985); }
+    .mem-enter:active { transform: translate(-50%, -50%) scale(0.985); background: rgba(8, 10, 16, 0.55); }
     @keyframes memScan {
       0%, 40% { transform: translateX(-120%); }
       70% { transform: translateX(120%); }
@@ -685,11 +690,11 @@
         <h1 id="mem-title" class="mem-title"></h1>
         <p id="mem-body" class="mem-body"></p>
         <div id="mem-dots" class="mem-dots" aria-hidden="true"></div>
-        <button type="button" id="mem-enter" class="mem-enter">
-          <span class="scan" aria-hidden="true"></span>
-          <span data-i18n="mem.enter" data-en="Enter the Archive">Enter the Archive</span>
-        </button>
       </div>
+      <button type="button" id="mem-enter" class="mem-enter">
+        <span class="scan" aria-hidden="true"></span>
+        <span data-i18n="mem.enter" data-en="Enter the Archive">Enter the Archive</span>
+      </button>
       <div id="mem-loading" aria-live="polite">
         <div class="mem-ring">
           <svg viewBox="0 0 88 88" aria-hidden="true">
@@ -1853,36 +1858,36 @@
         'mem.enter': '进入档案',
         'mem.loading': '正在开启保险库',
         'mem.loadingSub': '正在汇编一生的复利。请稍候。',
-        'mem.1.t': '奥马哈的那一栋',
-        'mem.1.b': '1958 年，他用 31,500 美元买下邓迪的房子，此后再没卖掉。家，是他选的第一笔长期持有。',
-        'mem.2.t': '十一岁的第一课',
-        'mem.2.b': '三股 Cities Service。跌了，卖了，再看它飞走。错过的疼，比赚到的更久。',
-        'mem.3.t': '格雷厄姆的语言',
-        'mem.3.b': '《聪明的投资者》和哥伦比亚的课堂，给他价格与价值的尺子。以后一生都在用。',
-        'mem.4.t': '1956，合伙公司',
-        'mem.4.b': '七位合伙人，略超十万美金。他写信像写给家人，也拒绝自己用不好的钱。',
-        'mem.5.t': '纺织厂的壳',
-        'mem.5.b': '1965 年掌控伯克希尔时，纺织是错误，公司壳成了载体。雪球从这里改道。',
-        'mem.6.t': '喜诗的定价权',
-        'mem.6.b': '一盒巧克力教会他：品牌能涨价，才是真正的护城河。',
-        'mem.7.t': '芒格在侧',
-        'mem.7.b': '“我没什么可补充的。”副董事长把他从烟蒂股，拉向优秀企业。',
-        'mem.8.t': '可乐与习惯',
-        'mem.8.b': '1988 年后他几乎不卖可口可乐。人们每天重复的选择，比预测更可靠。',
-        'mem.9.t': '浮存金的安静',
-        'mem.9.b': '保费先到，赔付后付。别人的钱，在等待里替他工作。',
-        'mem.10.t': '股东大会课堂',
-        'mem.10.b': '奥马哈每年挤满提问的人。他不收学费——股东已经用持有付过了。',
-        'mem.11.t': '捐出大半人生',
-        'mem.11.b': '2006 年承诺捐出绝大部分伯克希尔股份。财富要指向外面。',
-        'mem.12.t': '押上美国货运',
-        'mem.12.b': 'BNSF：铁轨上的全国。他称之为对美国的全押。',
-        'mem.13.t': '牌桌上的友谊',
-        'mem.13.b': '与盖茨的桥牌和书信，长过任何一季行情。',
-        'mem.14.t': '信件即遗产',
-        'mem.14.b': '年报开头的业主手册，把合伙态度写进公开记录。',
-        'mem.15.t': '2026 年 12 月 1 日',
-        'mem.15.b': '他在奥马哈安然辞世，享年 96 岁。公开的告别，留给下一次股东大会。',
+        'mem.1.t': '会算账的少年',
+        'mem.1.b': '1947 年年鉴。送报、报税、买田，已经写在肖像后面。',
+        'mem.2.t': '永远是奥马哈',
+        'mem.2.b': '世界认出这张脸。地址仍是法纳姆街。',
+        'mem.3.t': '耐心的笑',
+        'mem.3.b': '他等好球。时间是他从不卖掉的优势。',
+        'mem.4.t': '红毯上，心在奥马哈',
+        'mem.4.b': '首映灯没有改写书桌、信件和那栋房子。',
+        'mem.5.t': '白宫椭圆形办公室',
+        'mem.5.b': '因建成伯克希尔而被致敬——也因把大部分财富送出去。',
+        'mem.6.t': '自由勋章',
+        'mem.6.b': '2011 年。绶带献给把财富当工具、不当王座的一生。',
+        'mem.7.t': '那件红夹克',
+        'mem.7.b': '标志性的外表，拒绝标志性的奢华生活。',
+        'mem.8.t': '开球',
+        'mem.8.b': '公开场合，私下方法：阅读、等待、持有能持久的东西。',
+        'mem.9.t': 'SelectUSA，2015',
+        'mem.9.b': '他把美国说成长线——然后用一座城把长线活完。',
+        'mem.10.t': '与比尔·盖茨',
+        'mem.10.b': '桥牌、书籍、捐赠誓言。比任何一季行情更长的友谊。',
+        'mem.11.t': '签给下一位学生',
+        'mem.11.b': '他签名、回答、讲授——学费就是持有股份。',
+        'mem.12.t': '奥马哈拼出 O-H-I-O',
+        'mem.12.b': '股东飞来。他把会场变成课堂。',
+        'mem.13.t': '近处，清楚',
+        'mem.13.b': '第一条。第二条。其余是复利与坦白。',
+        'mem.14.t': '球场之夜',
+        'mem.14.b': '樱桃可乐、人群，以及他一直押注的那个国家。',
+        'mem.15.t': '1930 — 2026',
+        'mem.15.b': '2026 年在奥马哈安然辞世，享年 96 岁。告别留给股东大会。',
         'hero.memorial': '2026 年 12 月 1 日在奥马哈安然逝世，享年 96 岁。伯克希尔·哈撒韦荣誉董事长。+19.8% 是伯克希尔长期的年化复合回报。',
         'news.title': '12 月 1 日之后',
         'news.sub': '已见诸报道的场面。葬礼尚未公布。',
@@ -2203,36 +2208,36 @@
         'mem.enter': '進入檔案',
         'mem.loading': '正在開啟保險庫',
         'mem.loadingSub': '正在彙編一生的複利。請稍候。',
-        'mem.1.t': '奧馬哈的那一棟',
-        'mem.1.b': '1958 年，他用 31,500 美元買下鄧迪的房子，此後再沒賣掉。家，是他選的第一筆長期持有。',
-        'mem.2.t': '十一歲的第一課',
-        'mem.2.b': '三股 Cities Service。跌了，賣了，再看它飛走。錯過的疼，比賺到的更久。',
-        'mem.3.t': '葛拉漢的語言',
-        'mem.3.b': '《聰明的投資者》和哥倫比亞的課堂，給他價格與價值的尺子。以後一生都在用。',
-        'mem.4.t': '1956，合夥公司',
-        'mem.4.b': '七位合夥人，略超十萬美金。他寫信像寫給家人，也拒絕自己用不好的錢。',
-        'mem.5.t': '紡織廠的殼',
-        'mem.5.b': '1965 年掌控波克夏時，紡織是錯誤，公司殼成了載體。雪球從這裡改道。',
-        'mem.6.t': '時思的定價權',
-        'mem.6.b': '一盒巧克力教會他：品牌能漲價，才是真正的護城河。',
-        'mem.7.t': '蒙格在側',
-        'mem.7.b': '「我沒什麼可補充的。」副董事長把他從菸蒂股，拉向優秀企業。',
-        'mem.8.t': '可樂與習慣',
-        'mem.8.b': '1988 年後他幾乎不賣可口可樂。人們每天重複的選擇，比預測更可靠。',
-        'mem.9.t': '浮存金的安靜',
-        'mem.9.b': '保費先到，賠付後付。別人的錢，在等待裡替他工作。',
-        'mem.10.t': '股東大會課堂',
-        'mem.10.b': '奧馬哈每年擠滿提問的人。他不收學費——股東已經用持有付過了。',
-        'mem.11.t': '捐出大半人生',
-        'mem.11.b': '2006 年承諾捐出絕大部分波克夏股份。財富要指向外面。',
-        'mem.12.t': '押上美國貨運',
-        'mem.12.b': 'BNSF：鐵軌上的全國。他稱之為對美國的全押。',
-        'mem.13.t': '牌桌上的友誼',
-        'mem.13.b': '與蓋茲的橋牌和書信，長過任何一季行情。',
-        'mem.14.t': '信件即遺產',
-        'mem.14.b': '年報開頭的業主手冊，把合夥態度寫進公開紀錄。',
-        'mem.15.t': '2026 年 12 月 1 日',
-        'mem.15.b': '他在奧馬哈安然辭世，享年 96 歲。公開的告別，留給下一次股東大會。',
+        'mem.1.t': '會算帳的少年',
+        'mem.1.b': '1947 年年鑑。送報、報稅、買田，已經寫在肖像後面。',
+        'mem.2.t': '永遠是奧馬哈',
+        'mem.2.b': '世界認出這張臉。地址仍是法納姆街。',
+        'mem.3.t': '耐心的笑',
+        'mem.3.b': '他等好球。時間是他從不賣掉的優勢。',
+        'mem.4.t': '紅毯上，心在奧馬哈',
+        'mem.4.b': '首映燈沒有改寫書桌、信件和那棟房子。',
+        'mem.5.t': '白宮橢圓形辦公室',
+        'mem.5.b': '因建成波克夏而被致敬——也因把大部分財富送出去。',
+        'mem.6.t': '自由勳章',
+        'mem.6.b': '2011 年。綬帶獻給把財富當工具、不當王座的一生。',
+        'mem.7.t': '那件紅夾克',
+        'mem.7.b': '標誌性的外表，拒絕標誌性的奢華生活。',
+        'mem.8.t': '開球',
+        'mem.8.b': '公開場合，私下方法：閱讀、等待、持有能持久的東西。',
+        'mem.9.t': 'SelectUSA，2015',
+        'mem.9.b': '他把美國說成長線——然後用一座城把長線活完。',
+        'mem.10.t': '與比爾·蓋茲',
+        'mem.10.b': '橋牌、書籍、捐贈誓言。比任何一季行情更長的友誼。',
+        'mem.11.t': '簽給下一位學生',
+        'mem.11.b': '他簽名、回答、講授——學費就是持有股份。',
+        'mem.12.t': '奧馬哈拼出 O-H-I-O',
+        'mem.12.b': '股東飛來。他把會場變成課堂。',
+        'mem.13.t': '近處，清楚',
+        'mem.13.b': '第一條。第二條。其餘是複利與坦白。',
+        'mem.14.t': '球場之夜',
+        'mem.14.b': '櫻桃可樂、人群，以及他一直押注的那個國家。',
+        'mem.15.t': '1930 — 2026',
+        'mem.15.b': '2026 年在奧馬哈安然辭世，享年 96 歲。告別留給股東大會。',
         'hero.memorial': '2026 年 12 月 1 日在奧馬哈安然逝世，享年 96 歲。波克夏·海瑟威榮譽董事長。+19.8% 是波克夏長期的年化複合報酬。',
         'news.title': '12 月 1 日之後',
         'news.sub': '已見諸報導的場面。葬禮尚未公布。',
@@ -3463,21 +3468,21 @@
     }
 
     const MEM_SLIDES = [
-      { src: 'images/memorial/mem-01.jpg', t: 'The house in Omaha', b: 'Bought in 1958 for $31,500 and never sold. Home was his first long hold.' },
-      { src: 'images/memorial/mem-02.jpg', t: 'The first hard lesson', b: 'Three shares of Cities Service at eleven. He sold too soon, then watched it soar.' },
-      { src: 'images/memorial/mem-03.jpg', t: "Graham's language", b: 'Columbia and The Intelligent Investor gave him a ruler for price versus value.' },
-      { src: 'images/memorial/mem-04.jpg', t: 'Partnership, 1956', b: 'Seven partners and a little over $100,000. Letters like family. Money he would refuse if he could not use it well.' },
-      { src: 'images/memorial/mem-05.jpg', t: 'The textile shell', b: 'Berkshire in 1965 was a failing mill. The mills were a mistake. The shell became the vehicle.' },
-      { src: 'images/memorial/mem-06.jpg', t: "See's and the ticket", b: 'A box of chocolate taught pricing power: people want that name, not a generic sweet.' },
-      { src: 'images/memorial/mem-07.jpg', t: 'Munger beside him', b: '"I have nothing to add." The partner who pulled him toward wonderful businesses.' },
-      { src: 'images/memorial/mem-08.jpg', t: 'Coke and habit', b: 'After 1988 he almost never sold Coca-Cola. Daily rituals outlast forecasts.' },
-      { src: 'images/memorial/mem-09.jpg', t: 'Quiet float', b: 'Premiums arrive before claims. Other people\'s money, working in the wait.' },
-      { src: 'images/memorial/mem-10.jpg', t: 'The meeting as classroom', b: 'Omaha filled with questions each year. He charged no tuition — owners had already paid by holding.' },
-      { src: 'images/memorial/mem-11.jpg', t: 'Giving most of it away', b: 'In 2006 he pledged the bulk of his Berkshire shares. Fortune aimed outward.' },
-      { src: 'images/memorial/mem-12.jpg', t: 'An all-in railroad', b: 'BNSF: freight across a continent. He called it a wager on the United States.' },
-      { src: 'images/memorial/mem-13.jpg', t: 'Bridge and friendship', b: 'Cards and letters with Bill Gates outlasted any single market season.' },
-      { src: 'images/memorial/mem-14.jpg', t: 'Letters as legacy', b: 'The owner\'s manual at the front of the report made partnership a public habit.' },
-      { src: 'images/memorial/mem-15.jpg', t: 'December 1, 2026', b: 'He died peacefully in Omaha at 96. The public farewell was left for the next shareholders\' meeting.' }
+      { src: 'images/slides/02.jpg', t: 'The boy who counted', b: '1947 yearbook. Routes, taxes, and a farm already sat behind the portrait.' },
+      { src: 'images/slides/04.jpg', t: 'Omaha, always', b: 'The face the world learned. The address stayed Farnam Street.' },
+      { src: 'images/slides/05.jpg', t: 'A patient smile', b: 'He waited for the fat pitch. Time was the edge he never sold.' },
+      { src: 'images/slides/06.jpg', t: 'On the carpet, still Omaha', b: 'Premiere lights did not rewrite the desk, the letters, or the house.' },
+      { src: 'images/slides/07.jpg', t: 'In the Oval Office', b: 'Honored for building Berkshire — and for giving most of it away.' },
+      { src: 'images/slides/09.jpg', t: 'Medal of Freedom', b: '2011. A ribbon for a life that treated fortune as a tool, not a throne.' },
+      { src: 'images/slides/12.png', t: 'The red jacket', b: 'A signature look for a man who refused a signature lifestyle.' },
+      { src: 'images/slides/13.jpg', t: 'First pitch', b: 'Public moments, private method: read, wait, own what lasts.' },
+      { src: 'images/slides/14.jpg', t: 'SelectUSA, 2015', b: 'He sold America as a long bet — then lived the bet in one city.' },
+      { src: 'images/slides/15.jpg', t: 'With Bill Gates', b: 'Bridge, books, and the Giving Pledge. Friendship that outlasted seasons.' },
+      { src: 'images/slides/08.jpg', t: 'For the next student', b: 'He signed, answered, taught — tuition was holding the shares.' },
+      { src: 'images/slides/31.jpg', t: 'O-H-I-O in Omaha', b: 'Shareholders flew in. He made the arena feel like a classroom.' },
+      { src: 'images/slides/18.jpg', t: 'Close, and clear', b: 'Rule No. 1. Rule No. 2. The rest was compounding and candor.' },
+      { src: 'images/slides/20.jpg', t: 'Ballpark night', b: 'Cherry Coke, a crowd, a country he kept betting on.' },
+      { src: 'images/slides/19.jpg', t: '1930 — 2026', b: 'Peaceful in Omaha at 96. The meeting will be the memorial.' }
     ];
 
     let memIndex = 0;
