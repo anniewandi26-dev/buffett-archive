@@ -415,6 +415,25 @@
       white-space: pre-line;
     }
     body.tl-reading .dock { display: none; }
+    body.tl-standalone .site-header,
+    body.tl-standalone #panel-host,
+    body.tl-standalone .dock,
+    body.tl-standalone #google_translate_element {
+      display: none !important;
+    }
+    body.tl-standalone #app-shell {
+      padding-bottom: 0;
+      min-height: 100vh;
+    }
+    body.tl-standalone #tl-reader {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      width: 100%;
+      max-width: 430px;
+      margin: 0 auto;
+      display: flex !important;
+    }
 
     .hero-slide {
       position: absolute;
@@ -2865,38 +2884,102 @@
       return (TIMELINE_READ && TIMELINE_READ[id]) || (STORY_READ && STORY_READ[id]) || null;
     }
 
-    function openTlReader(id, card) {
+    const READ_PARAMS = new URLSearchParams(location.search);
+    const STANDALONE_READ_ID = READ_PARAMS.get('read');
+
+    function cardStoryMeta(card) {
+      if (!card) return { imgSrc: '', year: '', title: '', alt: '' };
+      const img = card.querySelector('img');
+      const yearEl = card.querySelector('[data-story-year]') || card.querySelector('[data-i18n$=".y"]') || card.querySelector('[data-i18n$=".k"]');
+      const titleEl = card.querySelector('[data-story-title]') || card.querySelector('[data-i18n$=".t"]') || card.querySelector('h3');
+      return {
+        imgSrc: card.getAttribute('data-story-img') || (img ? img.getAttribute('src') : '') || '',
+        year: yearEl ? yearEl.textContent.trim() : '',
+        title: titleEl ? titleEl.textContent.trim() : '',
+        alt: img ? (img.getAttribute('alt') || '') : ''
+      };
+    }
+
+    function fillTlReader(id, meta) {
       const data = storyData(id);
-      if (!data) return;
+      if (!data) return false;
       const reader = document.getElementById('tl-reader');
       const hero = document.getElementById('tl-reader-hero');
-      const img = card.querySelector('img');
-      const imgSrc = card.getAttribute('data-story-img') || (img ? img.getAttribute('src') : '');
-      const year = card.querySelector('[data-story-year]') || card.querySelector('[data-i18n$=".y"]') || card.querySelector('[data-i18n$=".k"]');
-      const title = card.querySelector('[data-story-title]') || card.querySelector('[data-i18n$=".t"]') || card.querySelector('h3');
+      const imgSrc = (meta && meta.imgSrc) || '';
+      const year = (meta && meta.year) || id;
+      const title = (meta && meta.title) || '';
+      const alt = (meta && meta.alt) || '';
       if (imgSrc) {
         hero.src = imgSrc;
-        hero.alt = img ? (img.getAttribute('alt') || '') : '';
+        hero.alt = alt;
         hero.classList.remove('is-empty');
       } else {
         hero.removeAttribute('src');
         hero.alt = '';
         hero.classList.add('is-empty');
       }
-      document.getElementById('tl-reader-year').textContent = year ? year.textContent.trim() : id;
-      document.getElementById('tl-reader-title').textContent = title ? title.textContent.trim() : '';
+      document.getElementById('tl-reader-year').textContent = year;
+      document.getElementById('tl-reader-title').textContent = title;
       document.getElementById('tl-reader-body').textContent = tlField(data);
       reader.classList.add('is-open');
       reader.setAttribute('aria-hidden', 'false');
       document.body.classList.add('tl-reading');
       document.getElementById('tl-reader-scroll').scrollTop = 0;
+      document.title = (title || id) + ' · Buffett Archive';
+      return true;
+    }
+
+    function openStoryInNewTab(id, card) {
+      if (!storyData(id)) return;
+      const meta = cardStoryMeta(card);
+      const q = new URLSearchParams();
+      q.set('read', id);
+      q.set('lang', currentLang === 'zh-CN' || currentLang === 'zh-TW' ? currentLang : 'en');
+      if (meta.imgSrc) q.set('img', meta.imgSrc);
+      if (meta.year) q.set('year', meta.year);
+      if (meta.title) q.set('title', meta.title);
+      if (meta.alt) q.set('alt', meta.alt);
+      const url = location.pathname + '?' + q.toString();
+      window.open(url, '_blank', 'noopener');
+    }
+
+    function openTlReader(id, card) {
+      if (STANDALONE_READ_ID) {
+        fillTlReader(id, cardStoryMeta(card));
+        return;
+      }
+      openStoryInNewTab(id, card);
     }
 
     function closeTlReader() {
+      if (STANDALONE_READ_ID) {
+        if (window.opener && !window.opener.closed) {
+          window.close();
+          return;
+        }
+        location.href = location.pathname;
+        return;
+      }
       const reader = document.getElementById('tl-reader');
       reader.classList.remove('is-open');
       reader.setAttribute('aria-hidden', 'true');
       document.body.classList.remove('tl-reading');
+    }
+
+    function bootStandaloneReader() {
+      if (!STANDALONE_READ_ID || !storyData(STANDALONE_READ_ID)) return false;
+      const lang = READ_PARAMS.get('lang');
+      if (lang === 'zh-CN' || lang === 'zh-TW' || lang === 'en') {
+        applyLanguage(lang);
+      }
+      document.body.classList.add('tl-standalone');
+      fillTlReader(STANDALONE_READ_ID, {
+        imgSrc: READ_PARAMS.get('img') || '',
+        year: READ_PARAMS.get('year') || '',
+        title: READ_PARAMS.get('title') || '',
+        alt: READ_PARAMS.get('alt') || ''
+      });
+      return true;
     }
 
     function bindStoryCard(card, id) {
@@ -3013,7 +3096,9 @@
     initTimelineReader();
     initNav();
     initHero();
-    initAutoIPLanguage();
+    if (!bootStandaloneReader()) {
+      initAutoIPLanguage();
+    }
   </script>
   <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
