@@ -499,8 +499,9 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 22%;
       transform: scale(1.04);
-      filter: brightness(1.1) contrast(1.04) saturate(1.06);
+      filter: brightness(1.22) contrast(1.06) saturate(1.08);
     }
     .mem-slide.is-on img {
       animation: memKen 2.5s ease-out forwards;
@@ -509,12 +510,63 @@
       from { transform: scale(1.08); }
       to { transform: scale(1.02); }
     }
+    .mem-slide-plate {
+      position: absolute;
+      left: 0.85rem;
+      right: 0.85rem;
+      top: 0.95rem;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      pointer-events: none;
+    }
+    .mem-slide-plate .yr {
+      align-self: flex-start;
+      padding: 0.28rem 0.55rem;
+      border: 1px solid rgba(232,195,106,0.75);
+      background: rgba(255,248,230,0.16);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #f6e7c2;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .mem-slide-plate .line {
+      align-self: flex-start;
+      max-width: 88%;
+      color: rgba(255,248,230,0.92);
+      font-family: Fraunces, Georgia, serif;
+      font-size: 0.95rem;
+      line-height: 1.25;
+      text-shadow: 0 2px 14px rgba(0,0,0,0.45);
+    }
+    .mem-frame-ornament {
+      position: absolute;
+      inset: 0.55rem;
+      z-index: 1;
+      border: 1px solid rgba(232,195,106,0.38);
+      box-shadow: inset 0 0 0 1px rgba(255,248,230,0.08);
+      pointer-events: none;
+    }
+    .mem-frame-ornament::before,
+    .mem-frame-ornament::after {
+      content: '';
+      position: absolute;
+      width: 1.35rem;
+      height: 1.35rem;
+      border: 1.5px solid rgba(232,195,106,0.85);
+    }
+    .mem-frame-ornament::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
+    .mem-frame-ornament::after { right: -1px; bottom: -1px; border-left: 0; border-top: 0; }
     .mem-veil {
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(180deg, rgba(255,248,230,0.08) 0%, rgba(20,16,10,0.0) 32%, rgba(20,16,10,0.22) 68%, rgba(14,11,8,0.58) 100%),
-        radial-gradient(120% 55% at 50% 8%, rgba(232,195,106,0.18), transparent 52%);
+        linear-gradient(180deg, rgba(255,248,230,0.12) 0%, rgba(20,16,10,0.0) 28%, rgba(20,16,10,0.12) 62%, rgba(14,11,8,0.52) 100%),
+        radial-gradient(120% 55% at 50% 8%, rgba(232,195,106,0.16), transparent 52%);
       pointer-events: none;
     }
     .mem-ui {
@@ -524,7 +576,7 @@
       bottom: 0;
       padding: 1.1rem 1.15rem calc(1.25rem + env(safe-area-inset-bottom));
       z-index: 2;
-      background: linear-gradient(180deg, transparent, rgba(18,14,10,0.55) 45%, rgba(12,10,8,0.78));
+      background: linear-gradient(180deg, transparent, rgba(18,14,10,0.42) 40%, rgba(12,10,8,0.72));
     }
     .mem-kicker {
       font-family: 'JetBrains Mono', ui-monospace, monospace;
@@ -687,6 +739,7 @@
   <div id="memorial-gate" aria-hidden="true">
     <div class="mem-frame">
       <div id="mem-slides"></div>
+      <div class="mem-frame-ornament" aria-hidden="true"></div>
       <div class="mem-veil"></div>
       <div class="mem-ui">
         <p class="mem-kicker" data-i18n="mem.kicker" data-en="In Memoriam · 1930–2026">In Memoriam · 1930–2026</p>
@@ -1861,36 +1914,36 @@
         'mem.enter': '进入档案',
         'mem.loading': '正在开启保险库',
         'mem.loadingSub': '正在汇编一生的复利。请稍候。',
-        'mem.1.t': '沃伦·巴菲特',
-        'mem.1.b': '纪念他。市场从未拥有过的那抹笑容——1930 至 2026。',
-        'mem.2.t': '奥马哈先知',
-        'mem.2.b': '一座城。一张桌。一百年耐心的判断。',
-        'mem.3.t': '耐心的资本',
-        'mem.3.b': '他把安静的年月复利成财富——也复利成一堂课。',
-        'mem.4.t': '仍是奥马哈',
-        'mem.4.b': '聚光灯找到他。家从未离开他。',
-        'mem.5.t': '时间是他的优势',
-        'mem.5.b': '他等好球。时间是他从不卖掉的优势。',
-        'mem.6.t': '能力圈',
-        'mem.6.b': '报纸、数字，以及留在自己懂的边界里的勇气。',
-        'mem.7.t': '买你懂的东西',
-        'mem.7.b': '可行走的哲学：朴素生意、长期持有、清楚的算术。',
-        'mem.8.t': '安全边际',
-        'mem.8.b': '安静的判断人生——为可能出错的事留出价钱。',
-        'mem.9.t': '股东手册',
-        'mem.9.b': '那些信教人如何思考，而不是追逐什么。',
-        'mem.10.t': '永远持有',
-        'mem.10.b': '樱桃可乐、年报，以及罕见的留守天赋。',
-        'mem.11.t': '雪球',
-        'mem.11.b': '一生的复利：湿雪、长坡，与惊人的耐心。',
-        'mem.12.t': '股东优先',
-        'mem.12.b': '股东大会是课堂。课堂比老师活得更久。',
-        'mem.13.t': '永不出售时间',
-        'mem.13.b': '他把几十年当成库存——拒绝打折卖掉。',
-        'mem.14.t': '奥马哈永恒',
-        'mem.14.b': '砖墙、日光，以及一座让他名字保持诚实的故乡。',
-        'mem.15.t': '谢谢你，沃伦',
-        'mem.15.b': '1930 — 2026。安息。档案继续复利。',
+        'mem.1.t': '会算账的少年',
+        'mem.1.b': '1947 年年鉴。送报、报税、买田，已经写在肖像后面。',
+        'mem.2.t': '永远是奥马哈',
+        'mem.2.b': '世界认出这张脸。地址仍是法纳姆街。',
+        'mem.3.t': '耐心的笑',
+        'mem.3.b': '他等好球。时间是他从不卖掉的优势。',
+        'mem.4.t': '红毯上，心在奥马哈',
+        'mem.4.b': '首映灯没有改写书桌、信件和那栋房子。',
+        'mem.5.t': '白宫椭圆形办公室',
+        'mem.5.b': '因建成伯克希尔而被致敬——也因把大部分财富送出去。',
+        'mem.6.t': '自由勋章',
+        'mem.6.b': '2011 年。绶带献给把财富当工具、不当王座的一生。',
+        'mem.7.t': '那件红夹克',
+        'mem.7.b': '标志性的外表，拒绝标志性的奢华生活。',
+        'mem.8.t': '开球',
+        'mem.8.b': '公开场合，私下方法：阅读、等待、持有能持久的东西。',
+        'mem.9.t': 'SelectUSA，2015',
+        'mem.9.b': '他把美国说成长线——然后用一座城把长线活完。',
+        'mem.10.t': '与比尔·盖茨',
+        'mem.10.b': '桥牌、书籍、捐赠誓言。比任何一季行情更长的友谊。',
+        'mem.11.t': '签给下一位学生',
+        'mem.11.b': '他签名、回答、讲授——学费就是持有股份。',
+        'mem.12.t': '奥马哈拼出 O-H-I-O',
+        'mem.12.b': '股东飞来。他把会场变成课堂。',
+        'mem.13.t': '近处，清楚',
+        'mem.13.b': '第一条。第二条。其余是复利与坦白。',
+        'mem.14.t': '球场之夜',
+        'mem.14.b': '樱桃可乐、人群，以及他一直押注的那个国家。',
+        'mem.15.t': '1930 — 2026',
+        'mem.15.b': '2026 年在奥马哈安然辞世，享年 96 岁。告别留给股东大会。',
         'hero.memorial': '2026 年 12 月 1 日在奥马哈安然逝世，享年 96 岁。伯克希尔·哈撒韦荣誉董事长。+19.8% 是伯克希尔长期的年化复合回报。',
         'news.title': '12 月 1 日之后',
         'news.sub': '已见诸报道的场面。葬礼尚未公布。',
@@ -2211,36 +2264,36 @@
         'mem.enter': '進入檔案',
         'mem.loading': '正在開啟保險庫',
         'mem.loadingSub': '正在彙編一生的複利。請稍候。',
-        'mem.1.t': '華倫·巴菲特',
-        'mem.1.b': '紀念他。市場從未擁有過的那抹笑容——1930 至 2026。',
-        'mem.2.t': '奧馬哈先知',
-        'mem.2.b': '一座城。一張桌。一百年耐心的判斷。',
-        'mem.3.t': '耐心的資本',
-        'mem.3.b': '他把安靜的年月複利成財富——也複利成一堂課。',
-        'mem.4.t': '仍是奧馬哈',
-        'mem.4.b': '聚光燈找到他。家從未離開他。',
-        'mem.5.t': '時間是他的優勢',
-        'mem.5.b': '他等好球。時間是他從不賣掉的優勢。',
-        'mem.6.t': '能力圈',
-        'mem.6.b': '報紙、數字，以及留在自己懂的邊界裡的勇氣。',
-        'mem.7.t': '買你懂的東西',
-        'mem.7.b': '可行走的哲學：樸素生意、長期持有、清楚的算術。',
-        'mem.8.t': '安全邊際',
-        'mem.8.b': '安靜的判斷人生——為可能出錯的事留出價錢。',
-        'mem.9.t': '股東手冊',
-        'mem.9.b': '那些信教人如何思考，而不是追逐什麼。',
-        'mem.10.t': '永遠持有',
-        'mem.10.b': '櫻桃可樂、年報，以及罕見的留守天賦。',
-        'mem.11.t': '雪球',
-        'mem.11.b': '一生的複利：濕雪、長坡，與驚人的耐心。',
-        'mem.12.t': '股東優先',
-        'mem.12.b': '股東大會是課堂。課堂比老師活得更久。',
-        'mem.13.t': '永不出售時間',
-        'mem.13.b': '他把幾十年當成庫存——拒絕打折賣掉。',
-        'mem.14.t': '奧馬哈永恆',
-        'mem.14.b': '磚牆、日光，以及一座讓他名字保持誠實的故鄉。',
-        'mem.15.t': '謝謝你，華倫',
-        'mem.15.b': '1930 — 2026。安息。檔案繼續複利。',
+        'mem.1.t': '會算帳的少年',
+        'mem.1.b': '1947 年年鑑。送報、報稅、買田，已經寫在肖像後面。',
+        'mem.2.t': '永遠是奧馬哈',
+        'mem.2.b': '世界認出這張臉。地址仍是法納姆街。',
+        'mem.3.t': '耐心的笑',
+        'mem.3.b': '他等好球。時間是他從不賣掉的優勢。',
+        'mem.4.t': '紅毯上，心在奧馬哈',
+        'mem.4.b': '首映燈沒有改寫書桌、信件和那棟房子。',
+        'mem.5.t': '白宮橢圓形辦公室',
+        'mem.5.b': '因建成波克夏而被致敬——也因把大部分財富送出去。',
+        'mem.6.t': '自由勳章',
+        'mem.6.b': '2011 年。綬帶獻給把財富當工具、不當王座的一生。',
+        'mem.7.t': '那件紅夾克',
+        'mem.7.b': '標誌性的外表，拒絕標誌性的奢華生活。',
+        'mem.8.t': '開球',
+        'mem.8.b': '公開場合，私下方法：閱讀、等待、持有能持久的東西。',
+        'mem.9.t': 'SelectUSA，2015',
+        'mem.9.b': '他把美國說成長線——然後用一座城把長線活完。',
+        'mem.10.t': '與比爾·蓋茲',
+        'mem.10.b': '橋牌、書籍、捐贈誓言。比任何一季行情更長的友誼。',
+        'mem.11.t': '簽給下一位學生',
+        'mem.11.b': '他簽名、回答、講授——學費就是持有股份。',
+        'mem.12.t': '奧馬哈拼出 O-H-I-O',
+        'mem.12.b': '股東飛來。他把會場變成課堂。',
+        'mem.13.t': '近處，清楚',
+        'mem.13.b': '第一條。第二條。其餘是複利與坦白。',
+        'mem.14.t': '球場之夜',
+        'mem.14.b': '櫻桃可樂、人群，以及他一直押注的那個國家。',
+        'mem.15.t': '1930 — 2026',
+        'mem.15.b': '2026 年在奧馬哈安然辭世，享年 96 歲。告別留給股東大會。',
         'hero.memorial': '2026 年 12 月 1 日在奧馬哈安然逝世，享年 96 歲。波克夏·海瑟威榮譽董事長。+19.8% 是波克夏長期的年化複合報酬。',
         'news.title': '12 月 1 日之後',
         'news.sub': '已見諸報導的場面。葬禮尚未公布。',
@@ -3471,21 +3524,21 @@
     }
 
     const MEM_SLIDES = [
-      { src: 'images/memorial/tribute-01.jpg', t: 'Warren Buffett', b: 'In memoriam. The smile the market never owned — 1930 to 2026.' },
-      { src: 'images/memorial/tribute-02.jpg', t: 'The Sage of Omaha', b: 'One city. One desk. A century of patient judgment.' },
-      { src: 'images/memorial/tribute-03.jpg', t: 'Patient capital', b: 'He compounded quiet years until they became a fortune — and a lesson.' },
-      { src: 'images/memorial/tribute-04.jpg', t: 'Still Omaha', b: 'Lights found him. Home never left him.' },
-      { src: 'images/memorial/tribute-05.jpg', t: 'Time was his edge', b: 'He waited for the fat pitch. Time was the advantage he never sold.' },
-      { src: 'images/memorial/tribute-06.jpg', t: 'Circle of competence', b: 'Newspapers, numbers, and the courage to stay inside what he knew.' },
-      { src: 'images/memorial/tribute-07.jpg', t: 'Buy what you understand', b: 'A walkable philosophy: plain businesses, long holds, clear math.' },
-      { src: 'images/memorial/tribute-08.jpg', t: 'Margin of safety', b: 'A quiet life of judgment — priced for what could go wrong.' },
-      { src: 'images/memorial/tribute-09.jpg', t: "Owner's manual", b: 'Letters that taught owners how to think, not what to chase.' },
-      { src: 'images/memorial/tribute-10.jpg', t: 'Forever holding', b: 'Cherry Coke, annual reports, and the rare gift of staying put.' },
-      { src: 'images/memorial/tribute-11.jpg', t: 'The snowball', b: 'A life compounded: wet snow, a long hill, and remarkable patience.' },
-      { src: 'images/memorial/tribute-12.jpg', t: 'Shareholders first', b: 'The meeting was a classroom. The classroom outlived the teacher.' },
-      { src: 'images/memorial/tribute-13.jpg', t: 'Never sell time', b: 'He treated decades as inventory — and refused to discount them.' },
-      { src: 'images/memorial/tribute-14.jpg', t: 'Omaha forever', b: 'Brick, daylight, and a hometown that kept his name honest.' },
-      { src: 'images/memorial/tribute-15.jpg', t: 'Thank you, Warren', b: '1930 — 2026. Rest in peace. The archive keeps the compounding.' }
+      { src: 'images/slides/02.jpg', t: 'The boy who counted', b: '1947 yearbook. Routes, taxes, and a farm already sat behind the portrait.', plate: '1930 begins in Omaha' },
+      { src: 'images/slides/04.jpg', t: 'Omaha, always', b: 'The face the world learned. The address stayed Farnam Street.', plate: 'In memoriam · Sage of Omaha' },
+      { src: 'images/slides/05.jpg', t: 'A patient smile', b: 'He waited for the fat pitch. Time was the edge he never sold.', plate: 'Time was his edge' },
+      { src: 'images/slides/06.jpg', t: 'On the carpet, still Omaha', b: 'Premiere lights did not rewrite the desk, the letters, or the house.', plate: 'Still Omaha' },
+      { src: 'images/slides/07.jpg', t: 'In the Oval Office', b: 'Honored for building Berkshire — and for giving most of it away.', plate: 'Fortune as a tool' },
+      { src: 'images/slides/09.jpg', t: 'Medal of Freedom', b: '2011. A ribbon for a life that treated fortune as a tool, not a throne.', plate: 'Medal of Freedom · 2011' },
+      { src: 'images/slides/12.png', t: 'The red jacket', b: 'A signature look for a man who refused a signature lifestyle.', plate: 'Simple life, long hold' },
+      { src: 'images/slides/13.jpg', t: 'First pitch', b: 'Public moments, private method: read, wait, own what lasts.', plate: 'Read. Wait. Own.' },
+      { src: 'images/slides/14.jpg', t: 'SelectUSA, 2015', b: 'He sold America as a long bet — then lived the bet in one city.', plate: 'A long bet on America' },
+      { src: 'images/slides/15.jpg', t: 'With Bill Gates', b: 'Bridge, books, and the Giving Pledge. Friendship that outlasted seasons.', plate: 'Giving Pledge' },
+      { src: 'images/slides/08.jpg', t: 'For the next student', b: 'He signed, answered, taught — tuition was holding the shares.', plate: 'Teacher of owners' },
+      { src: 'images/slides/31.jpg', t: 'O-H-I-O in Omaha', b: 'Shareholders flew in. He made the arena feel like a classroom.', plate: 'Shareholders first' },
+      { src: 'images/slides/18.jpg', t: 'Close, and clear', b: 'Rule No. 1. Rule No. 2. The rest was compounding and candor.', plate: 'Rule No. 1' },
+      { src: 'images/slides/20.jpg', t: 'Ballpark night', b: 'Cherry Coke, a crowd, a country he kept betting on.', plate: 'Cherry Coke forever' },
+      { src: 'images/slides/19.jpg', t: '1930 — 2026', b: 'Peaceful in Omaha at 96. The meeting will be the memorial.', plate: 'Thank you, Warren' }
     ];
 
     let memIndex = 0;
@@ -3534,6 +3587,11 @@
         if (i < 2) img.loading = 'eager';
         else img.loading = 'lazy';
         wrap.appendChild(img);
+        const plate = document.createElement('div');
+        plate.className = 'mem-slide-plate';
+        plate.innerHTML = '<span class="yr">1930 — 2026</span><span class="line"></span>';
+        plate.querySelector('.line').textContent = slide.plate || 'In Memoriam';
+        wrap.appendChild(plate);
         host.appendChild(wrap);
         const dot = document.createElement('button');
         dot.type = 'button';
