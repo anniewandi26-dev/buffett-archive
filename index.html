@@ -719,11 +719,177 @@
     @media (prefers-reduced-motion: reduce) {
       .mem-slide img { animation: none !important; }
     }
+
+    #safari-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 220;
+      display: none;
+      justify-content: center;
+      background: #0b0d12;
+    }
+    body.safari-locked #safari-gate { display: flex; }
+    body.safari-locked #memorial-gate,
+    body.safari-locked #app-shell,
+    body.safari-locked .dock,
+    body.safari-locked #lang-modal {
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+    .sf-frame {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      height: 100%;
+      overflow: hidden;
+      border-left: 1px solid rgba(255,255,255,0.06);
+      border-right: 1px solid rgba(255,255,255,0.06);
+    }
+    #sf-slides {
+      position: absolute;
+      inset: 0;
+    }
+    .sf-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.65s ease;
+    }
+    .sf-slide.is-on { opacity: 1; }
+    .sf-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      filter: brightness(1.12) contrast(1.04) saturate(1.05);
+      transform: scale(1.04);
+    }
+    .sf-veil {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(8,10,16,0.35) 0%, rgba(8,10,16,0.2) 40%, rgba(8,10,16,0.72) 100%),
+        radial-gradient(80% 50% at 50% 20%, rgba(232,195,106,0.12), transparent 60%);
+    }
+    .sf-quote {
+      position: absolute;
+      left: 1.15rem;
+      right: 1.15rem;
+      bottom: 18%;
+      z-index: 2;
+      max-width: 20rem;
+      font-family: Fraunces, Georgia, serif;
+      font-size: clamp(1.05rem, 4.2vw, 1.3rem);
+      line-height: 1.4;
+      color: rgba(248,250,252,0.78);
+      text-shadow: 0 2px 16px rgba(0,0,0,0.45);
+      pointer-events: none;
+    }
+    .sf-quote::before {
+      content: '“';
+      display: block;
+      margin-bottom: 0.2rem;
+      color: rgba(232,195,106,0.8);
+      font-size: 1.6rem;
+      line-height: 1;
+    }
+    .sf-card {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      z-index: 4;
+      transform: translate(-50%, -50%);
+      width: min(88%, 21rem);
+      padding: 1.25rem 1.15rem 1.15rem;
+      border-radius: 1.25rem;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(12,14,20,0.42);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 18px 50px rgba(0,0,0,0.35);
+      color: #f8fafc;
+      text-align: center;
+    }
+    .sf-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin: 0 auto 0.85rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(232,195,106,0.45);
+      background: rgba(232,195,106,0.12);
+      color: #e8c36a;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .sf-title {
+      margin: 0;
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.35rem;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: #f8fafc;
+    }
+    .sf-body {
+      margin: 0.7rem 0 0;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: rgba(226,232,240,0.9);
+    }
+    .sf-note {
+      margin: 0.7rem 0 0;
+      font-size: 0.74rem;
+      line-height: 1.5;
+      color: rgba(232,195,106,0.92);
+    }
+    .sf-open {
+      width: 100%;
+      margin-top: 1rem;
+      padding: 0.95rem 1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.12);
+      color: #f8fafc;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.25);
+    }
+    .sf-open:active {
+      transform: scale(0.985);
+      background: rgba(255,255,255,0.18);
+    }
+    .sf-hint {
+      margin: 0.65rem 0 0;
+      font-size: 0.68rem;
+      line-height: 1.45;
+      color: rgba(148,163,184,0.95);
+    }
   </style>
 </head>
 <body class="flex justify-center min-h-screen">
 
   <div id="google_translate_element" class="hidden"></div>
+
+  <div id="safari-gate" aria-hidden="true">
+    <div class="sf-frame">
+      <div id="sf-slides"></div>
+      <div class="sf-veil" aria-hidden="true"></div>
+      <div id="sf-quote" class="sf-quote" aria-live="polite"></div>
+      <div class="sf-card" role="dialog" aria-modal="true" aria-labelledby="sf-title">
+        <div class="sf-badge">Safari</div>
+        <h2 id="sf-title" class="sf-title" data-i18n="sf.title" data-en="Open in Safari for the full archive">Open in Safari for the full archive</h2>
+        <p class="sf-body" data-i18n="sf.body" data-en="Using Safari opens this Buffett memorial with smoother controls and richer color. In-app browsers often mute the photos, blur the glass UI, and break the enter flow.">Using Safari opens this Buffett memorial with smoother controls and richer color. In-app browsers often mute the photos, blur the glass UI, and break the enter flow.</p>
+        <p class="sf-note" data-i18n="sf.note" data-en="Once this page is opened in Safari, the archive runs normally and this notice stays hidden.">Once this page is opened in Safari, the archive runs normally and this notice stays hidden.</p>
+        <button type="button" id="sf-open" class="sf-open" data-i18n="sf.open" data-en="Open with Safari">Open with Safari</button>
+        <p class="sf-hint" data-i18n="sf.hint" data-en="Works with http and https. On phones: tap the button. On computers: open this same link in Safari.">Works with http and https. On phones: tap the button. On computers: open this same link in Safari.</p>
+      </div>
+    </div>
+  </div>
 
   <div id="memorial-gate" aria-hidden="true">
     <div class="mem-frame">
@@ -1906,6 +2072,11 @@
         'mem.enter': '进入档案',
         'mem.loading': '正在开启保险库',
         'mem.loadingSub': '正在汇编一生的复利。请稍候。',
+        'sf.title': '请用 Safari 打开完整档案',
+        'sf.body': '使用 Safari 打开此页面，操作更顺畅，照片与玻璃界面的彩色观感也更完整。应用内浏览器常会压暗图片、糊掉半透明层，并打断进入流程。',
+        'sf.note': '在 Safari 中打开后，网站即可正常运行，并且此提示会保持隐藏。',
+        'sf.open': '使用 Safari 浏览器打开',
+        'sf.hint': 'http 与 https 均生效。手机请点下方按钮；电脑请用 Safari 打开同一链接。',
         'mem.1.t': '会算账的少年',
         'mem.1.b': '1947 年年鉴。送报、报税、买田，已经写在肖像后面。',
         'mem.1.q': '有人今天能坐在树荫下，是因为很久以前有人种下了一棵树。',
@@ -2272,6 +2443,11 @@
         'mem.enter': '進入檔案',
         'mem.loading': '正在開啟保險庫',
         'mem.loadingSub': '正在彙編一生的複利。請稍候。',
+        'sf.title': '請用 Safari 開啟完整檔案',
+        'sf.body': '使用 Safari 開啟此頁面，操作更順暢，照片與玻璃介面的彩色觀感也更完整。應用內瀏覽器常會壓暗圖片、糊掉半透明層，並打斷進入流程。',
+        'sf.note': '在 Safari 中開啟後，網站即可正常運行，並且此提示會保持隱藏。',
+        'sf.open': '使用 Safari 瀏覽器開啟',
+        'sf.hint': 'http 與 https 均生效。手機請點下方按鈕；電腦請用 Safari 開啟同一連結。',
         'mem.1.t': '會算帳的少年',
         'mem.1.b': '1947 年年鑑。送報、報稅、買田，已經寫在肖像後面。',
         'mem.1.q': '有人今天能坐在樹蔭下，是因為很久以前有人種下了一棵樹。',
@@ -3058,6 +3234,7 @@
       renderQuote();
       renderHeroCap();
       if (typeof renderMemCaption === 'function') renderMemCaption();
+      if (typeof renderSafariQuote === 'function') renderSafariQuote();
     }
 
     function clearGoogTrans() {
@@ -3698,12 +3875,155 @@
       restartMemTimer();
     }
 
+    const SF_SLIDES = [
+      { src: 'images/slides/04.jpg', q: 'Price is what you pay. Value is what you get.', qZh: '价格是你付出的。价值是你得到的。', qTw: '價格是你付出的。價值是你得到的。' },
+      { src: 'images/slides/05.jpg', q: 'The stock market transfers money from the impatient to the patient.', qZh: '股市是把钱从急性子转移到有耐心的人手中的装置。', qTw: '股市是把錢從急性子轉移到有耐心的人手中的裝置。' },
+      { src: 'images/slides/06.jpg', q: 'Our favorite holding period is forever.', qZh: '我们最喜欢的持有期是永远。', qTw: '我們最喜歡的持有期是永遠。' },
+      { src: 'images/slides/07.jpg', q: 'It takes 20 years to build a reputation and five minutes to ruin it.', qZh: '树立声誉要二十年，毁掉它只需五分钟。', qTw: '樹立聲譽要二十年，毀掉它只需五分鐘。' },
+      { src: 'images/slides/09.jpg', q: 'The most important investment you can make is in yourself.', qZh: '你能做的最重要投资，是投资你自己。', qTw: '你能做的最重要投資，是投資你自己。' },
+      { src: 'images/slides/13.jpg', q: 'Be fearful when others are greedy, and greedy when others are fearful.', qZh: '别人贪婪时恐惧，别人恐惧时贪婪。', qTw: '別人貪婪時恐懼，別人恐懼時貪婪。' },
+      { src: 'images/slides/15.jpg', q: 'It is better to hang out with people better than you.', qZh: '最好和比你优秀的人待在一起。', qTw: '最好和比你優秀的人待在一起。' },
+      { src: 'images/slides/18.jpg', q: 'Rule No. 1: Never lose money. Rule No. 2: Never forget Rule No. 1.', qZh: '第一条：永远不要亏钱。第二条：永远不要忘记第一条。', qTw: '第一條：永遠不要虧錢。第二條：永遠不要忘記第一條。' },
+      { src: 'images/slides/20.jpg', q: 'Time is the friend of the wonderful business.', qZh: '时间是伟大企业的朋友。', qTw: '時間是偉大企業的朋友。' },
+      { src: 'images/slides/19.jpg', q: 'Someone is sitting in the shade today because someone planted a tree a long time ago.', qZh: '有人今天能坐在树荫下，是因为很久以前有人种下了一棵树。', qTw: '有人今天能坐在樹蔭下，是因為很久以前有人種下了一棵樹。' }
+    ];
+
+    let sfIndex = 0;
+    let sfTimer = null;
+
+    function isSafariBrowser() {
+      const ua = navigator.userAgent || '';
+      const vendor = navigator.vendor || '';
+      if (/CriOS|FxiOS|EdgiOS|OPiOS|Android|Chrome|Chromium|Edg\/|Firefox|OPR\/|Opera|SamsungBrowser|UCBrowser|QQBrowser|MicroMessenger|Instagram|FBAN|FBAV|Line\/|Twitter|LinkedInApp|GSA\//i.test(ua)) {
+        return false;
+      }
+      if (/iPhone|iPad|iPod/i.test(ua)) {
+        return /Safari/i.test(ua) && /Version\//i.test(ua);
+      }
+      return /Safari/i.test(ua) && /Version\//i.test(ua) && /Apple/i.test(vendor);
+    }
+
+    function safariLaunchTargets() {
+      const path = location.host + location.pathname + location.search + location.hash;
+      if (location.protocol === 'https:') {
+        return ['x-safari-https://' + path, 'safari-https://' + path];
+      }
+      return ['x-safari-http://' + path, 'safari-http://' + path];
+    }
+
+    function tryOpenSafariPreferred() {
+      const targets = safariLaunchTargets();
+      for (let i = 0; i < targets.length; i += 1) {
+        try {
+          const a = document.createElement('a');
+          a.href = targets[i];
+          a.rel = 'noopener';
+          a.style.display = 'none';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          break;
+        } catch (err) {
+          /* keep trying */
+        }
+      }
+    }
+
+    function openWithSafari() {
+      const url = location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).catch(() => {});
+      }
+      tryOpenSafariPreferred();
+      try {
+        window.location.href = safariLaunchTargets()[0];
+      } catch (err) {
+        /* keep modal open */
+      }
+    }
+
+    function sfQuoteText(slide) {
+      if (!slide) return '';
+      if (currentLang === 'zh-CN') return slide.qZh || slide.q;
+      if (currentLang === 'zh-TW') return slide.qTw || slide.q;
+      return slide.q;
+    }
+
+    function renderSafariQuote() {
+      const el = document.getElementById('sf-quote');
+      if (!el || !SF_SLIDES[sfIndex]) return;
+      el.textContent = sfQuoteText(SF_SLIDES[sfIndex]);
+    }
+
+    function showSafariSlide(index) {
+      const slides = document.querySelectorAll('#sf-slides .sf-slide');
+      if (!slides.length) return;
+      sfIndex = (index + slides.length) % slides.length;
+      slides.forEach((el, i) => el.classList.toggle('is-on', i === sfIndex));
+      renderSafariQuote();
+    }
+
+    function buildSafariGate() {
+      const host = document.getElementById('sf-slides');
+      if (!host) return;
+      host.replaceChildren();
+      SF_SLIDES.forEach((slide, i) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'sf-slide' + (i === 0 ? ' is-on' : '');
+        const img = document.createElement('img');
+        img.src = slide.src;
+        img.alt = 'Warren Buffett';
+        img.decoding = 'async';
+        img.loading = i < 2 ? 'eager' : 'lazy';
+        wrap.appendChild(img);
+        host.appendChild(wrap);
+      });
+      renderSafariQuote();
+    }
+
+    function restartSafariTimer() {
+      if (sfTimer) clearInterval(sfTimer);
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      sfTimer = setInterval(() => {
+        if (document.hidden || !document.body.classList.contains('safari-locked')) return;
+        showSafariSlide(sfIndex + 1);
+      }, 2000);
+    }
+
+    function initSafariGate() {
+      const gate = document.getElementById('safari-gate');
+      if (!gate) return false;
+      if (isSafariBrowser()) {
+        document.body.classList.remove('safari-locked');
+        gate.setAttribute('aria-hidden', 'true');
+        gate.style.display = 'none';
+        if (sfTimer) clearInterval(sfTimer);
+        return false;
+      }
+      buildSafariGate();
+      document.body.classList.add('safari-locked');
+      gate.setAttribute('aria-hidden', 'false');
+      gate.style.display = '';
+      const btn = document.getElementById('sf-open');
+      if (btn && !btn.dataset.bound) {
+        btn.dataset.bound = '1';
+        btn.addEventListener('click', openWithSafari);
+      }
+      restartSafariTimer();
+      const isiOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+      if (isiOS) {
+        setTimeout(tryOpenSafariPreferred, 180);
+      }
+      return true;
+    }
+
     updateCalculator();
     renderQuote();
     mountPanels();
     initTimelineReader();
     initNav();
     initHero();
+    initSafariGate();
     initMemorialGate();
     if (!bootStandaloneReader()) {
       initAutoIPLanguage();
