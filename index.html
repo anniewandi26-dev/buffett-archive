@@ -248,6 +248,15 @@
     #sec-timeline article:active { transform: scale(0.985); }
     #sec-timeline article:hover { border-color: rgba(245, 158, 11, 0.45); }
     #sec-timeline article .h-36 { height: 9.5rem; }
+    [data-story] {
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+    [data-story]:active { transform: scale(0.985); }
+    [data-story]:hover { border-color: rgba(245, 158, 11, 0.45); }
+    .flip-card[data-story] { border: none; background: transparent; padding: 0; text-align: left; width: 100%; }
+    #tl-reader-hero.is-empty { display: none; }
     #tl-reader {
       position: absolute;
       inset: 0;
@@ -958,83 +967,53 @@
       <div class="flex items-end justify-between gap-3 mb-3">
         <div>
           <h2 class="text-base font-bold text-white" data-i18n="moat.title">Iconic Moat Investments</h2>
-          <p class="text-[11px] text-slate-400 mt-0.5" data-i18n="moat.sub">Tap a card to flip the thesis</p>
+          <p class="text-[11px] text-slate-400 mt-0.5" data-i18n="moat.sub">Tap a card to read the full thesis</p>
         </div>
         <span class="shrink-0 text-[10px] font-mono text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded" data-i18n="moat.tap">TAP</span>
       </div>
 
       <div class="flex flex-col gap-3">
-        <button type="button" class="flip-card" aria-pressed="false" onclick="flipCard(this)">
-          <div class="flip-inner">
-            <div class="flip-front"><div class="h-full rounded-2xl overflow-hidden border border-white/[0.08] bg-[#131620] flex flex-col">
-              <div class="relative h-28 shrink-0">
-                <img src="images/coke-bottle.jpg" alt="" class="w-full h-full object-cover" />
-                <div class="absolute inset-0 bg-gradient-to-t from-[#131620] to-transparent"></div>
-              </div>
-              <div class="px-3.5 pb-3.5 flex flex-col flex-1">
-                <p class="text-[10px] font-mono tracking-wider text-amber-400 notranslate">SINCE 1988</p>
-                <h3 class="text-sm font-bold text-white mt-0.5 notranslate">The Coca-Cola Co.</h3>
-                <p class="text-xs font-semibold text-emerald-400 mt-1" data-i18n="ko.stat">$700M+ annual dividends</p>
-                <p class="mt-auto pt-2 text-[10px] tracking-wider text-slate-500" data-i18n="moat.tapHint">TAP CARD</p>
-              </div>
-            </div>
-            </div>
-            <div class="flip-back"><div class="h-full rounded-2xl overflow-auto border border-amber-400/30 bg-[#191D2B] p-4 flex flex-col">
-              <p class="text-[10px] font-mono tracking-wider text-amber-400" data-i18n="ko.kicker">Investment thesis · consumer moat</p>
-              <p class="text-xs text-slate-200 leading-relaxed mt-2" data-i18n="ko.body">About $1.3 billion went in after the 1987 crash. People already trusted the brand, the company could raise prices, and the product did not need reinventing. Berkshire never sold a share. Annual dividends later passed $700 million — more than half the original cost, every year, while the shares stayed on the books.</p>
-              <p class="mt-auto pt-3 text-[10px] tracking-wider text-slate-500" data-i18n="moat.back">TAP TO RETURN</p>
-            </div>
-            </div>
+        <article data-story="coke" class="rounded-2xl overflow-hidden border border-white/[0.08] bg-[#131620]">
+          <div class="relative h-28">
+            <img src="images/coke-bottle.jpg" alt="" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#131620] to-transparent"></div>
           </div>
-        </button>
+          <div class="px-3.5 pb-3.5">
+            <p class="text-[10px] font-mono tracking-wider text-amber-400 notranslate" data-story-year>SINCE 1988</p>
+            <h3 class="text-sm font-bold text-white mt-0.5 notranslate" data-story-title>The Coca-Cola Co.</h3>
+            <p class="text-xs font-semibold text-emerald-400 mt-1" data-i18n="ko.stat">$700M+ annual dividends</p>
+            <p class="text-xs text-slate-300 leading-relaxed mt-1.5" data-i18n="ko.body">About $1.3 billion went in after the 1987 crash. People already trusted the brand, the company could raise prices, and the product did not need reinventing. Berkshire never sold a share.</p>
+            <p class="mt-2 text-[10px] font-mono text-amber-400" data-i18n="tl.read">Read full story →</p>
+          </div>
+        </article>
 
-        <button type="button" class="flip-card" aria-pressed="false" onclick="flipCard(this)">
-          <div class="flip-inner">
-            <div class="flip-front"><div class="h-full rounded-2xl overflow-hidden border border-white/[0.08] bg-[#131620] flex flex-col">
-              <div class="relative h-28 shrink-0">
-                <img src="images/iphone.jpg" alt="" class="w-full h-full object-cover" />
-                <div class="absolute inset-0 bg-gradient-to-t from-[#131620] to-transparent"></div>
-              </div>
-              <div class="px-3.5 pb-3.5 flex flex-col flex-1">
-                <p class="text-[10px] font-mono tracking-wider text-amber-400 notranslate">SINCE 2016</p>
-                <h3 class="text-sm font-bold text-white mt-0.5 notranslate">Apple Inc.</h3>
-                <p class="text-xs font-semibold text-emerald-400 mt-1" data-i18n="aapl.stat">$100B+ in gains</p>
-                <p class="mt-auto pt-2 text-[10px] tracking-wider text-slate-500" data-i18n="moat.tapHint">TAP CARD</p>
-              </div>
-            </div>
-            </div>
-            <div class="flip-back"><div class="h-full rounded-2xl overflow-auto border border-amber-400/30 bg-[#191D2B] p-4 flex flex-col">
-              <p class="text-[10px] font-mono tracking-wider text-amber-400" data-i18n="aapl.kicker">Investment thesis · ecosystem lock-in</p>
-              <p class="text-xs text-slate-200 leading-relaxed mt-2" data-i18n="aapl.body">He did not treat Apple as a fragile technology stock. He treated it as a consumer habit: people who will not put the iPhone down. Buying began in 2016. It became Berkshire's largest equity holding. Gains passed $100 billion. He later sold some shares, but the thesis stayed the same — the ecosystem, not the gadget cycle.</p>
-              <p class="mt-auto pt-3 text-[10px] tracking-wider text-slate-500" data-i18n="moat.back">TAP TO RETURN</p>
-            </div>
-            </div>
+        <article data-story="aapl" class="rounded-2xl overflow-hidden border border-white/[0.08] bg-[#131620]">
+          <div class="relative h-28">
+            <img src="images/iphone.jpg" alt="" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#131620] to-transparent"></div>
           </div>
-        </button>
+          <div class="px-3.5 pb-3.5">
+            <p class="text-[10px] font-mono tracking-wider text-amber-400 notranslate" data-story-year>SINCE 2016</p>
+            <h3 class="text-sm font-bold text-white mt-0.5 notranslate" data-story-title>Apple Inc.</h3>
+            <p class="text-xs font-semibold text-emerald-400 mt-1" data-i18n="aapl.stat">$100B+ in gains</p>
+            <p class="text-xs text-slate-300 leading-relaxed mt-1.5" data-i18n="aapl.body">He did not treat Apple as a fragile technology stock. He treated it as a consumer habit: people who will not put the iPhone down. Buying began in 2016.</p>
+            <p class="mt-2 text-[10px] font-mono text-amber-400" data-i18n="tl.read">Read full story →</p>
+          </div>
+        </article>
 
-        <button type="button" class="flip-card" aria-pressed="false" onclick="flipCard(this)">
-          <div class="flip-inner">
-            <div class="flip-front"><div class="h-full rounded-2xl overflow-hidden border border-white/[0.08] bg-[#131620] flex flex-col">
-              <div class="relative h-28 shrink-0">
-                <img src="images/ev.jpg" alt="" class="w-full h-full object-cover" />
-                <div class="absolute inset-0 bg-gradient-to-t from-[#131620] to-transparent"></div>
-              </div>
-              <div class="px-3.5 pb-3.5 flex flex-col flex-1">
-                <p class="text-[10px] font-mono tracking-wider text-amber-400 notranslate">2008 ENTRY</p>
-                <h3 class="text-sm font-bold text-white mt-0.5 notranslate">BYD</h3>
-                <p class="text-xs font-semibold text-emerald-400 mt-1" data-i18n="byd.stat">Roughly 30× on the stake</p>
-                <p class="mt-auto pt-2 text-[10px] tracking-wider text-slate-500" data-i18n="moat.tapHint">TAP CARD</p>
-              </div>
-            </div>
-            </div>
-            <div class="flip-back"><div class="h-full rounded-2xl overflow-auto border border-amber-400/30 bg-[#191D2B] p-4 flex flex-col">
-              <p class="text-[10px] font-mono tracking-wider text-amber-400" data-i18n="byd.kicker">Investment thesis · Munger's pick</p>
-              <p class="text-xs text-slate-200 leading-relaxed mt-2" data-i18n="byd.body">$232 million in 2008, on Charlie Munger's conviction in founder Wang Chuanfu: an engineer who built the battery business from the ground up. The stake later returned roughly thirty times. Berkshire sold down over the years. It was one of the few times Buffett followed Munger into a Chinese industrial story he would not have found alone.</p>
-              <p class="mt-auto pt-3 text-[10px] tracking-wider text-slate-500" data-i18n="moat.back">TAP TO RETURN</p>
-            </div>
-            </div>
+        <article data-story="byd" class="rounded-2xl overflow-hidden border border-white/[0.08] bg-[#131620]">
+          <div class="relative h-28">
+            <img src="images/ev.jpg" alt="" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#131620] to-transparent"></div>
           </div>
-        </button>
+          <div class="px-3.5 pb-3.5">
+            <p class="text-[10px] font-mono tracking-wider text-amber-400 notranslate" data-story-year>2008 ENTRY</p>
+            <h3 class="text-sm font-bold text-white mt-0.5 notranslate" data-story-title>BYD</h3>
+            <p class="text-xs font-semibold text-emerald-400 mt-1" data-i18n="byd.stat">Roughly 30× on the stake</p>
+            <p class="text-xs text-slate-300 leading-relaxed mt-1.5" data-i18n="byd.body">$232 million in 2008, on Charlie Munger's conviction in founder Wang Chuanfu. The stake later returned roughly thirty times.</p>
+            <p class="mt-2 text-[10px] font-mono text-amber-400" data-i18n="tl.read">Read full story →</p>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -1044,25 +1023,29 @@
         <p class="text-[11px] text-slate-400 mt-0.5" data-i18n="own.sub">Whole businesses he bought and kept</p>
       </div>
       <div class="flex flex-col gap-2.5 px-4">
-        <article class="w-full bg-[#131620] border border-white/[0.08] rounded-2xl p-3.5">
-          <p class="text-[10px] font-mono text-amber-400" data-i18n="own.g.y">Wholly owned · 1996</p>
-          <h3 class="text-sm font-bold text-white mt-1 notranslate">GEICO</h3>
-          <p class="text-xs text-slate-300 leading-relaxed mt-1.5" data-i18n="own.g.b">He bought his first shares in 1951, after taking the train to Washington and asking questions all Saturday. A large purchase came in 1976, when the insurer was in trouble and cheap. Berkshire owned all of it by 1996. Direct-to-consumer insurance, run hard on cost, became one of the engines under the float.</p>
+        <article data-story="own_g" data-story-img="images/skyline.jpg" class="w-full bg-[#131620] border border-white/[0.08] rounded-2xl p-3.5">
+          <p class="text-[10px] font-mono text-amber-400" data-i18n="own.g.y" data-story-year>Wholly owned · 1996</p>
+          <h3 class="text-sm font-bold text-white mt-1 notranslate" data-story-title>GEICO</h3>
+          <p class="text-xs text-slate-300 leading-relaxed mt-1.5" data-i18n="own.g.b">He bought his first shares in 1951. Berkshire owned all of GEICO by 1996. Direct-to-consumer insurance became one of the engines under the float.</p>
+          <p class="mt-2 text-[10px] font-mono text-amber-400" data-i18n="tl.read">Read full story →</p>
         </article>
-        <article class="w-full bg-[#131620] border border-white/[0.08] rounded-2xl p-3.5">
-          <p class="text-[10px] font-mono text-amber-400" data-i18n="own.x.y">Partnership bet · 1964</p>
-          <h3 class="text-sm font-bold text-white mt-1 notranslate">American Express</h3>
-          <p class="text-xs text-slate-300 leading-relaxed mt-1.5" data-i18n="own.x.b">During the salad-oil scandal, the Buffett Partnership put a large share of its capital into American Express while the market punished the stock. He decided the card and the travelers cheques still had the customers' trust. The brand held. It stayed a core holding for the rest of his life.</p>
+        <article data-story="own_x" data-story-img="images/newspapers.jpg" class="w-full bg-[#131620] border border-white/[0.08] rounded-2xl p-3.5">
+          <p class="text-[10px] font-mono text-amber-400" data-i18n="own.x.y" data-story-year>Partnership bet · 1964</p>
+          <h3 class="text-sm font-bold text-white mt-1 notranslate" data-story-title>American Express</h3>
+          <p class="text-xs text-slate-300 leading-relaxed mt-1.5" data-i18n="own.x.b">During the salad-oil scandal the partnership bought American Express while the market punished the stock. The brand held. It stayed a core holding.</p>
+          <p class="mt-2 text-[10px] font-mono text-amber-400" data-i18n="tl.read">Read full story →</p>
         </article>
-        <article class="w-full bg-[#131620] border border-white/[0.08] rounded-2xl p-3.5">
-          <p class="text-[10px] font-mono text-amber-400" data-i18n="own.b.y">Largest deal · 2010</p>
-          <h3 class="text-sm font-bold text-white mt-1 notranslate">BNSF Railway</h3>
-          <p class="text-xs text-slate-300 leading-relaxed mt-1.5" data-i18n="own.b.b">Closed in 2010, Berkshire's largest acquisition, about $44 billion including debt. He called it an all-in wager on the United States: freight would keep moving by rail, and a well-run railroad would earn a fair return for decades without needing a new invention every year.</p>
+        <article data-story="own_b" data-story-img="images/mill.jpg" class="w-full bg-[#131620] border border-white/[0.08] rounded-2xl p-3.5">
+          <p class="text-[10px] font-mono text-amber-400" data-i18n="own.b.y" data-story-year>Largest deal · 2010</p>
+          <h3 class="text-sm font-bold text-white mt-1 notranslate" data-story-title>BNSF Railway</h3>
+          <p class="text-xs text-slate-300 leading-relaxed mt-1.5" data-i18n="own.b.b">Closed in 2010, about $44 billion including debt. He called it an all-in wager on the United States: freight would keep moving by rail.</p>
+          <p class="mt-2 text-[10px] font-mono text-amber-400" data-i18n="tl.read">Read full story →</p>
         </article>
-        <article class="w-full bg-[#131620] border border-white/[0.08] rounded-2xl p-3.5">
-          <p class="text-[10px] font-mono text-amber-400" data-i18n="own.d.y">Bought · 1998</p>
-          <h3 class="text-sm font-bold text-white mt-1 notranslate">Dairy Queen</h3>
-          <p class="text-xs text-slate-300 leading-relaxed mt-1.5" data-i18n="own.d.b">Berkshire bought International Dairy Queen in 1998. He liked the brand, and he ate there. Years later, watching people in line stare at their phones helped him see Apple as a habit, not a gadget. Soft-serve was never the point. Durable demand was.</p>
+        <article data-story="own_d" data-story-img="images/chocolate.jpg" class="w-full bg-[#131620] border border-white/[0.08] rounded-2xl p-3.5">
+          <p class="text-[10px] font-mono text-amber-400" data-i18n="own.d.y" data-story-year>Bought · 1998</p>
+          <h3 class="text-sm font-bold text-white mt-1 notranslate" data-story-title>Dairy Queen</h3>
+          <p class="text-xs text-slate-300 leading-relaxed mt-1.5" data-i18n="own.d.b">Berkshire bought International Dairy Queen in 1998. Soft-serve was never the point. Durable demand was.</p>
+          <p class="mt-2 text-[10px] font-mono text-amber-400" data-i18n="tl.read">Read full story →</p>
         </article>
       </div>
     </section>
@@ -1070,13 +1053,14 @@
     <section id="sec-sees" class="px-4 pt-3 pb-2">
       <h2 class="text-base font-bold text-white" data-i18n="sees.title">See's Candies taught him price</h2>
       <p class="text-[11px] text-slate-400 mt-0.5 mb-2" data-i18n="sees.sub">1972 · the boxed chocolate lesson</p>
-      <article class="story-card relative rounded-2xl overflow-hidden border border-white/10">
+      <article data-story="sees" class="story-card relative rounded-2xl overflow-hidden border border-white/10">
         <img src="images/chocolate.jpg" alt="A box of chocolates, standing in for See's Candies" class="absolute inset-0 w-full h-full object-cover" />
         <div class="absolute inset-0 bg-gradient-to-t from-[#090A0F] via-[#090A0F]/82 to-[#090A0F]/20"></div>
         <div class="absolute bottom-0 inset-x-0 p-4">
-          <p class="text-[10px] font-mono text-amber-300" data-i18n="sees.k">$25 million</p>
-          <h3 class="text-sm font-bold text-white mt-1" data-i18n="sees.t">A brand that could raise the ticket</h3>
-          <p class="text-[12px] text-slate-100 leading-relaxed mt-1.5" data-i18n="sees.b">Berkshire paid about $25 million for See's. The company needed little new capital and could lift prices because customers wanted that box, not a generic chocolate. The cash it threw off helped buy other businesses. Buffett later said See's taught him what a brand is worth — more than another cheap cigar-butt factory.</p>
+          <p class="text-[10px] font-mono text-amber-300" data-i18n="sees.k" data-story-year>$25 million</p>
+          <h3 class="text-sm font-bold text-white mt-1" data-i18n="sees.t" data-story-title>A brand that could raise the ticket</h3>
+          <p class="text-[12px] text-slate-100 leading-relaxed mt-1.5" data-i18n="sees.b">Berkshire paid about $25 million for See's. Customers wanted that box, not a generic chocolate. The brand taught him what pricing power is worth.</p>
+          <p class="mt-2 text-[10px] font-mono text-amber-300" data-i18n="tl.read">Read full story →</p>
         </div>
       </article>
     </section>
@@ -1085,20 +1069,23 @@
       <h2 class="text-base font-bold text-white" data-i18n="miss.title">Mistakes He Wrote Down</h2>
       <p class="text-[11px] text-slate-400 mt-0.5 mb-3" data-i18n="miss.sub">He used the letters to record what went wrong</p>
       <div class="flex flex-col gap-2.5">
-        <article class="bg-[#131620] border border-white/[0.08] rounded-2xl p-3.5">
-          <p class="text-[10px] font-mono text-amber-400" data-i18n="miss.d.y">1993 · Dexter Shoe</p>
-          <h3 class="text-sm font-bold text-white mt-1" data-i18n="miss.d.t">Paid with the stock</h3>
-          <p class="text-xs text-slate-300 leading-relaxed mt-1.5" data-i18n="miss.d.b">He bought Dexter Shoe with Berkshire shares. The shoe business failed. The shares he gave away kept compounding. He later called it the worst deal he had made.</p>
+        <article data-story="miss_d" data-story-img="images/newspapers.jpg" class="bg-[#131620] border border-white/[0.08] rounded-2xl p-3.5">
+          <p class="text-[10px] font-mono text-amber-400" data-i18n="miss.d.y" data-story-year>1993 · Dexter Shoe</p>
+          <h3 class="text-sm font-bold text-white mt-1" data-i18n="miss.d.t" data-story-title>Paid with the stock</h3>
+          <p class="text-xs text-slate-300 leading-relaxed mt-1.5" data-i18n="miss.d.b">He bought Dexter Shoe with Berkshire shares. The shoe business failed. The shares he gave away kept compounding.</p>
+          <p class="mt-2 text-[10px] font-mono text-amber-400" data-i18n="tl.read">Read full story →</p>
         </article>
-        <article class="bg-[#131620] border border-white/[0.08] rounded-2xl p-3.5">
-          <p class="text-[10px] font-mono text-amber-400" data-i18n="miss.a.y">2016–2020 · Airlines</p>
-          <h3 class="text-sm font-bold text-white mt-1" data-i18n="miss.a.t">Wrong about the business</h3>
-          <p class="text-xs text-slate-300 leading-relaxed mt-1.5" data-i18n="miss.a.b">Berkshire bought stakes in the four largest U.S. airlines, then sold them in 2020. He said plainly that he had been wrong about that business.</p>
+        <article data-story="miss_a" data-story-img="images/skyline.jpg" class="bg-[#131620] border border-white/[0.08] rounded-2xl p-3.5">
+          <p class="text-[10px] font-mono text-amber-400" data-i18n="miss.a.y" data-story-year>2016–2020 · Airlines</p>
+          <h3 class="text-sm font-bold text-white mt-1" data-i18n="miss.a.t" data-story-title>Wrong about the business</h3>
+          <p class="text-xs text-slate-300 leading-relaxed mt-1.5" data-i18n="miss.a.b">Berkshire bought stakes in the four largest U.S. airlines, then sold them in 2020. He said plainly he had been wrong.</p>
+          <p class="mt-2 text-[10px] font-mono text-amber-400" data-i18n="tl.read">Read full story →</p>
         </article>
-        <article class="bg-[#131620] border border-white/[0.08] rounded-2xl p-3.5">
-          <p class="text-[10px] font-mono text-amber-400" data-i18n="miss.t.y">2014 letter · Tesco</p>
-          <h3 class="text-sm font-bold text-white mt-1" data-i18n="miss.t.t">Too slow to leave</h3>
-          <p class="text-xs text-slate-300 leading-relaxed mt-1.5" data-i18n="miss.t.b">He soured on Tesco and still got out too slowly. In the 2014 letter he put the after-tax loss at $444 million, and blamed his own thumb-sucking.</p>
+        <article data-story="miss_t" data-story-img="images/reading.jpg" class="bg-[#131620] border border-white/[0.08] rounded-2xl p-3.5">
+          <p class="text-[10px] font-mono text-amber-400" data-i18n="miss.t.y" data-story-year>2014 letter · Tesco</p>
+          <h3 class="text-sm font-bold text-white mt-1" data-i18n="miss.t.t" data-story-title>Too slow to leave</h3>
+          <p class="text-xs text-slate-300 leading-relaxed mt-1.5" data-i18n="miss.t.b">He soured on Tesco and still got out too slowly. The 2014 letter put the after-tax loss at $444 million.</p>
+          <p class="mt-2 text-[10px] font-mono text-amber-400" data-i18n="tl.read">Read full story →</p>
         </article>
       </div>
     </section>
@@ -1106,13 +1093,14 @@
     <section id="sec-mrsb" class="px-4 pt-3 pb-2">
       <h2 class="text-base font-bold text-white" data-i18n="mrsb.title">Mrs. B and the furniture store</h2>
       <p class="text-[11px] text-slate-400 mt-0.5 mb-2" data-i18n="mrsb.sub">A handshake in Omaha, 1983</p>
-      <article class="story-card relative rounded-2xl overflow-hidden border border-white/10">
+      <article data-story="mrsb" class="story-card relative rounded-2xl overflow-hidden border border-white/10">
         <img src="images/slides/08.jpg" alt="Warren Buffett signing for someone at an Omaha restaurant" class="absolute inset-0 w-full h-full object-cover" style="object-position:68% 18%" />
         <div class="absolute inset-0 bg-gradient-to-t from-[#090A0F] via-[#090A0F]/82 to-[#090A0F]/25"></div>
         <div class="absolute bottom-0 inset-x-0 p-4">
-          <p class="text-[10px] font-mono text-amber-300" data-i18n="mrsb.k">Nebraska Furniture Mart</p>
-          <h3 class="text-sm font-bold text-white mt-1" data-i18n="mrsb.t">She had already built it</h3>
-          <p class="text-[12px] text-slate-100 leading-relaxed mt-1.5" data-i18n="mrsb.b">Rose Blumkin, Mrs. B, left Russia as a girl and built a furniture store by underpricing everyone and keeping her word. In 1983, nearly 90, she sold most of Nebraska Furniture Mart to Berkshire on a handshake, for about $55 million. They later quarreled. She opened a rival across the street. Then they made peace, and that store came in too. He did not need a new idea. He needed her customers.</p>
+          <p class="text-[10px] font-mono text-amber-300" data-i18n="mrsb.k" data-story-year>Nebraska Furniture Mart</p>
+          <h3 class="text-sm font-bold text-white mt-1" data-i18n="mrsb.t" data-story-title>She had already built it</h3>
+          <p class="text-[12px] text-slate-100 leading-relaxed mt-1.5" data-i18n="mrsb.b">In 1983 Mrs. B sold most of Nebraska Furniture Mart to Berkshire on a handshake for about $55 million. He needed her customers, not a new idea.</p>
+          <p class="mt-2 text-[10px] font-mono text-amber-300" data-i18n="tl.read">Read full story →</p>
         </div>
       </article>
     </section>
@@ -1120,13 +1108,14 @@
     <section id="sec-post" class="px-4 pt-3 pb-2">
       <h2 class="text-base font-bold text-white" data-i18n="post.title">The paper he read</h2>
       <p class="text-[11px] text-slate-400 mt-0.5 mb-2" data-i18n="post.sub">Washington Post, from 1973</p>
-      <article class="story-card relative rounded-2xl overflow-hidden border border-white/10">
+      <article data-story="post" class="story-card relative rounded-2xl overflow-hidden border border-white/10">
         <img src="images/newspapers.jpg" alt="Stacks of newspapers" class="absolute inset-0 w-full h-full object-cover" />
         <div class="absolute inset-0 bg-gradient-to-t from-[#090A0F] via-[#090A0F]/82 to-[#090A0F]/20"></div>
         <div class="absolute bottom-0 inset-x-0 p-4">
-          <p class="text-[10px] font-mono text-amber-300" data-i18n="post.k">Katharine Graham</p>
-          <h3 class="text-sm font-bold text-white mt-1" data-i18n="post.t">A marked-down franchise</h3>
-          <p class="text-[12px] text-slate-100 leading-relaxed mt-1.5" data-i18n="post.b">In 1973 he began buying the Washington Post. The market had marked the price down. He already read the paper, and he came to trust the publisher, Katharine Graham. He joined the board and stayed for decades. It was not a trade. It was a seat beside someone running a business he could explain, at a price he thought was wrong on the low side.</p>
+          <p class="text-[10px] font-mono text-amber-300" data-i18n="post.k" data-story-year>Katharine Graham</p>
+          <h3 class="text-sm font-bold text-white mt-1" data-i18n="post.t" data-story-title>A marked-down franchise</h3>
+          <p class="text-[12px] text-slate-100 leading-relaxed mt-1.5" data-i18n="post.b">In 1973 he began buying the Washington Post when the market had marked it down. He joined the board and stayed for decades.</p>
+          <p class="mt-2 text-[10px] font-mono text-amber-300" data-i18n="tl.read">Read full story →</p>
         </div>
       </article>
     </section>
@@ -1134,13 +1123,14 @@
     <section id="sec-float" class="px-4 pt-3 pb-2">
       <h2 class="text-base font-bold text-white" data-i18n="float.title">Other people's money, held still</h2>
       <p class="text-[11px] text-slate-400 mt-0.5 mb-2" data-i18n="float.sub">What the insurers were actually for</p>
-      <article class="story-card relative rounded-2xl overflow-hidden border border-white/10">
+      <article data-story="float" class="story-card relative rounded-2xl overflow-hidden border border-white/10">
         <img src="images/skyline.jpg" alt="Office towers, standing in for the insurance companies" class="absolute inset-0 w-full h-full object-cover" />
         <div class="absolute inset-0 bg-gradient-to-t from-[#090A0F] via-[#090A0F]/82 to-[#090A0F]/20"></div>
         <div class="absolute bottom-0 inset-x-0 p-4">
-          <p class="text-[10px] font-mono text-amber-300" data-i18n="float.k">The float</p>
-          <h3 class="text-sm font-bold text-white mt-1" data-i18n="float.t">Paid first, claimed later</h3>
-          <p class="text-[12px] text-slate-100 leading-relaxed mt-1.5" data-i18n="float.b">An insurer collects the premium before it pays the claim. That gap is float. He would use it only when the underwriting did not lose money, because expensive borrowed money is not a gift. From National Indemnity the pool spread through GEICO and the other insurers. By his last years it was more than $100 billion, sitting under the stocks and the whole companies. The quiet capital was the point of the insurance business.</p>
+          <p class="text-[10px] font-mono text-amber-300" data-i18n="float.k" data-story-year>The float</p>
+          <h3 class="text-sm font-bold text-white mt-1" data-i18n="float.t" data-story-title>Paid first, claimed later</h3>
+          <p class="text-[12px] text-slate-100 leading-relaxed mt-1.5" data-i18n="float.b">An insurer collects the premium before it pays the claim. That gap is float — quiet capital under the stocks and whole companies.</p>
+          <p class="mt-2 text-[10px] font-mono text-amber-300" data-i18n="tl.read">Read full story →</p>
         </div>
       </article>
     </section>
@@ -1148,13 +1138,14 @@
     <section id="sec-pcp" class="px-4 pt-3 pb-2">
       <h2 class="text-base font-bold text-white" data-i18n="pcp.title">The price, written down</h2>
       <p class="text-[11px] text-slate-400 mt-0.5 mb-2" data-i18n="pcp.sub">Precision Castparts, 2016</p>
-      <article class="story-card relative rounded-2xl overflow-hidden border border-white/10">
+      <article data-story="pcp" class="story-card relative rounded-2xl overflow-hidden border border-white/10">
         <img src="images/mill.jpg" alt="An industrial workshop, standing in for a factory business" class="absolute inset-0 w-full h-full object-cover" />
         <div class="absolute inset-0 bg-gradient-to-t from-[#090A0F] via-[#090A0F]/82 to-[#090A0F]/25"></div>
         <div class="absolute bottom-0 inset-x-0 p-4">
-          <p class="text-[10px] font-mono text-amber-300" data-i18n="pcp.k">2020 letter</p>
-          <h3 class="text-sm font-bold text-white mt-1" data-i18n="pcp.t">He said he overpaid</h3>
-          <p class="text-[12px] text-slate-100 leading-relaxed mt-1.5" data-i18n="pcp.b">Precision Castparts makes parts for jet engines. Berkshire agreed to buy it in 2015 and closed in 2016, one of the largest cash deals he made. In the 2020 letter he wrote that he had paid too much. The business was not the error. The price was. He put the sentence where the owners would read it, which is how he treated a mistake.</p>
+          <p class="text-[10px] font-mono text-amber-300" data-i18n="pcp.k" data-story-year>2020 letter</p>
+          <h3 class="text-sm font-bold text-white mt-1" data-i18n="pcp.t" data-story-title>He said he overpaid</h3>
+          <p class="text-[12px] text-slate-100 leading-relaxed mt-1.5" data-i18n="pcp.b">Precision Castparts closed in 2016. In the 2020 letter he wrote that he had paid too much. The business was not the error. The price was.</p>
+          <p class="mt-2 text-[10px] font-mono text-amber-300" data-i18n="tl.read">Read full story →</p>
         </div>
       </article>
     </section>
@@ -1175,13 +1166,14 @@
     <section id="sec-manual" class="px-4 pt-3 pb-2">
       <h2 class="text-base font-bold text-white" data-i18n="manual.title">The manual he put in front</h2>
       <p class="text-[11px] text-slate-400 mt-0.5 mb-2" data-i18n="manual.sub">Read this before the numbers</p>
-      <article class="story-card relative rounded-2xl overflow-hidden border border-white/10">
+      <article data-story="manual" class="story-card relative rounded-2xl overflow-hidden border border-white/10">
         <img src="images/reading.jpg" alt="A long wall of books" class="absolute inset-0 w-full h-full object-cover" />
         <div class="absolute inset-0 bg-gradient-to-t from-[#090A0F] via-[#090A0F]/84 to-[#090A0F]/25"></div>
         <div class="absolute bottom-0 inset-x-0 p-4">
-          <p class="text-[10px] font-mono text-amber-300" data-i18n="manual.k">1996, and every report after</p>
-          <h3 class="text-sm font-bold text-white mt-1" data-i18n="manual.t">A partnership, on paper</h3>
-          <p class="text-[12px] text-slate-100 leading-relaxed mt-1.5" data-i18n="manual.b">He wrote an owner's manual and then reprinted it at the front of the annual report. The sentence he wanted first: though the form is corporate, the attitude is partnership. He would not smooth the earnings to look tidy. He would not spend the owners' money on a showy headquarters. He wrote as if the reader owned the place, because the reader did.</p>
+          <p class="text-[10px] font-mono text-amber-300" data-i18n="manual.k" data-story-year>1996, and every report after</p>
+          <h3 class="text-sm font-bold text-white mt-1" data-i18n="manual.t" data-story-title>A partnership, on paper</h3>
+          <p class="text-[12px] text-slate-100 leading-relaxed mt-1.5" data-i18n="manual.b">He put an owner's manual at the front of the annual report. The sentence he wanted first: though the form is corporate, the attitude is partnership.</p>
+          <p class="mt-2 text-[10px] font-mono text-amber-300" data-i18n="tl.read">Read full story →</p>
         </div>
       </article>
     </section>
@@ -1189,13 +1181,14 @@
     <section id="sec-split" class="px-4 pt-3 pb-2">
       <h2 class="text-base font-bold text-white" data-i18n="split.title">The share he would not split</h2>
       <p class="text-[11px] text-slate-400 mt-0.5 mb-2" data-i18n="split.sub">Class A stayed whole. Class B was the door</p>
-      <article class="story-card relative rounded-2xl overflow-hidden border border-white/10">
+      <article data-story="split" class="story-card relative rounded-2xl overflow-hidden border border-white/10">
         <img src="images/newspapers.jpg" alt="Newspapers, standing in for the record of the share classes" class="absolute inset-0 w-full h-full object-cover" />
         <div class="absolute inset-0 bg-gradient-to-t from-[#090A0F] via-[#090A0F]/84 to-[#090A0F]/20"></div>
         <div class="absolute bottom-0 inset-x-0 p-4">
-          <p class="text-[10px] font-mono text-amber-300" data-i18n="split.k">1996 · 2010</p>
-          <h3 class="text-sm font-bold text-white mt-1" data-i18n="split.t">A high price was a filter</h3>
-          <p class="text-[12px] text-slate-100 leading-relaxed mt-1.5" data-i18n="split.b">He refused to split the A share. A cheaper ticket, he thought, would invite people who wanted a trade, not a business. In 1996 he created the B share, a small piece of the A, so families could give stock away without handing it to a product someone else would sell. In 2010 the B was split 50 for 1, so smaller holders could take part in the railroad deal. The A share was never split.</p>
+          <p class="text-[10px] font-mono text-amber-300" data-i18n="split.k" data-story-year>1996 · 2010</p>
+          <h3 class="text-sm font-bold text-white mt-1" data-i18n="split.t" data-story-title>A high price was a filter</h3>
+          <p class="text-[12px] text-slate-100 leading-relaxed mt-1.5" data-i18n="split.b">He refused to split the A share. Class B was the door for families and smaller holders. Ownership structure was part of the culture.</p>
+          <p class="mt-2 text-[10px] font-mono text-amber-300" data-i18n="tl.read">Read full story →</p>
         </div>
       </article>
     </section>
@@ -1203,13 +1196,14 @@
     <section id="sec-salomon" class="px-4 pt-3 pb-2">
       <h2 class="text-base font-bold text-white" data-i18n="sal.title">Reputation, above the money</h2>
       <p class="text-[11px] text-slate-400 mt-0.5 mb-2" data-i18n="sal.sub">Salomon Brothers, 1991</p>
-      <article class="story-card relative rounded-2xl overflow-hidden border border-white/10">
+      <article data-story="salomon" class="story-card relative rounded-2xl overflow-hidden border border-white/10">
         <img src="images/slides/23.jpg" alt="Warren Buffett in a 2010 White House interview" class="absolute inset-0 w-full h-full object-cover" style="object-position:70% 30%" />
         <div class="absolute inset-0 bg-gradient-to-t from-[#090A0F] via-[#090A0F]/82 to-[#090A0F]/20"></div>
         <div class="absolute bottom-0 inset-x-0 p-4">
-          <p class="text-[10px] font-mono text-amber-300" data-i18n="sal.k">Interim chairman</p>
-          <h3 class="text-sm font-bold text-white mt-1" data-i18n="sal.t">The line he gave the staff</h3>
-          <p class="text-[12px] text-slate-100 leading-relaxed mt-1.5" data-i18n="sal.b">Salomon was caught in a Treasury-bond bidding scandal. He stepped in as interim chairman, testified, and stayed until the firm could be saved. What he told the employees is the sentence this biography has to keep: lose money for the firm and he would be understanding; lose a shred of reputation and he would be ruthless. Then he went back to Omaha. It was not an investment story. It was the rule he put over the investments.</p>
+          <p class="text-[10px] font-mono text-amber-300" data-i18n="sal.k" data-story-year>Interim chairman</p>
+          <h3 class="text-sm font-bold text-white mt-1" data-i18n="sal.t" data-story-title>The line he gave the staff</h3>
+          <p class="text-[12px] text-slate-100 leading-relaxed mt-1.5" data-i18n="sal.b">Salomon's 1991 scandal brought him in as interim chairman. Reputation sat above the money. Then he went back to Omaha.</p>
+          <p class="mt-2 text-[10px] font-mono text-amber-300" data-i18n="tl.read">Read full story →</p>
         </div>
       </article>
     </section>
@@ -1217,13 +1211,14 @@
     <section id="sec-brooks" class="px-4 pt-3 pb-2">
       <h2 class="text-base font-bold text-white" data-i18n="brooks.title">The book he pressed on Gates</h2>
       <p class="text-[11px] text-slate-400 mt-0.5 mb-2" data-i18n="brooks.sub">A short shelf, on purpose</p>
-      <article class="story-card relative rounded-2xl overflow-hidden border border-white/10">
+      <article data-story="brooks" class="story-card relative rounded-2xl overflow-hidden border border-white/10">
         <img src="images/library.jpg" alt="Library shelves" class="absolute inset-0 w-full h-full object-cover" />
         <div class="absolute inset-0 bg-gradient-to-t from-[#090A0F] via-[#090A0F]/84 to-[#090A0F]/20"></div>
         <div class="absolute bottom-0 inset-x-0 p-4">
-          <p class="text-[10px] font-mono text-amber-300" data-i18n="brooks.k">John Brooks, 1969</p>
-          <h3 class="text-sm font-bold text-white mt-1" data-i18n="brooks.t">Business Adventures</h3>
-          <p class="text-[12px] text-slate-100 leading-relaxed mt-1.5" data-i18n="brooks.b">In 1991 he lent Bill Gates his copy of Business Adventures, John Brooks's portraits of American companies under pressure. Gates has called it the best business book he was ever given. Buffett's own list stayed short. Graham for the price. Fisher for how a company actually works. Brooks for what people do when the story stops being simple. And the Berkshire letters, free, which he told students were the course.</p>
+          <p class="text-[10px] font-mono text-amber-300" data-i18n="brooks.k" data-story-year>John Brooks, 1969</p>
+          <h3 class="text-sm font-bold text-white mt-1" data-i18n="brooks.t" data-story-title>Business Adventures</h3>
+          <p class="text-[12px] text-slate-100 leading-relaxed mt-1.5" data-i18n="brooks.b">In 1991 he lent Bill Gates his copy of Business Adventures. Gates called it the best business book he was ever given.</p>
+          <p class="mt-2 text-[10px] font-mono text-amber-300" data-i18n="tl.read">Read full story →</p>
         </div>
       </article>
     </section>
@@ -1426,7 +1421,7 @@
         'tl.sub': '点卡片，进去读完整故事',
         'tl.swipe': '点进 →',
         'tl.read': '阅读全文 →',
-        'tl.back': '返回年表',
+        'tl.back': '返回',
         'c1942.t': '第一笔股票',
         'c1942.b': '用卖口香糖和送报攒下的钱，以每股 38 美元买入 3 股 Cities Service 优先股。他在大约 40 美元卖掉，股价后来继续上涨。他一直记得：卖得太早，代价很长。',
         'c1951.t': '师从格雷厄姆',
@@ -1457,7 +1452,7 @@
         'life.read.t': '一天 500 页',
         'life.read.b': '工作日的大部分时间用来读财报、报纸和 10-K。',
         'moat.title': '护城河投资',
-        'moat.sub': '点卡片，翻到投资逻辑',
+        'moat.sub': '点卡片，进去读完整论点',
         'moat.tap': '点按',
         'moat.tapHint': '点卡片翻转',
         'moat.back': '再点返回',
@@ -1731,7 +1726,7 @@
         'tl.sub': '點卡片，進去讀完整故事',
         'tl.swipe': '點進 →',
         'tl.read': '閱讀全文 →',
-        'tl.back': '返回年表',
+        'tl.back': '返回',
         'c1942.t': '第一筆股票',
         'c1942.b': '用賣口香糖和送報攢下的錢，以每股 38 美元買進 3 股 Cities Service 優先股。他在大約 40 美元賣掉，股價後來繼續上漲。他一直記得：賣得太早，代價很長。',
         'c1951.t': '師從葛拉漢',
@@ -1762,7 +1757,7 @@
         'life.read.t': '一天 500 頁',
         'life.read.b': '工作日的大部分時間用來讀財報、報紙和 10-K。',
         'moat.title': '護城河投資',
-        'moat.sub': '點卡片，翻到投資邏輯',
+        'moat.sub': '點卡片，進去讀完整論點',
         'moat.tap': '點按',
         'moat.tapHint': '點卡片翻轉',
         'moat.back': '再點返回',
@@ -2200,6 +2195,105 @@
       }
     };
 
+    const STORY_READ = {
+      coke: {
+        en: 'After the 1987 crash Berkshire began buying Coca-Cola. The cost was about $1.3 billion. He never sold a share.\n\nHe already drank the product. The brand was trusted, prices could rise, and the formula did not need reinventing every year. Annual dividends later passed $700 million — more than half the original outlay — while the position stayed on the books.\n\nCoca-Cola became the public face of his consumer-moat idea: a habit people keep, bought when fear had marked the quote down. The lesson was not a tip about soft drinks. It was about paying for permanence.',
+        'zh-CN': '1987 年股灾之后，伯克希尔开始买入可口可乐，成本大约 13 亿美元。这些股票从未卖掉。\n\n产品他自己就喝。品牌已被信任，价格可以上调，配方也不需要年年重做。后来每年股息超过 7 亿美元——比当初成本一半还多——仓位却一直留在账上。\n\n可口可乐成了他讲消费护城河时最公开的例子：人们留着的习惯，在恐惧把报价打下去时买入。这一课不是教人买饮料股，而是教人为什么要为“不会轻易消失”付钱。',
+        'zh-TW': '1987 年股災之後，波克夏開始買入可口可樂，成本大約 13 億美元。這些股票從未賣掉。\n\n產品他自己就喝。品牌已被信任，價格可以上調，配方也不需要年年重做。後來每年股息超過 7 億美元——比當初成本一半還多——倉位卻一直留在帳上。\n\n可口可樂成了他講消費護城河時最公開的例子：人們留著的習慣，在恐懼把報價打下去時買入。這一課不是教人買飲料股，而是教人為什麼要為「不會輕易消失」付錢。'
+      },
+      aapl: {
+        en: 'Buying Apple began in 2016. He did not treat it as a fragile technology stock. He treated it as a consumer habit: people who will not put the iPhone down.\n\nIt became Berkshire\'s largest equity holding. Unrealized gains passed $100 billion. He later sold some shares for cash and for portfolio balance, but the thesis stayed the same — the ecosystem, not the gadget cycle.\n\nWatching people in a Dairy Queen line stare at their phones helped him see the point. The moat was not silicon. It was habit, switching cost, and a brand people already trusted with their daily life.',
+        'zh-CN': '买入苹果从 2016 年开始。他没有把它当成脆弱的科技股，而是当成一种消费习惯：人们不愿放下的手机。\n\n它成了伯克希尔最大的股票仓位。未实现收益一度超过 1,000 亿美元。后来他卖出一部分，换现金、调仓，但论点没变——护城河在生态，不在换机周期。\n\n他在乳品皇后排队时看见人们盯着手机，更确认了这一点。护城河不是硅片，是习惯、换机成本，以及人们已经把日常生活交给这个品牌的信任。',
+        'zh-TW': '買入蘋果從 2016 年開始。他沒有把它當成脆弱的科技股，而是當成一種消費習慣：人們不願放下的手機。\n\n它成了波克夏最大的股票倉位。未實現收益一度超過 1,000 億美元。後來他賣出一部分，換現金、調倉，但論點沒變——護城河在生態，不在換機週期。\n\n他在冰雪皇后排隊時看見人們盯著手機，更確認了這一點。護城河不是矽片，是習慣、換機成本，以及人們已經把日常生活交給這個品牌的信任。'
+      },
+      byd: {
+        en: 'In 2008 Berkshire put about $232 million into BYD on Charlie Munger\'s conviction in founder Wang Chuanfu — an engineer who had built the battery business from the ground up.\n\nThe stake later returned roughly thirty times. Berkshire sold down over the years as the position grew large and as Munger\'s thesis had already been proven in the price.\n\nIt was one of the few times Buffett followed Munger into a Chinese industrial story he would not have found alone. The lesson he kept was simple: when your partner knows a field better than you do, listen.',
+        'zh-CN': '2008 年，伯克希尔按芒格的判断，向比亚迪投入大约 2.32 亿美元。芒格看中的是创始人王传福——从零做出电池生意的工程师。\n\n这笔仓位后来大约回报三十倍。仓位变大、论点已被价格证明之后，伯克希尔多年间逐步减持。\n\n这是少数几次巴菲特跟着芒格走进他自己不会单独找到的中国工业故事。他留下的教训很简单：合伙人比你更懂一个领域时，要听。',
+        'zh-TW': '2008 年，波克夏按蒙格的判斷，向比亞迪投入大約 2.32 億美元。蒙格看中的是創辦人王傳福——從零做出電池生意的工程師。\n\n這筆倉位後來大約回報三十倍。倉位變大、論點已被價格證明之後，波克夏多年間逐步減持。\n\n這是少數幾次巴菲特跟著蒙格走進他自己不會單獨找到的中國工業故事。他留下的教訓很簡單：合夥人比你更懂一個領域時，要聽。'
+      },
+      own_g: {
+        en: 'He bought his first GEICO shares in 1951 after taking the train to Washington and asking questions all Saturday. A large purchase came in 1976, when the insurer was in trouble and cheap. Berkshire owned all of it by 1996.\n\nDirect-to-consumer auto insurance, run hard on cost, became one of the engines under the float. Premiums arrived before claims were paid. That gap could be invested if underwriting stayed disciplined.\n\nGEICO was not a stock tip that worked once. It was a company he studied as a student, bought in crisis, and finally folded wholly into Berkshire — a thread that ran across forty-five years.',
+        'zh-CN': '1951 年，他坐火车去华盛顿，整个星期六都在提问，买下第一批 GEICO 股票。1976 年公司陷入困境、价格便宜时，他又大举买入。到 1996 年，伯克希尔全资拥有它。\n\n直销车险、死抠成本，成了浮存金下面的发动机之一。保费先到，赔付后付。只要承保规矩，中间这段就能拿去投资。\n\nGEICO 不是一笔碰巧赚到的股票。这是他学生时代就开始研究、在危机里买入、最终整家并进伯克希尔的公司——一条跨过四十五年的线。',
+        'zh-TW': '1951 年，他坐火車去華盛頓，整個星期六都在提問，買下第一批 GEICO 股票。1976 年公司陷入困境、價格便宜時，他又大舉買入。到 1996 年，波克夏全資擁有它。\n\n直銷車險、死摳成本，成了浮存金下面的發動機之一。保費先到，賠付後付。只要承保規矩，中間這段就能拿去投資。\n\nGEICO 不是一筆碰巧賺到的股票。這是他學生時代就開始研究、在危機裡買入、最終整家並進波克夏的公司——一條跨過四十五年的線。'
+      },
+      own_x: {
+        en: 'During the salad-oil scandal the Buffett Partnership put a large share of its capital into American Express while the market punished the stock. He decided the card and the travelers cheques still had the customers\' trust.\n\nThe brand held. The position stayed a core holding for the rest of his life. He was buying a franchise that had been marked down for a temporary scare, not a broken business.\n\nAmerican Express taught the same lesson as the Washington Post years later: when the quote collapses faster than the customers leave, that gap is where he liked to sit.',
+        'zh-CN': '色拉油丑闻期间，巴菲特合伙基金把很大一部分资本投进美国运通，当时市场正在惩罚这只股票。他判断，信用卡和旅行支票仍然握着顾客的信任。\n\n品牌扛住了。这笔仓位此后一直是核心持仓。他买的是被短暂惊吓打折的特许经营权，不是已经坏掉的生意。\n\n美国运通和后来的《华盛顿邮报》教的是同一课：报价崩得比顾客离开更快时，中间那段空隙，就是他愿意坐下的地方。',
+        'zh-TW': '色拉油醜聞期間，巴菲特合夥基金把很大一部分資本投進美國運通，當時市場正在懲罰這檔股票。他判斷，信用卡和旅行支票仍然握著顧客的信任。\n\n品牌扛住了。這筆倉位此後一直是核心持倉。他買的是被短暫驚嚇打折的特許經營權，不是已經壞掉的生意。\n\n美國運通和後來的《華盛頓郵報》教的是同一課：報價崩得比顧客離開更快時，中間那段空隙，就是他願意坐下的地方。'
+      },
+      own_b: {
+        en: 'The Burlington Northern Santa Fe deal closed in 2010 — Berkshire\'s largest acquisition, about $44 billion including debt. He called it an all-in wager on the United States.\n\nFreight would keep moving by rail. A well-run railroad would earn a fair return for decades without needing a new invention every year. The Class B share was split 50 for 1 so smaller holders could take part.\n\nBNSF was the opposite of a cigar butt. It was capital-heavy, long-lived, and tied to the country\'s physical economy. He wanted that kind of hill under the snowball.',
+        'zh-CN': '伯灵顿北圣达菲铁路交易于 2010 年完成——伯克希尔最大的收购，含债务约 440 亿美元。他称之为对美国的全面押注。\n\n货物会继续走铁路。一家运营得当的铁路，可以几十年赚取公道回报，而不需要年年发明新东西。B 股因此 1 拆 50，好让较小的股东也能参加。\n\nBNSF 是烟蒂的反面：资本重、寿命长、绑在实体经济上。他要的是雪球下面那种长坡。',
+        'zh-TW': '伯靈頓北聖塔菲鐵路交易於 2010 年完成——波克夏最大的收購，含債務約 440 億美元。他稱之為對美國的全面押注。\n\n貨物會繼續走鐵路。一家營運得當的鐵路，可以幾十年賺取公道回報，而不需要年年發明新東西。B 股因此 1 拆 50，好讓較小的股東也能參加。\n\nBNSF 是煙蒂的反面：資本重、壽命長、綁在實體經濟上。他要的是雪球下面那種長坡。'
+      },
+      own_d: {
+        en: 'Berkshire bought International Dairy Queen in 1998. He liked the brand, and he ate there. Soft-serve was never the whole point. Durable demand was.\n\nYears later, watching people in line stare at their phones helped him see Apple as a habit, not a gadget. The ice-cream shop became an observation post for consumer behavior.\n\nDairy Queen sat in the Berkshire family beside See\'s and other small, understandable brands: businesses that did not need a new story every quarter to keep earning.',
+        'zh-CN': '1998 年，伯克希尔买下国际乳品皇后。他喜欢这个品牌，自己也去吃。软冰淇淋从来不是全部重点，持久需求才是。\n\n多年后，他在排队时看见人们盯着手机，帮助他把苹果看成习惯，而不是电子产品。冰淇淋店成了观察消费行为的岗哨。\n\n乳品皇后和喜诗等小而好懂的品牌一起，坐在伯克希尔这个家里：不需要每个季度讲新故事也能继续赚钱的生意。',
+        'zh-TW': '1998 年，波克夏買下國際冰雪皇后。他喜歡這個品牌，自己也去吃。軟冰淇淋從來不是全部重點，持久需求才是。\n\n多年後，他在排隊時看見人們盯著手機，幫助他把蘋果看成習慣，而不是電子產品。冰淇淋店成了觀察消費行為的崗哨。\n\n冰雪皇后和時思等小而好懂的品牌一起，坐在波克夏這個家裡：不需要每個季度講新故事也能繼續賺錢的生意。'
+      },
+      sees: {
+        en: 'Berkshire paid about $25 million for See\'s Candies in 1972. The company needed little new capital and could raise prices because customers wanted that box, not a generic chocolate.\n\nCash thrown off by See\'s helped fund other purchases. Buffett later said the brand taught him more about business value than another cheap factory would have.\n\nSee\'s was the bridge from cigar butts to pricing power — the lesson that prepared him for Coca-Cola and, decades later, for Apple.',
+        'zh-CN': '1972 年，伯克希尔以大约 2,500 万美元买下喜诗糖果。公司几乎不需要新资本，又能涨价，因为顾客要的是那一盒，不是随便一块巧克力。\n\n喜诗吐出的现金，帮着买进别的生意。巴菲特后来说，这个品牌教他的，比又一家便宜工厂更多。\n\n喜诗是从捡烟蒂走向定价权的桥——为后来的可口可乐，以及几十年后的苹果，铺了路。',
+        'zh-TW': '1972 年，波克夏以大約 2,500 萬美元買下時思糖果。公司幾乎不需要新資本，又能漲價，因為顧客要的是那一盒，不是隨便一塊巧克力。\n\n時思吐出的現金，幫著買進別的生意。巴菲特後來說，這個品牌教他的，比又一家便宜工廠更多。\n\n時思是從撿煙蒂走向定價權的橋——為後來的可口可樂，以及幾十年後的蘋果，鋪了路。'
+      },
+      mrsb: {
+        en: 'In 1983 Rose Blumkin — Mrs. B — sold most of Nebraska Furniture Mart to Berkshire on a handshake for about $55 million. She was nearly ninety. She had built the store by underpricing everyone and keeping her word.\n\nThey later quarreled. She opened a rival across the street. Then they made peace, and that store came in too.\n\nBuffett did not need a new idea from Mrs. B. He needed her customers, her culture of thrift, and a business that already worked before he arrived.',
+        'zh-CN': '1983 年，罗斯·布鲁姆金——人称 B 夫人——握手把内布拉斯加家具城的大部分卖给伯克希尔，大约 5,500 万美元。她快九十岁。店是靠卖得比谁都便宜、并且说话算数做成的。\n\n后来他们闹翻。她在街对面又开了一家。再后来和解，那一家也进了这个家。\n\n巴菲特要的不是 B 夫人的新主意，是她的顾客、她省钱的文化，以及一家他到来之前就已经在运转的生意。',
+        'zh-TW': '1983 年，羅斯·布魯姆金——人稱 B 夫人——握手把內布拉斯加家具城的大部分賣給波克夏，大約 5,500 萬美元。她快九十歲。店是靠賣得比誰都便宜、並且說話算數做成的。\n\n後來他們鬧翻。她在街對面又開了一家。再後來和解，那一家也進了這個家。\n\n巴菲特要的不是 B 夫人的新主意，是她的顧客、她省錢的文化，以及一家他到來之前就已經在運轉的生意。'
+      },
+      post: {
+        en: 'In 1973 he began buying the Washington Post when the market had marked the price down. He already read the paper. He came to trust the publisher, Katharine Graham, and joined the board for decades.\n\nIt was not a trade timed for a rebound. It was a seat beside a franchise he could explain, bought when other people wanted out.\n\nThe Post holding became one of the classic examples he used when teaching students about Mr. Market: the business had not changed as fast as the quote.',
+        'zh-CN': '1973 年，市价被压低时，他开始买入《华盛顿邮报》。这份报纸他本来就读。他渐渐信任出版人凯瑟琳·格雷厄姆，进了董事会，一坐几十年。\n\n这不是赌反弹的短线。这是在一门他能讲清楚的生意旁边坐下，而且是在别人想跑的时候买。\n\n邮报后来成了他给学生讲“市场先生”时的经典例子：生意没有报价变得那么快。',
+        'zh-TW': '1973 年，市價被壓低時，他開始買入《華盛頓郵報》。這份報紙他本來就讀。他漸漸信任出版人凱薩琳·葛拉漢，進了董事會，一坐幾十年。\n\n這不是賭反彈的短線。這是在一門他能講清楚的生意旁邊坐下，而且是在別人想跑的時候買。\n\n郵報後來成了他給學生講「市場先生」時的經典例子：生意沒有報價變得那麼快。'
+      },
+      float: {
+        en: 'An insurer collects the premium before it pays the claim. That gap is float. He would use it only when the underwriting did not lose money, because expensive borrowed money is not a gift.\n\nFrom National Indemnity the pool spread through GEICO and the other insurers. By his last years it was more than $100 billion, sitting under the stocks and the wholly owned companies.\n\nThe quiet capital was the point of the insurance business. Float let Berkshire compound without endlessly raising new equity from the market.',
+        'zh-CN': '保险公司先收保费，后付赔偿。中间这段是浮存金。他只在承保不亏钱时使用它，因为借来的贵钱不是礼物。\n\n从 National Indemnity 开始，这笔钱扩展到 GEICO 和其他保险公司。到他最后几年，浮存金超过 1,000 亿美元，垫在股票和整家公司下面。\n\n安静的资本，才是保险生意的重点。浮存金让伯克希尔可以复利，而不必不断向市场增发新股。',
+        'zh-TW': '保險公司先收保費，後付賠償。中間這段是浮存金。他只在承保不虧錢時使用它，因為借來的貴錢不是禮物。\n\n從 National Indemnity 開始，這筆錢擴展到 GEICO 和其他保險公司。到他最後幾年，浮存金超過 1,000 億美元，墊在股票和整家公司下面。\n\n安靜的資本，才是保險生意的重點。浮存金讓波克夏可以複利，而不必不斷向市場增發新股。'
+      },
+      pcp: {
+        en: 'Precision Castparts makes parts for jet engines. Berkshire agreed to buy it in 2015 and closed in 2016 — one of the largest all-cash deals he made.\n\nIn the 2020 shareholder letter he wrote that he had paid too much. The business was not the error. The price was. He put the sentence where owners would see it.\n\nThat habit mattered as much as the deal: mistakes belonged in the public record, not in a private excuse. Paying too much for a good company still counted as a mistake.',
+        'zh-CN': '精密铸件为喷气发动机做零部件。伯克希尔 2015 年谈妥收购，2016 年交割——他做过的最大现金交易之一。\n\n在 2020 年股东信里，他写自己买贵了。生意不是错，价格才是。他把这句话放在股东会看见的地方。\n\n这种习惯和交易本身一样重要：错误要进公开记录，不能只留在私下的借口里。好公司买贵了，仍然算错。',
+        'zh-TW': '精密鑄件為噴射發動機做零部件。波克夏 2015 年談妥收購，2016 年交割——他做過的最大現金交易之一。\n\n在 2020 年股東信裡，他寫自己買貴了。生意不是錯，價格才是。他把這句話放在股東會看見的地方。\n\n這種習慣和交易本身一樣重要：錯誤要進公開記錄，不能只留在私下的藉口裡。好公司買貴了，仍然算錯。'
+      },
+      miss_d: {
+        en: 'He bought Dexter Shoe with Berkshire shares. The shoe business failed. The shares he gave away kept compounding for the sellers.\n\nHe later called it the worst deal he had made — not only because the business died, but because he paid with an asset that would have grown for decades inside Berkshire.\n\nThe lesson he wrote down for owners: never give away a wonderful business to buy a mediocre one, even if the accounting looks neat at the moment of the trade.',
+        'zh-CN': '他用伯克希尔的股票买下德克萨斯鞋业。制鞋生意失败了。送给卖方的那些股份，却继续为对方复利。\n\n他后来说这是他做过最差的交易——不只因为生意死了，更因为用来付款的资产本来可以在伯克希尔里再长几十年。\n\n他写给股东的教训：绝不要用一家优秀公司去换一家平庸公司，哪怕成交那一刻账面上看起来整齐。',
+        'zh-TW': '他用波克夏的股票買下德克斯特鞋業。製鞋生意失敗了。送給賣方的那些股份，卻繼續為對方複利。\n\n他後來說這是他做過最差的交易——不只因為生意死了，更因為用來付款的資產本來可以在波克夏裡再長幾十年。\n\n他寫給股東的教訓：絕不要用一家優秀公司去換一家平庸公司，哪怕成交那一刻帳面上看起來整齊。'
+      },
+      miss_a: {
+        en: 'Berkshire bought stakes in the four largest U.S. airlines, then sold them all in 2020. He said plainly that he had been wrong about that business.\n\nThe industry looked more rational for a while. Then a shock showed how fragile the economics still were. He did not defend the earlier thesis. He closed it.\n\nPutting the error in the letter mattered. Owners were not asked to pretend the airline chapter had been inevitable wisdom. It had been a judgment call that failed.',
+        'zh-CN': '伯克希尔买进美国四大航空公司的股份，又在 2020 年全部卖出。他直说：自己看错了这门生意。\n\n行业一度显得更理性。一场冲击随后证明，经济学基础仍然脆弱。他不为原先的论点辩护，直接收掉。\n\n把错误写进信里很重要。股东不必假装航空那一章是必然的智慧。那是一次失败的判断。',
+        'zh-TW': '波克夏買進美國四大航空公司的股份，又在 2020 年全部賣出。他直說：自己看錯了這門生意。\n\n行業一度顯得更理性。一場衝擊隨後證明，經濟學基礎仍然脆弱。他不為原先的論點辯護，直接收掉。\n\n把錯誤寫進信裡很重要。股東不必假裝航空那一章是必然的智慧。那是一次失敗的判斷。'
+      },
+      miss_t: {
+        en: 'He soured on Tesco and still got out too slowly. In the 2014 letter he put the after-tax loss at $444 million and blamed his own thumb-sucking.\n\nThe mistake was not only the original purchase. It was the delay after the thesis broke. He had taught owners for years to act when the facts changed. Here he recorded that he had not.\n\nThat candor is why the mistakes section belongs in this archive beside the victories. He measured himself by the same standard he asked of others.',
+        'zh-CN': '他对乐购已经不再看好，却仍退出太慢。2014 年信里，他把税后亏损写到 4.44 亿美元，并归咎于自己的犹豫。\n\n错误不只是当初买错，更是论点破灭之后还拖着。他教了股东很多年：事实变了就要行动。这里他记下自己没有做到。\n\n正因为这种坦白，错误这一栏才该和胜利一起留在这份档案里。他用要求别人的同一把尺子量自己。',
+        'zh-TW': '他對樂購已經不再看好，卻仍退出太慢。2014 年信裡，他把稅後虧損寫到 4.44 億美元，並歸咎於自己的猶豫。\n\n錯誤不只是當初買錯，更是論點破滅之後還拖著。他教了股東很多年：事實變了就要行動。這裡他記下自己沒有做到。\n\n正因為這種坦白，錯誤這一欄才該和勝利一起留在這份檔案裡。他用要求別人的同一把尺子量自己。'
+      },
+      manual: {
+        en: 'In 1996 he wrote an owner\'s manual and then reprinted it at the front of the annual report. The sentence he wanted first: though the form is corporate, the attitude is partnership.\n\nHe would not smooth earnings to look tidy. He would not spend the owners\' money on a showy headquarters. He wrote as if the reader owned the place, because the reader did.\n\nThe manual was not marketing. It was a contract of habits: how capital would be allocated, how candor would work, and what kind of shareholder he hoped would stay.',
+        'zh-CN': '1996 年，他写下一份股东手册，并印在年报最前面。他要人先看见的那句是：形式是公司，态度是合伙。\n\n他不会为了好看去平滑利润，也不会用股东的钱去撑场面宏大的总部。他写得像读者就是老板——因为读者就是。\n\n手册不是营销，是一份习惯的契约：资本怎么配置、坦白怎么运作、他希望留下什么样的股东。',
+        'zh-TW': '1996 年，他寫下一份股東手冊，並印在年報最前面。他要人先看見的那句是：形式是公司，態度是合夥。\n\n他不會為了好看去平滑利潤，也不會用股東的錢去撐場面宏大的總部。他寫得像讀者就是老闆——因為讀者就是。\n\n手冊不是行銷，是一份習慣的契約：資本怎麼配置、坦白怎麼運作、他希望留下什麼樣的股東。'
+      },
+      split: {
+        en: 'He refused to split the Class A share. A cheaper ticket, he thought, would invite people who wanted a trade, not a business. The high price stayed a filter.\n\nIn 1996 he created the Class B share — a small piece of the A — so families could give Berkshire stock away without handing it to a product someone else would sell. In 2010 the B was split 50 for 1 so smaller holders could take part in the railroad deal.\n\nThe A share was never split. Ownership structure was part of the culture he was trying to keep.',
+        'zh-CN': '他拒绝拆分 A 股。更便宜的票面，他觉得会招来只想交易、不想持有生意的人。高价格继续当筛子。\n\n1996 年他设立 B 股——A 股的一小片——好让家庭可以送出伯克希尔股票，而不必交给别人去卖的产品。2010 年 B 股 1 拆 50，好让较小股东也能参加铁路那笔交易。\n\nA 股从未拆过。股权结构，是他想保住的文化的一部分。',
+        'zh-TW': '他拒絕拆分 A 股。更便宜的票面，他覺得會招來只想交易、不想持有生意的人。高價格繼續當篩子。\n\n1996 年他設立 B 股——A 股的一小片——好讓家庭可以送出波克夏股票，而不必交給別人去賣的產品。2010 年 B 股 1 拆 50，好讓較小股東也能參加鐵路那筆交易。\n\nA 股從未拆過。股權結構，是他想保住的文化的一部分。'
+      },
+      salomon: {
+        en: 'In 1991 Salomon Brothers was caught in a Treasury-bond bidding scandal. Buffett stepped in as interim chairman, testified in Washington, and stayed until the firm could be saved.\n\nWhat he told the employees is the line this archive keeps: lose money for the firm and he would be understanding; lose a shred of reputation and he would be ruthless.\n\nThen he went back to Omaha. It was not an investment story. It was the rule he put above the investments.',
+        'zh-CN': '1991 年，所罗门兄弟陷入国债投标丑闻。巴菲特以临时董事长身份进去，在华盛顿作证，一直留到公司能被救下来。\n\n他对员工说的话，这本档案必须留下：为公司亏钱，他可以理解；让公司丢了一点名声，他绝不留情。\n\n然后他回了奥马哈。这不是投资故事。这是他放在所有投资之上的规矩。',
+        'zh-TW': '1991 年，所羅門兄弟陷入國債投標醜聞。巴菲特以臨時董事長身分進去，在華盛頓作證，一直留到公司能被救下來。\n\n他對員工說的話，這本檔案必須留下：為公司虧錢，他可以理解；讓公司丟了一點名聲，他絕不留情。\n\n然後他回了奧馬哈。這不是投資故事。這是他放在所有投資之上的規矩。'
+      },
+      brooks: {
+        en: 'In 1991 he lent Bill Gates his copy of Business Adventures, John Brooks\'s portraits of American companies under pressure. Gates has called it the best business book he was ever given.\n\nBuffett\'s own shelf stayed short on purpose. Graham for the price. Fisher for how a company actually works. Brooks for what people do when the story stops being simple.\n\nAnd the Berkshire letters, free on the company site, which he told students were the course. He wanted fewer books read deeply, not more books collected.',
+        'zh-CN': '1991 年，他把约翰·布鲁克斯的《商业冒险》借给比尔·盖茨。那是美国公司在压力下的一组肖像。盖茨后来说，这是别人送给他的最好的商业书。\n\n巴菲特自己的书架故意很短。格雷厄姆教价格，费雪教公司如何真正运转，布鲁克斯教故事不再简单时人们会做什么。\n\n还有伯克希尔股东信——公司网站免费提供——他告诉学生，那些信就是课程。他要的是少而深，不是收藏得多。',
+        'zh-TW': '1991 年，他把約翰·布魯克斯的《商業冒險》借給比爾·蓋茲。那是美國公司在壓力下的一組肖像。蓋茲後來說，這是別人送給他的最好的商業書。\n\n巴菲特自己的書架故意很短。葛拉漢教價格，費雪教公司如何真正運轉，布魯克斯教故事不再簡單時人們會做什麼。\n\n還有波克夏股東信——公司網站免費提供——他告訴學生，那些信就是課程。他要的是少而深，不是收藏得多。'
+      }
+    };
+
+
     const QUOTES = [
       {
         src: { en: '1986 letter', 'zh-CN': '1986 年股东信', 'zh-TW': '1986 年股東信' },
@@ -2610,17 +2704,30 @@
       return map.en || '';
     }
 
+    function storyData(id) {
+      return (TIMELINE_READ && TIMELINE_READ[id]) || (STORY_READ && STORY_READ[id]) || null;
+    }
+
     function openTlReader(id, card) {
-      const data = TIMELINE_READ[id];
+      const data = storyData(id);
       if (!data) return;
       const reader = document.getElementById('tl-reader');
+      const hero = document.getElementById('tl-reader-hero');
       const img = card.querySelector('img');
-      const year = card.querySelector('[data-i18n$=".y"]');
-      const title = card.querySelector('[data-i18n$=".t"]');
-      document.getElementById('tl-reader-hero').src = img ? img.getAttribute('src') : '';
-      document.getElementById('tl-reader-hero').alt = img ? (img.getAttribute('alt') || '') : '';
-      document.getElementById('tl-reader-year').textContent = year ? year.textContent : id;
-      document.getElementById('tl-reader-title').textContent = title ? title.textContent : '';
+      const imgSrc = card.getAttribute('data-story-img') || (img ? img.getAttribute('src') : '');
+      const year = card.querySelector('[data-story-year]') || card.querySelector('[data-i18n$=".y"]') || card.querySelector('[data-i18n$=".k"]');
+      const title = card.querySelector('[data-story-title]') || card.querySelector('[data-i18n$=".t"]') || card.querySelector('h3');
+      if (imgSrc) {
+        hero.src = imgSrc;
+        hero.alt = img ? (img.getAttribute('alt') || '') : '';
+        hero.classList.remove('is-empty');
+      } else {
+        hero.removeAttribute('src');
+        hero.alt = '';
+        hero.classList.add('is-empty');
+      }
+      document.getElementById('tl-reader-year').textContent = year ? year.textContent.trim() : id;
+      document.getElementById('tl-reader-title').textContent = title ? title.textContent.trim() : '';
       document.getElementById('tl-reader-body').textContent = tlField(data);
       reader.classList.add('is-open');
       reader.setAttribute('aria-hidden', 'false');
@@ -2635,16 +2742,35 @@
       document.body.classList.remove('tl-reading');
     }
 
+    function bindStoryCard(card, id) {
+      if (!id || !storyData(id)) return;
+      card.setAttribute('role', 'button');
+      card.tabIndex = 0;
+      let sx = 0;
+      let sy = 0;
+      card.addEventListener('pointerdown', (e) => {
+        sx = e.clientX;
+        sy = e.clientY;
+      });
+      card.addEventListener('pointerup', (e) => {
+        if (Math.abs(e.clientX - sx) > 12 || Math.abs(e.clientY - sy) > 12) return;
+        openTlReader(id, card);
+      });
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openTlReader(id, card);
+        }
+      });
+    }
+
     function initTimelineReader() {
-      const cards = document.querySelectorAll('#sec-timeline article');
-      cards.forEach((card, index) => {
+      document.querySelectorAll('#sec-timeline article').forEach((card, index) => {
         const id = TL_ORDER[index];
         if (!id) return;
         card.dataset.tl = id;
-        card.setAttribute('role', 'button');
-        card.tabIndex = 0;
         const box = card.querySelector('div.p-3\\.5') || card.lastElementChild || card;
-        if (!box.querySelector('.tl-read-hint')) {
+        if (!box.querySelector('[data-i18n="tl.read"]') && !box.querySelector('.tl-read-hint')) {
           const hint = document.createElement('p');
           hint.className = 'tl-read-hint mt-2 text-[10px] font-mono text-amber-400';
           hint.dataset.i18n = 'tl.read';
@@ -2652,22 +2778,10 @@
           hint.dataset.en = 'Read full story →';
           box.appendChild(hint);
         }
-        let sx = 0;
-        let sy = 0;
-        card.addEventListener('pointerdown', (e) => {
-          sx = e.clientX;
-          sy = e.clientY;
-        });
-        card.addEventListener('pointerup', (e) => {
-          if (Math.abs(e.clientX - sx) > 12 || Math.abs(e.clientY - sy) > 12) return;
-          openTlReader(id, card);
-        });
-        card.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            openTlReader(id, card);
-          }
-        });
+        bindStoryCard(card, id);
+      });
+      document.querySelectorAll('[data-story]').forEach((card) => {
+        bindStoryCard(card, card.getAttribute('data-story'));
       });
       const back = document.getElementById('tl-reader-back');
       if (back) back.addEventListener('click', closeTlReader);
@@ -2758,20 +2872,6 @@
         nextQuote();
       });
     }
-
-    document.querySelectorAll('.flip-card').forEach((btn) => {
-      btn.removeAttribute('onclick');
-      let sx = 0;
-      let sy = 0;
-      btn.addEventListener('pointerdown', (e) => {
-        sx = e.clientX;
-        sy = e.clientY;
-      });
-      btn.addEventListener('pointerup', (e) => {
-        if (Math.abs(e.clientX - sx) > 14 || Math.abs(e.clientY - sy) > 14) return;
-        flipCard(btn);
-      });
-    });
 
     updateCalculator();
     renderQuote();
