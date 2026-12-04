@@ -459,11 +459,250 @@
     .skiptranslate { display: none !important; }
     body { top: 0 !important; position: static !important; }
     font { background: transparent !important; box-shadow: none !important; }
+
+    body.mem-locked #app-shell,
+    body.mem-locked .dock {
+      visibility: hidden;
+      pointer-events: none;
+    }
+    #memorial-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      justify-content: center;
+      background: #040508;
+    }
+    body.mem-locked #memorial-gate { display: flex; }
+    .mem-frame {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      height: 100%;
+      overflow: hidden;
+      background: #090A0F;
+      border-left: 1px solid rgba(255,255,255,0.06);
+      border-right: 1px solid rgba(255,255,255,0.06);
+    }
+    #mem-slides {
+      position: absolute;
+      inset: 0;
+    }
+    .mem-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.85s ease;
+    }
+    .mem-slide.is-on { opacity: 1; }
+    .mem-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.04);
+    }
+    .mem-slide.is-on img {
+      animation: memKen 2.5s ease-out forwards;
+    }
+    @keyframes memKen {
+      from { transform: scale(1.08); }
+      to { transform: scale(1.02); }
+    }
+    .mem-veil {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(4,5,8,0.25) 0%, rgba(4,5,8,0.15) 35%, rgba(4,5,8,0.88) 68%, #040508 100%),
+        radial-gradient(120% 60% at 50% 0%, rgba(232,195,106,0.12), transparent 55%);
+      pointer-events: none;
+    }
+    .mem-ui {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 1.25rem 1.15rem calc(1.4rem + env(safe-area-inset-bottom));
+      z-index: 2;
+    }
+    .mem-kicker {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #e8c36a;
+    }
+    .mem-title {
+      margin-top: 0.45rem;
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.55rem;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: #f4efe4;
+      min-height: 3.4rem;
+    }
+    .mem-body {
+      margin-top: 0.55rem;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: #cbd5e1;
+      min-height: 4.6rem;
+    }
+    .mem-dots {
+      display: flex;
+      gap: 0.35rem;
+      margin: 0.95rem 0 1.05rem;
+      flex-wrap: wrap;
+    }
+    .mem-dot {
+      width: 0.42rem;
+      height: 0.42rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.22);
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+    .mem-dot.is-on {
+      width: 1.15rem;
+      background: #e8c36a;
+    }
+    .mem-enter {
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.95rem 1rem;
+      border: 1px solid rgba(232,195,106,0.55);
+      background:
+        linear-gradient(180deg, rgba(232,195,106,0.16), rgba(232,195,106,0.05)),
+        #0c0e14;
+      color: #f6e7c2;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+      overflow: hidden;
+      transition: border-color 0.2s ease, transform 0.15s ease, background 0.2s ease;
+    }
+    .mem-enter::before,
+    .mem-enter::after {
+      content: '';
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border: 1.5px solid #e8c36a;
+    }
+    .mem-enter::before { top: 6px; left: 6px; border-right: 0; border-bottom: 0; }
+    .mem-enter::after { right: 6px; bottom: 6px; border-left: 0; border-top: 0; }
+    .mem-enter .scan {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+      transform: translateX(-120%);
+      animation: memScan 2.4s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .mem-enter:active { transform: scale(0.985); }
+    @keyframes memScan {
+      0%, 40% { transform: translateX(-120%); }
+      70% { transform: translateX(120%); }
+      100% { transform: translateX(120%); }
+    }
+    #mem-loading {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.1rem;
+      background: rgba(4,5,8,0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    #mem-loading.is-on { display: flex; }
+    .mem-ring {
+      position: relative;
+      width: 88px;
+      height: 88px;
+    }
+    .mem-ring svg { width: 88px; height: 88px; transform: rotate(-90deg); }
+    .mem-ring circle {
+      fill: none;
+      stroke-width: 3;
+      stroke-linecap: round;
+    }
+    .mem-ring .track { stroke: rgba(255,255,255,0.12); }
+    .mem-ring .bar {
+      stroke: #e8c36a;
+      stroke-dasharray: 239;
+      stroke-dashoffset: 239;
+      transition: stroke-dashoffset 0.1s linear;
+      filter: drop-shadow(0 0 6px rgba(232,195,106,0.45));
+    }
+    .mem-pct {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #f6e7c2;
+    }
+    .mem-load-label {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #e8c36a;
+    }
+    .mem-load-sub {
+      font-size: 0.75rem;
+      color: #94a3b8;
+      text-align: center;
+      max-width: 16rem;
+      line-height: 1.45;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mem-slide img, .mem-enter .scan { animation: none !important; }
+    }
   </style>
 </head>
 <body class="flex justify-center min-h-screen">
 
   <div id="google_translate_element" class="hidden"></div>
+
+  <div id="memorial-gate" aria-hidden="true">
+    <div class="mem-frame">
+      <div id="mem-slides"></div>
+      <div class="mem-veil"></div>
+      <div class="mem-ui">
+        <p class="mem-kicker" data-i18n="mem.kicker" data-en="In Memoriam · 1930–2026">In Memoriam · 1930–2026</p>
+        <h1 id="mem-title" class="mem-title"></h1>
+        <p id="mem-body" class="mem-body"></p>
+        <div id="mem-dots" class="mem-dots" aria-hidden="true"></div>
+        <button type="button" id="mem-enter" class="mem-enter">
+          <span class="scan" aria-hidden="true"></span>
+          <span data-i18n="mem.enter" data-en="Enter the Archive">Enter the Archive</span>
+        </button>
+      </div>
+      <div id="mem-loading" aria-live="polite">
+        <div class="mem-ring">
+          <svg viewBox="0 0 88 88" aria-hidden="true">
+            <circle class="track" cx="44" cy="44" r="38"></circle>
+            <circle id="mem-progress" class="bar" cx="44" cy="44" r="38"></circle>
+          </svg>
+          <div id="mem-pct" class="mem-pct">0%</div>
+        </div>
+        <p class="mem-load-label" data-i18n="mem.loading" data-en="Opening the vault">Opening the vault</p>
+        <p class="mem-load-sub" data-i18n="mem.loadingSub" data-en="Compiling a life of compounding. Stand by.">Compiling a life of compounding. Stand by.</p>
+      </div>
+    </div>
+  </div>
 
   <div id="app-shell" class="relative w-full max-w-[430px] min-h-screen bg-[#090A0F] text-slate-50 shadow-[0_0_50px_rgba(0,0,0,0.9)] border-x border-white/[0.06] pb-24">
 
@@ -1610,6 +1849,40 @@
         'stat.fortune': '公开报道财富',
         'stat.pledge': '慈善承诺',
         'stat.per': '/年',
+        'mem.kicker': '纪念 · 1930–2026',
+        'mem.enter': '进入档案',
+        'mem.loading': '正在开启保险库',
+        'mem.loadingSub': '正在汇编一生的复利。请稍候。',
+        'mem.1.t': '奥马哈的那一栋',
+        'mem.1.b': '1958 年，他用 31,500 美元买下邓迪的房子，此后再没卖掉。家，是他选的第一笔长期持有。',
+        'mem.2.t': '十一岁的第一课',
+        'mem.2.b': '三股 Cities Service。跌了，卖了，再看它飞走。错过的疼，比赚到的更久。',
+        'mem.3.t': '格雷厄姆的语言',
+        'mem.3.b': '《聪明的投资者》和哥伦比亚的课堂，给他价格与价值的尺子。以后一生都在用。',
+        'mem.4.t': '1956，合伙公司',
+        'mem.4.b': '七位合伙人，略超十万美金。他写信像写给家人，也拒绝自己用不好的钱。',
+        'mem.5.t': '纺织厂的壳',
+        'mem.5.b': '1965 年掌控伯克希尔时，纺织是错误，公司壳成了载体。雪球从这里改道。',
+        'mem.6.t': '喜诗的定价权',
+        'mem.6.b': '一盒巧克力教会他：品牌能涨价，才是真正的护城河。',
+        'mem.7.t': '芒格在侧',
+        'mem.7.b': '“我没什么可补充的。”副董事长把他从烟蒂股，拉向优秀企业。',
+        'mem.8.t': '可乐与习惯',
+        'mem.8.b': '1988 年后他几乎不卖可口可乐。人们每天重复的选择，比预测更可靠。',
+        'mem.9.t': '浮存金的安静',
+        'mem.9.b': '保费先到，赔付后付。别人的钱，在等待里替他工作。',
+        'mem.10.t': '股东大会课堂',
+        'mem.10.b': '奥马哈每年挤满提问的人。他不收学费——股东已经用持有付过了。',
+        'mem.11.t': '捐出大半人生',
+        'mem.11.b': '2006 年承诺捐出绝大部分伯克希尔股份。财富要指向外面。',
+        'mem.12.t': '押上美国货运',
+        'mem.12.b': 'BNSF：铁轨上的全国。他称之为对美国的全押。',
+        'mem.13.t': '牌桌上的友谊',
+        'mem.13.b': '与盖茨的桥牌和书信，长过任何一季行情。',
+        'mem.14.t': '信件即遗产',
+        'mem.14.b': '年报开头的业主手册，把合伙态度写进公开记录。',
+        'mem.15.t': '2026 年 12 月 1 日',
+        'mem.15.b': '他在奥马哈安然辞世，享年 96 岁。公开的告别，留给下一次股东大会。',
         'hero.memorial': '2026 年 12 月 1 日在奥马哈安然逝世，享年 96 岁。伯克希尔·哈撒韦荣誉董事长。+19.8% 是伯克希尔长期的年化复合回报。',
         'news.title': '12 月 1 日之后',
         'news.sub': '已见诸报道的场面。葬礼尚未公布。',
@@ -1926,6 +2199,40 @@
         'stat.fortune': '公開報導財富',
         'stat.pledge': '慈善承諾',
         'stat.per': '/年',
+        'mem.kicker': '紀念 · 1930–2026',
+        'mem.enter': '進入檔案',
+        'mem.loading': '正在開啟保險庫',
+        'mem.loadingSub': '正在彙編一生的複利。請稍候。',
+        'mem.1.t': '奧馬哈的那一棟',
+        'mem.1.b': '1958 年，他用 31,500 美元買下鄧迪的房子，此後再沒賣掉。家，是他選的第一筆長期持有。',
+        'mem.2.t': '十一歲的第一課',
+        'mem.2.b': '三股 Cities Service。跌了，賣了，再看它飛走。錯過的疼，比賺到的更久。',
+        'mem.3.t': '葛拉漢的語言',
+        'mem.3.b': '《聰明的投資者》和哥倫比亞的課堂，給他價格與價值的尺子。以後一生都在用。',
+        'mem.4.t': '1956，合夥公司',
+        'mem.4.b': '七位合夥人，略超十萬美金。他寫信像寫給家人，也拒絕自己用不好的錢。',
+        'mem.5.t': '紡織廠的殼',
+        'mem.5.b': '1965 年掌控波克夏時，紡織是錯誤，公司殼成了載體。雪球從這裡改道。',
+        'mem.6.t': '時思的定價權',
+        'mem.6.b': '一盒巧克力教會他：品牌能漲價，才是真正的護城河。',
+        'mem.7.t': '蒙格在側',
+        'mem.7.b': '「我沒什麼可補充的。」副董事長把他從菸蒂股，拉向優秀企業。',
+        'mem.8.t': '可樂與習慣',
+        'mem.8.b': '1988 年後他幾乎不賣可口可樂。人們每天重複的選擇，比預測更可靠。',
+        'mem.9.t': '浮存金的安靜',
+        'mem.9.b': '保費先到，賠付後付。別人的錢，在等待裡替他工作。',
+        'mem.10.t': '股東大會課堂',
+        'mem.10.b': '奧馬哈每年擠滿提問的人。他不收學費——股東已經用持有付過了。',
+        'mem.11.t': '捐出大半人生',
+        'mem.11.b': '2006 年承諾捐出絕大部分波克夏股份。財富要指向外面。',
+        'mem.12.t': '押上美國貨運',
+        'mem.12.b': 'BNSF：鐵軌上的全國。他稱之為對美國的全押。',
+        'mem.13.t': '牌桌上的友誼',
+        'mem.13.b': '與蓋茲的橋牌和書信，長過任何一季行情。',
+        'mem.14.t': '信件即遺產',
+        'mem.14.b': '年報開頭的業主手冊，把合夥態度寫進公開紀錄。',
+        'mem.15.t': '2026 年 12 月 1 日',
+        'mem.15.b': '他在奧馬哈安然辭世，享年 96 歲。公開的告別，留給下一次股東大會。',
         'hero.memorial': '2026 年 12 月 1 日在奧馬哈安然逝世，享年 96 歲。波克夏·海瑟威榮譽董事長。+19.8% 是波克夏長期的年化複合報酬。',
         'news.title': '12 月 1 日之後',
         'news.sub': '已見諸報導的場面。葬禮尚未公布。',
@@ -2666,6 +2973,7 @@
       });
       renderQuote();
       renderHeroCap();
+      if (typeof renderMemCaption === 'function') renderMemCaption();
     }
 
     function clearGoogTrans() {
@@ -3154,12 +3462,157 @@
       });
     }
 
+    const MEM_SLIDES = [
+      { src: 'images/memorial/mem-01.jpg', t: 'The house in Omaha', b: 'Bought in 1958 for $31,500 and never sold. Home was his first long hold.' },
+      { src: 'images/memorial/mem-02.jpg', t: 'The first hard lesson', b: 'Three shares of Cities Service at eleven. He sold too soon, then watched it soar.' },
+      { src: 'images/memorial/mem-03.jpg', t: "Graham's language", b: 'Columbia and The Intelligent Investor gave him a ruler for price versus value.' },
+      { src: 'images/memorial/mem-04.jpg', t: 'Partnership, 1956', b: 'Seven partners and a little over $100,000. Letters like family. Money he would refuse if he could not use it well.' },
+      { src: 'images/memorial/mem-05.jpg', t: 'The textile shell', b: 'Berkshire in 1965 was a failing mill. The mills were a mistake. The shell became the vehicle.' },
+      { src: 'images/memorial/mem-06.jpg', t: "See's and the ticket", b: 'A box of chocolate taught pricing power: people want that name, not a generic sweet.' },
+      { src: 'images/memorial/mem-07.jpg', t: 'Munger beside him', b: '"I have nothing to add." The partner who pulled him toward wonderful businesses.' },
+      { src: 'images/memorial/mem-08.jpg', t: 'Coke and habit', b: 'After 1988 he almost never sold Coca-Cola. Daily rituals outlast forecasts.' },
+      { src: 'images/memorial/mem-09.jpg', t: 'Quiet float', b: 'Premiums arrive before claims. Other people\'s money, working in the wait.' },
+      { src: 'images/memorial/mem-10.jpg', t: 'The meeting as classroom', b: 'Omaha filled with questions each year. He charged no tuition — owners had already paid by holding.' },
+      { src: 'images/memorial/mem-11.jpg', t: 'Giving most of it away', b: 'In 2006 he pledged the bulk of his Berkshire shares. Fortune aimed outward.' },
+      { src: 'images/memorial/mem-12.jpg', t: 'An all-in railroad', b: 'BNSF: freight across a continent. He called it a wager on the United States.' },
+      { src: 'images/memorial/mem-13.jpg', t: 'Bridge and friendship', b: 'Cards and letters with Bill Gates outlasted any single market season.' },
+      { src: 'images/memorial/mem-14.jpg', t: 'Letters as legacy', b: 'The owner\'s manual at the front of the report made partnership a public habit.' },
+      { src: 'images/memorial/mem-15.jpg', t: 'December 1, 2026', b: 'He died peacefully in Omaha at 96. The public farewell was left for the next shareholders\' meeting.' }
+    ];
+
+    let memIndex = 0;
+    let memTimer = null;
+    let memEntering = false;
+
+    function memText(i, field) {
+      const key = 'mem.' + (i + 1) + '.' + field;
+      const pack = LOCAL[currentLang];
+      if (pack && pack[key]) return pack[key];
+      return MEM_SLIDES[i][field === 't' ? 't' : 'b'];
+    }
+
+    function renderMemCaption() {
+      const title = document.getElementById('mem-title');
+      const body = document.getElementById('mem-body');
+      if (!title || !body || !MEM_SLIDES[memIndex]) return;
+      title.textContent = memText(memIndex, 't');
+      body.textContent = memText(memIndex, 'b');
+      document.querySelectorAll('#mem-dots .mem-dot').forEach((dot, i) => {
+        dot.classList.toggle('is-on', i === memIndex);
+      });
+    }
+
+    function showMemSlide(index) {
+      const slides = document.querySelectorAll('#mem-slides .mem-slide');
+      if (!slides.length) return;
+      memIndex = (index + slides.length) % slides.length;
+      slides.forEach((el, i) => el.classList.toggle('is-on', i === memIndex));
+      renderMemCaption();
+    }
+
+    function buildMemorialGate() {
+      const host = document.getElementById('mem-slides');
+      const dots = document.getElementById('mem-dots');
+      if (!host || !dots) return;
+      host.replaceChildren();
+      dots.replaceChildren();
+      MEM_SLIDES.forEach((slide, i) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'mem-slide' + (i === 0 ? ' is-on' : '');
+        const img = document.createElement('img');
+        img.src = slide.src;
+        img.alt = slide.t;
+        img.decoding = 'async';
+        if (i < 2) img.loading = 'eager';
+        else img.loading = 'lazy';
+        wrap.appendChild(img);
+        host.appendChild(wrap);
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'mem-dot' + (i === 0 ? ' is-on' : '');
+        dot.setAttribute('aria-label', 'Slide ' + (i + 1));
+        dot.addEventListener('click', () => {
+          showMemSlide(i);
+          restartMemTimer();
+        });
+        dots.appendChild(dot);
+      });
+      renderMemCaption();
+    }
+
+    function restartMemTimer() {
+      if (memTimer) clearInterval(memTimer);
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      memTimer = setInterval(() => {
+        if (document.hidden || memEntering) return;
+        showMemSlide(memIndex + 1);
+      }, 2500);
+    }
+
+    function finishMemorialEnter() {
+      sessionStorage.setItem('wb_entered', '1');
+      document.body.classList.remove('mem-locked');
+      const gate = document.getElementById('memorial-gate');
+      if (gate) {
+        gate.setAttribute('aria-hidden', 'true');
+        gate.style.display = 'none';
+      }
+      if (memTimer) clearInterval(memTimer);
+      showPanel('profile');
+      window.scrollTo(0, 0);
+      const host = document.getElementById('panel-host');
+      if (host) host.scrollTop = 0;
+    }
+
+    function startMemorialEnter() {
+      if (memEntering) return;
+      memEntering = true;
+      const loading = document.getElementById('mem-loading');
+      const bar = document.getElementById('mem-progress');
+      const pct = document.getElementById('mem-pct');
+      const btn = document.getElementById('mem-enter');
+      if (btn) btn.disabled = true;
+      if (loading) loading.classList.add('is-on');
+      const total = 10000;
+      const started = performance.now();
+      const circumference = 2 * Math.PI * 38;
+      function tick(now) {
+        const elapsed = Math.min(total, now - started);
+        const p = elapsed / total;
+        if (bar) bar.style.strokeDashoffset = String(circumference * (1 - p));
+        if (pct) pct.textContent = Math.round(p * 100) + '%';
+        if (elapsed < total) {
+          requestAnimationFrame(tick);
+        } else {
+          finishMemorialEnter();
+        }
+      }
+      if (bar) {
+        bar.style.strokeDasharray = String(circumference);
+        bar.style.strokeDashoffset = String(circumference);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function initMemorialGate() {
+      if (STANDALONE_READ_ID) return;
+      if (sessionStorage.getItem('wb_entered') === '1') return;
+      buildMemorialGate();
+      document.body.classList.add('mem-locked');
+      const gate = document.getElementById('memorial-gate');
+      if (gate) gate.setAttribute('aria-hidden', 'false');
+      const btn = document.getElementById('mem-enter');
+      if (btn) btn.addEventListener('click', startMemorialEnter);
+      restartMemTimer();
+    }
+
     updateCalculator();
     renderQuote();
     mountPanels();
     initTimelineReader();
     initNav();
     initHero();
+    initMemorialGate();
     if (!bootStandaloneReader()) {
       initAutoIPLanguage();
     }
