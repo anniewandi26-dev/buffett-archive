@@ -492,7 +492,10 @@
       position: absolute;
       inset: 0;
       opacity: 0;
-      transition: opacity 0.7s ease;
+      transition: opacity 0.45s linear;
+      transform: translateZ(0);
+      backface-visibility: hidden;
+      will-change: opacity;
     }
     .mem-slide.is-on { opacity: 1; }
     .mem-slide img {
@@ -500,15 +503,8 @@
       height: 100%;
       object-fit: cover;
       object-position: center 20%;
-      transform: scale(1.04);
-      filter: brightness(1.16) contrast(1.04) saturate(1.05);
-    }
-    .mem-slide.is-on img {
-      animation: memKen 2.5s ease-out forwards;
-    }
-    @keyframes memKen {
-      from { transform: scale(1.08); }
-      to { transform: scale(1.02); }
+      transform: translateZ(0) scale(1.03);
+      backface-visibility: hidden;
     }
     .mem-veil {
       position: absolute;
@@ -717,7 +713,7 @@
       line-height: 1.45;
     }
     @media (prefers-reduced-motion: reduce) {
-      .mem-slide img { animation: none !important; }
+      .mem-slide, .sf-slide { transition: none !important; }
     }
 
     #safari-gate {
@@ -753,7 +749,10 @@
       position: absolute;
       inset: 0;
       opacity: 0;
-      transition: opacity 0.65s ease;
+      transition: opacity 0.4s linear;
+      transform: translateZ(0);
+      backface-visibility: hidden;
+      will-change: opacity;
     }
     .sf-slide.is-on { opacity: 1; }
     .sf-slide img {
@@ -761,8 +760,34 @@
       height: 100%;
       object-fit: cover;
       object-position: center 20%;
-      filter: brightness(1.12) contrast(1.04) saturate(1.05);
-      transform: scale(1.04);
+      transform: translateZ(0) scale(1.03);
+      backface-visibility: hidden;
+    }
+    .sf-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 3;
+      display: flex;
+      justify-content: flex-start;
+      padding: calc(0.85rem + env(safe-area-inset-top)) 1.1rem 0;
+      pointer-events: none;
+    }
+    .sf-years {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.38rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(12,14,20,0.38);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #f8fafc;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
     }
     .sf-veil {
       position: absolute;
@@ -776,7 +801,7 @@
       position: absolute;
       left: 1.15rem;
       right: 1.15rem;
-      top: calc(0.95rem + env(safe-area-inset-top));
+      top: calc(3.1rem + env(safe-area-inset-top));
       bottom: auto;
       z-index: 2;
       max-width: 19rem;
@@ -862,6 +887,9 @@
     <div class="sf-frame">
       <div id="sf-slides"></div>
       <div class="sf-veil" aria-hidden="true"></div>
+      <div class="sf-top">
+        <div class="sf-years notranslate"><span class="mem-chip-dot" aria-hidden="true"></span>1930 — 2026 · RIP</div>
+      </div>
       <div id="sf-quote" class="sf-quote" aria-live="polite"></div>
       <div class="sf-card" role="dialog" aria-modal="true" aria-labelledby="sf-title">
         <div class="sf-badge">Safari</div>
@@ -876,7 +904,7 @@
       <div id="mem-slides"></div>
       <div class="mem-veil" aria-hidden="true"></div>
       <div class="mem-top">
-        <div class="mem-chip notranslate"><span class="mem-chip-dot" aria-hidden="true"></span>1930 — 2026</div>
+        <div class="mem-chip notranslate"><span class="mem-chip-dot" aria-hidden="true"></span>1930 — 2026 · RIP</div>
         <div class="mem-chip-sub" data-i18n="mem.dedication" data-en="In Memoriam">In Memoriam</div>
       </div>
       <button type="button" id="mem-enter" class="mem-enter">
@@ -950,7 +978,7 @@
           <span id="hero-cap" class="text-[11px] font-mono font-semibold text-amber-200 notranslate">1947</span>
         </div>
         <div class="absolute bottom-0 inset-x-0 p-4">
-          <p class="text-amber-400 font-mono text-xs tracking-widest uppercase mb-1" data-i18n="hero.dates">1930 — 2026 · Omaha, NE</p>
+          <p class="text-amber-400 font-mono text-xs tracking-widest uppercase mb-1" data-i18n="hero.dates" data-en="1930 — 2026 · RIP · Omaha, NE">1930 — 2026 · RIP · Omaha, NE</p>
           <h1 class="text-2xl font-extrabold text-white tracking-tight leading-tight mb-2 notranslate">Warren Edward Buffett</h1>
           <p class="text-xs text-slate-300 leading-relaxed border-l-2 border-amber-400 pl-3 italic" data-i18n="hero.quote">"Rule No. 1: Never lose money. Rule No. 2: Never forget Rule No. 1."</p>
         </div>
@@ -2041,7 +2069,7 @@
         'page.title': '沃伦·巴菲特 — 奥马哈的先知',
         'brand.kicker': '巴菲特档案',
         'hero.badge': '1930 – 2026',
-        'hero.dates': '1930 — 2026 · 内布拉斯加 奥马哈',
+        'hero.dates': '1930 — 2026 · RIP · 奥马哈',
         'hero.quote': '“第一条：不要亏钱。第二条：不要忘记第一条。”',
         'stat.gain': '长期复利',
         'stat.fortune': '公开报道财富',
@@ -2412,7 +2440,7 @@
         'page.title': '華倫·巴菲特 — 奧馬哈的先知',
         'brand.kicker': '巴菲特檔案',
         'hero.badge': '1930 – 2026',
-        'hero.dates': '1930 — 2026 · 內布拉斯加 奧馬哈',
+        'hero.dates': '1930 — 2026 · RIP · 奧馬哈',
         'hero.quote': '「第一條：不要虧錢。第二條：不要忘記第一條。」',
         'stat.gain': '長期複利',
         'stat.fortune': '公開報導財富',
@@ -3710,7 +3738,7 @@
       { src: 'images/slides/06.jpg', t: 'On the carpet, still Omaha', b: 'Premiere lights did not rewrite the desk, the letters, or the house.', q: 'Our favorite holding period is forever.' },
       { src: 'images/slides/07.jpg', t: 'In the Oval Office', b: 'Honored for building Berkshire — and for giving most of it away.', q: 'It takes 20 years to build a reputation and five minutes to ruin it.' },
       { src: 'images/slides/09.jpg', t: 'Medal of Freedom', b: '2011. A ribbon for a life that treated fortune as a tool, not a throne.', q: 'The most important investment you can make is in yourself.' },
-      { src: 'images/slides/12.png', t: 'The red jacket', b: 'A signature look for a man who refused a signature lifestyle.', q: 'Do not save what is left after spending; spend what is left after saving.' },
+      { src: 'images/slides/16.jpg', t: 'The red jacket', b: 'A signature look for a man who refused a signature lifestyle.', q: 'Do not save what is left after spending; spend what is left after saving.' },
       { src: 'images/slides/13.jpg', t: 'First pitch', b: 'Public moments, private method: read, wait, own what lasts.', q: 'Be fearful when others are greedy, and greedy when others are fearful.' },
       { src: 'images/slides/14.jpg', t: 'SelectUSA, 2015', b: 'He sold America as a long bet — then lived the bet in one city.', q: 'Risk comes from not knowing what you are doing.' },
       { src: 'images/slides/15.jpg', t: 'With Bill Gates', b: 'Bridge, books, and the Giving Pledge. Friendship that outlasted seasons.', q: 'It is better to hang out with people better than you.' },
@@ -3755,6 +3783,16 @@
       renderMemCaption();
     }
 
+    function preloadSlideImages(list) {
+      return Promise.all((list || []).map((slide) => new Promise((resolve) => {
+        const img = new Image();
+        img.decoding = 'async';
+        img.onload = () => resolve(true);
+        img.onerror = () => resolve(false);
+        img.src = slide.src;
+      })));
+    }
+
     function buildMemorialGate() {
       const host = document.getElementById('mem-slides');
       const dots = document.getElementById('mem-dots');
@@ -3768,8 +3806,8 @@
         img.src = slide.src;
         img.alt = slide.t;
         img.decoding = 'async';
-        if (i < 2) img.loading = 'eager';
-        else img.loading = 'lazy';
+        img.loading = 'eager';
+        img.fetchPriority = i < 3 ? 'high' : 'low';
         wrap.appendChild(img);
         const quote = document.createElement('div');
         quote.className = 'mem-quote';
@@ -3787,13 +3825,14 @@
         dots.appendChild(dot);
       });
       renderMemCaption();
+      preloadSlideImages(MEM_SLIDES).then(() => restartMemTimer());
     }
 
     function restartMemTimer() {
       if (memTimer) clearInterval(memTimer);
       if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       memTimer = setInterval(() => {
-        if (document.hidden || memEntering) return;
+        if (document.hidden || memEntering || document.body.classList.contains('safari-locked')) return;
         showMemSlide(memIndex + 1);
       }, 2500);
     }
@@ -3852,7 +3891,6 @@
       if (gate) gate.setAttribute('aria-hidden', 'false');
       const btn = document.getElementById('mem-enter');
       if (btn) btn.addEventListener('click', startMemorialEnter);
-      restartMemTimer();
     }
 
     const SF_SLIDES = [
@@ -3954,11 +3992,13 @@
         img.src = slide.src;
         img.alt = 'Warren Buffett';
         img.decoding = 'async';
-        img.loading = i < 2 ? 'eager' : 'lazy';
+        img.loading = 'eager';
+        img.fetchPriority = i < 3 ? 'high' : 'low';
         wrap.appendChild(img);
         host.appendChild(wrap);
       });
       renderSafariQuote();
+      preloadSlideImages(SF_SLIDES).then(() => restartSafariTimer());
     }
 
     function restartSafariTimer() {
@@ -3989,7 +4029,6 @@
         btn.dataset.bound = '1';
         btn.addEventListener('click', openWithSafari);
       }
-      restartSafariTimer();
       const isiOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || '');
       if (isiOS) {
         setTimeout(tryOpenSafariPreferred, 180);
