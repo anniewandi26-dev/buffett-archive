@@ -776,14 +776,15 @@
       position: absolute;
       left: 1.15rem;
       right: 1.15rem;
-      bottom: 18%;
+      top: calc(0.95rem + env(safe-area-inset-top));
+      bottom: auto;
       z-index: 2;
-      max-width: 20rem;
+      max-width: 19rem;
       font-family: Fraunces, Georgia, serif;
-      font-size: clamp(1.05rem, 4.2vw, 1.3rem);
+      font-size: clamp(1.05rem, 4.2vw, 1.28rem);
       line-height: 1.4;
-      color: rgba(248,250,252,0.78);
-      text-shadow: 0 2px 16px rgba(0,0,0,0.45);
+      color: rgba(248,250,252,0.86);
+      text-shadow: 0 2px 16px rgba(0,0,0,0.5);
       pointer-events: none;
     }
     .sf-quote::before {
