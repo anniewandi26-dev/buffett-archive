@@ -511,31 +511,56 @@
       inset: 0;
       pointer-events: none;
       background:
-        linear-gradient(180deg, rgba(8,10,16,0.22) 0%, rgba(8,10,16,0.08) 26%, rgba(8,10,16,0.28) 48%, rgba(8,10,16,0.82) 100%),
-        radial-gradient(90% 50% at 50% 0%, rgba(255,255,255,0.08), transparent 55%);
+        linear-gradient(180deg, rgba(8,10,16,0.45) 0%, rgba(8,10,16,0.08) 24%, rgba(8,10,16,0.12) 48%, rgba(8,10,16,0.88) 100%),
+        radial-gradient(90% 42% at 50% 18%, rgba(232,195,106,0.16), transparent 58%);
     }
+    .mem-ornament {
+      position: absolute;
+      inset: 0.7rem;
+      z-index: 2;
+      pointer-events: none;
+      border: 1px solid rgba(232,195,106,0.28);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04);
+    }
+    .mem-ornament::before,
+    .mem-ornament::after {
+      content: '';
+      position: absolute;
+      width: 1.4rem;
+      height: 1.4rem;
+      border: 1.5px solid rgba(232,195,106,0.85);
+    }
+    .mem-ornament::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
+    .mem-ornament::after { right: -1px; bottom: -1px; border-left: 0; border-top: 0; }
     .mem-quote {
       position: absolute;
-      left: 1.15rem;
-      right: 1.15rem;
-      top: 18%;
-      z-index: 1;
-      max-width: 19rem;
+      left: 1.1rem;
+      right: 1.1rem;
+      top: calc(4.4rem + env(safe-area-inset-top));
+      z-index: 3;
+      max-width: 20rem;
       pointer-events: none;
+      padding: 0.85rem 0.95rem;
+      border-radius: 1rem;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(12,14,20,0.34);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       font-family: Fraunces, Georgia, serif;
-      font-size: clamp(1.15rem, 4.6vw, 1.45rem);
-      line-height: 1.35;
+      font-size: clamp(1.02rem, 4.1vw, 1.22rem);
+      line-height: 1.38;
       letter-spacing: -0.02em;
-      color: rgba(248,250,252,0.72);
-      text-shadow: 0 2px 18px rgba(0,0,0,0.45);
+      color: rgba(248,250,252,0.9);
+      text-shadow: 0 2px 14px rgba(0,0,0,0.35);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.22);
     }
     .mem-quote::before {
       content: '“';
       display: block;
-      margin-bottom: 0.25rem;
-      font-size: 1.8rem;
+      margin-bottom: 0.15rem;
+      font-size: 1.45rem;
       line-height: 1;
-      color: rgba(232,195,106,0.75);
+      color: rgba(232,195,106,0.85);
     }
     .mem-top {
       position: absolute;
@@ -544,10 +569,27 @@
       right: 0;
       z-index: 3;
       display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.55rem;
+      padding: calc(0.85rem + env(safe-area-inset-top)) 1.1rem 0;
+    }
+    .mem-top-row {
+      display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      padding: calc(0.95rem + env(safe-area-inset-top)) 1.1rem 0;
+    }
+    .mem-epitaph {
+      align-self: flex-start;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(232,195,106,0.35);
+      background: linear-gradient(90deg, rgba(232,195,106,0.16), rgba(232,195,106,0.05));
+      color: #f6e7c2;
+      font-family: Fraunces, Georgia, serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
     }
     .mem-chip {
       display: inline-flex;
@@ -578,12 +620,17 @@
     }
     .mem-ui {
       position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
+      left: 0.85rem;
+      right: 0.85rem;
+      bottom: calc(0.85rem + env(safe-area-inset-bottom));
       z-index: 3;
-      padding: 1.2rem 1.15rem calc(1.2rem + env(safe-area-inset-bottom));
-      background: linear-gradient(180deg, transparent, rgba(8,10,16,0.55) 28%, rgba(8,10,16,0.88));
+      padding: 1rem 1rem 0.95rem;
+      border-radius: 1.15rem;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(10,12,18,0.52);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.35);
     }
     .mem-kicker {
       font-family: 'JetBrains Mono', ui-monospace, monospace;
@@ -593,26 +640,26 @@
       color: #e8c36a;
     }
     .mem-title {
-      margin-top: 0.4rem;
+      margin-top: 0.35rem;
       font-family: Fraunces, Georgia, serif;
-      font-size: 1.7rem;
+      font-size: 1.55rem;
       line-height: 1.12;
       letter-spacing: -0.03em;
       color: #f8fafc;
-      min-height: 3.5rem;
+      min-height: 2.8rem;
     }
     .mem-body {
-      margin-top: 0.45rem;
-      font-size: 0.84rem;
+      margin-top: 0.4rem;
+      font-size: 0.82rem;
       line-height: 1.55;
-      color: rgba(226,232,240,0.86);
-      min-height: 3.9rem;
+      color: rgba(226,232,240,0.88);
+      min-height: 3.4rem;
       max-width: 22rem;
     }
     .mem-dots {
       display: flex;
       gap: 0.32rem;
-      margin: 0.85rem 0 0;
+      margin: 0.8rem 0 0;
       flex-wrap: wrap;
     }
     .mem-dot {
@@ -629,7 +676,7 @@
     .mem-enter {
       position: absolute;
       left: 50%;
-      top: 48%;
+      top: 56%;
       z-index: 4;
       transform: translate(-50%, -50%);
       width: min(78%, 17.2rem);
@@ -638,9 +685,9 @@
       justify-content: center;
       gap: 0.5rem;
       padding: 1rem 1.15rem;
-      border: 1px solid rgba(255,255,255,0.28);
+      border: 1px solid rgba(232,195,106,0.55);
       border-radius: 999px;
-      background: rgba(12,14,20,0.36);
+      background: rgba(12,14,20,0.4);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       color: #f8fafc;
@@ -648,12 +695,12 @@
       font-size: 0.86rem;
       font-weight: 600;
       letter-spacing: 0.02em;
-      box-shadow: 0 12px 36px rgba(0,0,0,0.28);
+      box-shadow: 0 12px 36px rgba(0,0,0,0.28), 0 0 24px rgba(232,195,106,0.12);
       transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
     }
     .mem-enter:active {
       transform: translate(-50%, -50%) scale(0.985);
-      background: rgba(12,14,20,0.5);
+      background: rgba(12,14,20,0.55);
     }
     #mem-loading {
       position: absolute;
@@ -903,9 +950,13 @@
     <div class="mem-frame">
       <div id="mem-slides"></div>
       <div class="mem-veil" aria-hidden="true"></div>
+      <div class="mem-ornament" aria-hidden="true"></div>
       <div class="mem-top">
-        <div class="mem-chip notranslate"><span class="mem-chip-dot" aria-hidden="true"></span>1930 — 2026 · RIP</div>
-        <div class="mem-chip-sub" data-i18n="mem.dedication" data-en="In Memoriam">In Memoriam</div>
+        <div class="mem-top-row">
+          <div class="mem-chip notranslate"><span class="mem-chip-dot" aria-hidden="true"></span>1930 — 2026 · RIP</div>
+          <div class="mem-chip-sub" data-i18n="mem.dedication" data-en="In Memoriam">In Memoriam</div>
+        </div>
+        <div class="mem-epitaph" data-i18n="mem.epitaph" data-en="A life compounded · A legend remembered">A life compounded · A legend remembered</div>
       </div>
       <button type="button" id="mem-enter" class="mem-enter">
         <span data-i18n="mem.enter" data-en="Enter the Archive">Enter the Archive</span>
@@ -2076,6 +2127,7 @@
         'stat.pledge': '慈善承诺',
         'stat.per': '/年',
         'mem.dedication': '纪念',
+        'mem.epitaph': '一生复利 · 传奇永存',
         'mem.kicker': '巴菲特档案',
         'mem.enter': '进入档案',
         'mem.loading': '正在开启保险库',
@@ -2085,30 +2137,30 @@
         'sf.note': '在 Safari 中打开后，网站即可正常运行，并且此提示会保持隐藏。',
         'sf.open': '使用 Safari 浏览器打开',
         'sf.hint': 'http 与 https 均生效。手机请点下方按钮；电脑请用 Safari 打开同一链接。',
-        'mem.1.t': '会算账的少年',
-        'mem.1.b': '1947 年年鉴。送报、报税、买田，已经写在肖像后面。',
-        'mem.1.q': '有人今天能坐在树荫下，是因为很久以前有人种下了一棵树。',
+        'mem.1.t': '传奇被铭记',
+        'mem.1.b': '他教会世界：耐心是资本，坦白是勇气，一生可以复利成礼物。RIP，沃伦·巴菲特——1930 至 2026。',
+        'mem.1.q': '谢谢你留下的树荫。树还在。',
         'mem.2.t': '永远是奥马哈',
         'mem.2.b': '世界认出这张脸。地址仍是法纳姆街。',
         'mem.2.q': '价格是你付出的。价值是你得到的。',
-        'mem.3.t': '耐心的笑',
-        'mem.3.b': '他等好球。时间是他从不卖掉的优势。',
-        'mem.3.q': '股市是把钱从急性子转移到有耐心的人手中的装置。',
-        'mem.4.t': '红毯上，心在奥马哈',
-        'mem.4.b': '首映灯没有改写书桌、信件和那栋房子。',
-        'mem.4.q': '我们最喜欢的持有期是永远。',
-        'mem.5.t': '白宫椭圆形办公室',
-        'mem.5.b': '因建成伯克希尔而被致敬——也因把大部分财富送出去。',
-        'mem.5.q': '树立声誉要二十年，毁掉它只需五分钟。',
-        'mem.6.t': '自由勋章',
-        'mem.6.b': '2011 年。绶带献给把财富当工具、不当王座的一生。',
-        'mem.6.q': '你能做的最重要投资，是投资你自己。',
-        'mem.7.t': '那件红夹克',
-        'mem.7.b': '标志性的外表，拒绝标志性的奢华生活。',
-        'mem.7.q': '不要花剩下的再存，而要存剩下的再花。',
-        'mem.8.t': '开球',
-        'mem.8.b': '公开场合，私下方法：阅读、等待、持有能持久的东西。',
-        'mem.8.q': '别人贪婪时恐惧，别人恐惧时贪婪。',
+        'mem.3.t': '会算账的少年',
+        'mem.3.b': '1947 年年鉴。送报、报税、买田，已经写在肖像后面。',
+        'mem.3.q': '有人今天能坐在树荫下，是因为很久以前有人种下了一棵树。',
+        'mem.4.t': '开球',
+        'mem.4.b': '公开场合，私下方法：阅读、等待、持有能持久的东西。',
+        'mem.4.q': '别人贪婪时恐惧，别人恐惧时贪婪。',
+        'mem.5.t': '红毯上，心在奥马哈',
+        'mem.5.b': '首映灯没有改写书桌、信件和那栋房子。',
+        'mem.5.q': '我们最喜欢的持有期是永远。',
+        'mem.6.t': '白宫椭圆形办公室',
+        'mem.6.b': '因建成伯克希尔而被致敬——也因把大部分财富送出去。',
+        'mem.6.q': '树立声誉要二十年，毁掉它只需五分钟。',
+        'mem.7.t': '自由勋章',
+        'mem.7.b': '2011 年。绶带献给把财富当工具、不当王座的一生。',
+        'mem.7.q': '你能做的最重要投资，是投资你自己。',
+        'mem.8.t': '那件红夹克',
+        'mem.8.b': '标志性的外表，拒绝标志性的奢华生活。',
+        'mem.8.q': '不要花剩下的再存，而要存剩下的再花。',
         'mem.9.t': 'SelectUSA，2015',
         'mem.9.b': '他把美国说成长线——然后用一座城把长线活完。',
         'mem.9.q': '风险来自你不知道自己在做什么。',
@@ -2447,6 +2499,7 @@
         'stat.pledge': '慈善承諾',
         'stat.per': '/年',
         'mem.dedication': '紀念',
+        'mem.epitaph': '一生複利 · 傳奇永存',
         'mem.kicker': '巴菲特檔案',
         'mem.enter': '進入檔案',
         'mem.loading': '正在開啟保險庫',
@@ -2456,30 +2509,30 @@
         'sf.note': '在 Safari 中開啟後，網站即可正常運行，並且此提示會保持隱藏。',
         'sf.open': '使用 Safari 瀏覽器開啟',
         'sf.hint': 'http 與 https 均生效。手機請點下方按鈕；電腦請用 Safari 開啟同一連結。',
-        'mem.1.t': '會算帳的少年',
-        'mem.1.b': '1947 年年鑑。送報、報稅、買田，已經寫在肖像後面。',
-        'mem.1.q': '有人今天能坐在樹蔭下，是因為很久以前有人種下了一棵樹。',
+        'mem.1.t': '傳奇被銘記',
+        'mem.1.b': '他教會世界：耐心是資本，坦白是勇氣，一生可以複利成禮物。RIP，華倫·巴菲特——1930 至 2026。',
+        'mem.1.q': '謝謝你留下的樹蔭。樹還在。',
         'mem.2.t': '永遠是奧馬哈',
         'mem.2.b': '世界認出這張臉。地址仍是法納姆街。',
         'mem.2.q': '價格是你付出的。價值是你得到的。',
-        'mem.3.t': '耐心的笑',
-        'mem.3.b': '他等好球。時間是他從不賣掉的優勢。',
-        'mem.3.q': '股市是把錢從急性子轉移到有耐心的人手中的裝置。',
-        'mem.4.t': '紅毯上，心在奧馬哈',
-        'mem.4.b': '首映燈沒有改寫書桌、信件和那棟房子。',
-        'mem.4.q': '我們最喜歡的持有期是永遠。',
-        'mem.5.t': '白宮橢圓形辦公室',
-        'mem.5.b': '因建成波克夏而被致敬——也因把大部分財富送出去。',
-        'mem.5.q': '樹立聲譽要二十年，毀掉它只需五分鐘。',
-        'mem.6.t': '自由勳章',
-        'mem.6.b': '2011 年。綬帶獻給把財富當工具、不當王座的一生。',
-        'mem.6.q': '你能做的最重要投資，是投資你自己。',
-        'mem.7.t': '那件紅夾克',
-        'mem.7.b': '標誌性的外表，拒絕標誌性的奢華生活。',
-        'mem.7.q': '不要花剩下的再存，而要存剩下的再花。',
-        'mem.8.t': '開球',
-        'mem.8.b': '公開場合，私下方法：閱讀、等待、持有能持久的東西。',
-        'mem.8.q': '別人貪婪時恐懼，別人恐懼時貪婪。',
+        'mem.3.t': '會算帳的少年',
+        'mem.3.b': '1947 年年鑑。送報、報稅、買田，已經寫在肖像後面。',
+        'mem.3.q': '有人今天能坐在樹蔭下，是因為很久以前有人種下了一棵樹。',
+        'mem.4.t': '開球',
+        'mem.4.b': '公開場合，私下方法：閱讀、等待、持有能持久的東西。',
+        'mem.4.q': '別人貪婪時恐懼，別人恐懼時貪婪。',
+        'mem.5.t': '紅毯上，心在奧馬哈',
+        'mem.5.b': '首映燈沒有改寫書桌、信件和那棟房子。',
+        'mem.5.q': '我們最喜歡的持有期是永遠。',
+        'mem.6.t': '白宮橢圓形辦公室',
+        'mem.6.b': '因建成波克夏而被致敬——也因把大部分財富送出去。',
+        'mem.6.q': '樹立聲譽要二十年，毀掉它只需五分鐘。',
+        'mem.7.t': '自由勳章',
+        'mem.7.b': '2011 年。綬帶獻給把財富當工具、不當王座的一生。',
+        'mem.7.q': '你能做的最重要投資，是投資你自己。',
+        'mem.8.t': '那件紅夾克',
+        'mem.8.b': '標誌性的外表，拒絕標誌性的奢華生活。',
+        'mem.8.q': '不要花剩下的再存，而要存剩下的再花。',
         'mem.9.t': 'SelectUSA，2015',
         'mem.9.b': '他把美國說成長線——然後用一座城把長線活完。',
         'mem.9.q': '風險來自你不知道自己在做什麼。',
@@ -3838,14 +3891,14 @@
     }
 
     const MEM_SLIDES = [
-      { src: 'images/slides/02.jpg', t: 'The boy who counted', b: '1947 yearbook. Routes, taxes, and a farm already sat behind the portrait.', q: 'Someone is sitting in the shade today because someone planted a tree a long time ago.' },
+      { src: 'images/slides/05.jpg', t: 'A legend remembered', b: 'He taught the world that patience is capital, candor is courage, and a life can compound into a gift. RIP, Warren Buffett — 1930 to 2026.', q: 'Thank you for the shade. The tree still stands.' },
       { src: 'images/slides/04.jpg', t: 'Omaha, always', b: 'The face the world learned. The address stayed Farnam Street.', q: 'Price is what you pay. Value is what you get.' },
-      { src: 'images/slides/05.jpg', t: 'A patient smile', b: 'He waited for the fat pitch. Time was the edge he never sold.', q: 'The stock market transfers money from the impatient to the patient.' },
+      { src: 'images/slides/02.jpg', t: 'The boy who counted', b: '1947 yearbook. Routes, taxes, and a farm already sat behind the portrait.', q: 'Someone is sitting in the shade today because someone planted a tree a long time ago.' },
+      { src: 'images/slides/13.jpg', t: 'First pitch', b: 'Public moments, private method: read, wait, own what lasts.', q: 'Be fearful when others are greedy, and greedy when others are fearful.' },
       { src: 'images/slides/06.jpg', t: 'On the carpet, still Omaha', b: 'Premiere lights did not rewrite the desk, the letters, or the house.', q: 'Our favorite holding period is forever.' },
       { src: 'images/slides/07.jpg', t: 'In the Oval Office', b: 'Honored for building Berkshire — and for giving most of it away.', q: 'It takes 20 years to build a reputation and five minutes to ruin it.' },
       { src: 'images/slides/09.jpg', t: 'Medal of Freedom', b: '2011. A ribbon for a life that treated fortune as a tool, not a throne.', q: 'The most important investment you can make is in yourself.' },
       { src: 'images/slides/16.jpg', t: 'The red jacket', b: 'A signature look for a man who refused a signature lifestyle.', q: 'Do not save what is left after spending; spend what is left after saving.' },
-      { src: 'images/slides/13.jpg', t: 'First pitch', b: 'Public moments, private method: read, wait, own what lasts.', q: 'Be fearful when others are greedy, and greedy when others are fearful.' },
       { src: 'images/slides/14.jpg', t: 'SelectUSA, 2015', b: 'He sold America as a long bet — then lived the bet in one city.', q: 'Risk comes from not knowing what you are doing.' },
       { src: 'images/slides/15.jpg', t: 'With Bill Gates', b: 'Bridge, books, and the Giving Pledge. Friendship that outlasted seasons.', q: 'It is better to hang out with people better than you.' },
       { src: 'images/slides/08.jpg', t: 'For the next student', b: 'He signed, answered, taught — tuition was holding the shares.', q: 'The best education you can get is investing in yourself.' },
@@ -3934,13 +3987,24 @@
       preloadSlideImages(MEM_SLIDES).then(() => restartMemTimer());
     }
 
+    function memDwellMs(index) {
+      return index === 0 ? 5000 : 2500;
+    }
+
     function restartMemTimer() {
-      if (memTimer) clearInterval(memTimer);
+      if (memTimer) clearTimeout(memTimer);
       if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      memTimer = setInterval(() => {
-        if (document.hidden || memEntering || document.body.classList.contains('safari-locked')) return;
-        showMemSlide(memIndex + 1);
-      }, 2500);
+      const tick = () => {
+        memTimer = setTimeout(() => {
+          if (document.hidden || memEntering || document.body.classList.contains('safari-locked')) {
+            tick();
+            return;
+          }
+          showMemSlide(memIndex + 1);
+          tick();
+        }, memDwellMs(memIndex));
+      };
+      tick();
     }
 
     function finishMemorialEnter() {
@@ -3951,7 +4015,7 @@
         gate.setAttribute('aria-hidden', 'true');
         gate.style.display = 'none';
       }
-      if (memTimer) clearInterval(memTimer);
+      if (memTimer) clearTimeout(memTimer);
       showPanel('profile');
       window.scrollTo(0, 0);
       const host = document.getElementById('panel-host');
